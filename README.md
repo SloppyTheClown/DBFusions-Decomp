@@ -13,6 +13,17 @@ are listed in `config/v2.2.0/matched.csv`. Most are still in `src/unsorted/`
 under placeholder names (`FUN_<address>`) until their owning class is known.
 `ninja` prints the current count.
 
+Progress as of 2026-12-08 (`python tools/report.py`):
+
+| Side | Functions matched | Code bytes matched |
+|---|---|---|
+| Game | 2,810 / 7,809 (35.98%) | 124,452 / 2,053,704 (6.06%) |
+| Library (SDK, runtime) | 631 / 9,814 (6.43%) | 8,218 / 2,575,234 (0.32%) |
+| **All** | **3,441 / 17,623 (19.53%)** | **132,670 / 4,628,938 (2.87%)** |
+
+Most matches so far are small functions, which is why the function share is
+far ahead of the byte share.
+
 Progress is published as an objdiff report (artifact `USA_v2.2.0_report`,
 read by [ByteMatch](https://bytematch.dev)). CI has no game files, so it cannot check matches itself:
 `tools/report.py` builds the report from `config/v2.2.0/report_functions.csv`
