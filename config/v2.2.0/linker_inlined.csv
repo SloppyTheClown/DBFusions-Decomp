@@ -1,0 +1,2 @@
+name,instruction,source
+_ZNK12Result57D3845ValueEv,e1d000b6,"Result57D384::Value() const: return value (ldrh r0,[r0,#6]); used by 0x5727F4"

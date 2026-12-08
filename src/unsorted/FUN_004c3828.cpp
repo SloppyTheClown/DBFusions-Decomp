@@ -1,0 +1,7 @@
+// Same code as FUN_005872cc (src/unsorted/FUN_005872cc.cpp): its source with the
+// placeholder names of this copy's callees and data.
+// 0x4C3828: returns the int after element `index` of an int array
+// (the asm loads base + index*4 + 4).
+extern "C" int FUN_004c3828(int* values, int index) {
+    return values[index + 1];
+}

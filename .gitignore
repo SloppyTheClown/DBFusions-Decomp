@@ -1,0 +1,68 @@
+# Game data - bring your own, never commit
+orig/
+*.3ds
+*.cci
+*.cia
+*.cxi
+*.app
+*.bin
+*.cro
+*.crs
+*.ncch
+*.romfs
+*.exefs
+*.3dsx
+*.cxi.*
+romfs/
+exefs/
+extracted/
+# Keys and key databases (boot9.bin, seeddb.bin are covered by *.bin)
+aes_keys.txt
+*.key
+# Dumps are often shipped zipped
+*.zip
+*.7z
+*.rar
+
+# Disassembler / RE databases (can embed the whole binary)
+*.gpr
+*.rep/
+*.lock
+*.lock~
+*.idb
+*.i64
+*.id0
+*.id1
+*.id2
+*.nam
+*.til
+*.bndb
+
+# Generated from the user's code.bin
+asm/
+build/
+build.ninja
+.ninja_*
+objdiff.json
+report.json
+*.o
+*.elf
+*.axf
+*.s
+*.map
+
+# Local tools and toolchains
+tools/bin/
+*.exe
+
+# lemiur's skills have no licence file yet - keep them local until the
+# author grants one (they are copied from the skills repo, not ours)
+.claude/skills/
+
+# Editors / OS
+.vscode/
+.idea/
+__pycache__/
+*.pyc
+Thumbs.db
+.DS_Store

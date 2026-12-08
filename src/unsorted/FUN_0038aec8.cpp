@@ -1,0 +1,12 @@
+struct Obj_0038aec8 {
+    unsigned char pad0[0x50];
+    int value; // +0x50
+};
+
+extern "C" int FUN_004f562c();
+extern "C" int FUN_00594b4c();
+
+extern "C" void FUN_0038aec8(Obj_0038aec8* obj) {
+    FUN_004f562c();
+    obj->value = FUN_00594b4c();
+}

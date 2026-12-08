@@ -1,0 +1,16 @@
+// Same code as FUN_005070d8 (src/unsorted/FUN_005070d8.cpp): its source with the
+// placeholder names of this copy's callees and data.
+// 0x509004: loads the global pointer DAT_006fe924 and tail-calls
+// FUN_0056cd0c with it.
+
+struct Object {
+    unsigned char pad0[0x54];
+    int value; // +0x54
+};
+
+extern "C" void FUN_0056cd0c(Object* object);
+extern "C" Object* DAT_006fe924;
+
+extern "C" void FUN_00509004() {
+    FUN_0056cd0c(DAT_006fe924);
+}

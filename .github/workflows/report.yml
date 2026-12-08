@@ -1,0 +1,35 @@
+name: Progress report
+
+# ByteMatch (bytematch.dev) reads an objdiff report from the artifact named
+# <VERSION>_report of successful runs on the default branch.
+# CI has no code.bin (it is never committed), so it cannot build or check
+# matches: tools/report.py makes the report from the committed function list
+# and the matched list that a passing local build wrote (`report.py --update`).
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Build objdiff report
+        run: python tools/report.py -o report.json
+
+      - name: Upload progress report
+        uses: actions/upload-artifact@v4
+        with:
+          name: USA_v2.2.0_report
+          path: report.json
+          if-no-files-found: error

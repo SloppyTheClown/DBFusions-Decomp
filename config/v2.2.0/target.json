@@ -1,0 +1,18 @@
+{
+  "name": "code.bin",
+  "version": "USA update v2.2.0",
+  "title_id": "00040000001AA900",
+  "sha1": "1c271436361d36ba89822229459c36c796bb0204",
+  "load_address": "0x100000",
+  "text_end": "0x5E0000",
+  "compiler": {
+    "game": "ARM Compiler 5.04 [Build 82] (armcc)",
+    "library": "ARM Compiler 4.1 [Build 1454] (armcc), for files marked // armcc: 4.1"
+  },
+  "flags": [
+    "--cpp", "--arm", "--apcs=/interwork", "--cpu=MPCore", "--fpmode=fast",
+    "--vfe", "--no_rtti", "--no_rtti_data", "--force_new_nothrow",
+    "--signed_chars", "--multibyte-chars", "--data-reorder",
+    "--split_sections", "--forceinline", "-O3", "-Otime"
+  ]
+}
