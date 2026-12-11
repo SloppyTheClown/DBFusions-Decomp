@@ -13,13 +13,13 @@ are listed in `config/v2.2.0/matched.csv`. Most are still in `src/unsorted/`
 under placeholder names (`FUN_<address>`) until their owning class is known.
 `ninja` prints the current count.
 
-Progress as of 2026-12-08 (`python tools/report.py`):
+Progress as of 2026-12-10 (`python tools/report.py`):
 
 | Side | Functions matched | Code bytes matched |
 |---|---|---|
-| Game | 2,810 / 7,809 (35.98%) | 124,452 / 2,053,704 (6.06%) |
+| Game | 3,342 / 7,809 (42.80%) | 212,972 / 2,054,752 (10.37%) |
 | Library (SDK, runtime) | 631 / 9,814 (6.43%) | 8,218 / 2,575,234 (0.32%) |
-| **All** | **3,441 / 17,623 (19.53%)** | **132,670 / 4,628,938 (2.87%)** |
+| **All** | **3,973 / 17,623 (22.54%)** | **221,190 / 4,629,986 (4.78%)** |
 
 Most matches so far are small functions, which is why the function share is
 far ahead of the byte share.

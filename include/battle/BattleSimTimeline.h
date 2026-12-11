@@ -11,14 +11,15 @@ struct TimelineSlot {
     float endA;       // +0x0C
     float startB;     // +0x10
     float endB;       // +0x14
-    int unknown_18[2];
+    float ratioNum;   // +0x18: kinds 3 and 4, 0x4AF5D0 returns ratioNum / ratioDen
+    float ratioDen;   // +0x1C
     unsigned char kind; // +0x20: 1 and 3 use the A range, 2 and 4 the B range
     unsigned char flag; // +0x21
     unsigned char locked; // +0x22: when set, 0x4ADF20 leaves the ranges alone
     char unknown_23[5];
     float value28;      // +0x28
     float value2C;      // +0x2C
-    int unknown_30;
+    float value30;    // +0x30: 0x4ADB8C adds to it
     float value34;      // +0x34
     char unknown_38[0x48 - 0x38];
 };

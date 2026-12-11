@@ -1,4 +1,4 @@
-// battle\BattleSimTimeline.cpp (0x4ADC3C-0x4AEC2C). Built with armcc 5.04.
+// battle\BattleSimTimeline.cpp (0x4ADC3C-0x4AEC2C; 0x4ADB8C and 0x4AF5D0 also call the lookup, so the unit is wider). Built with armcc 5.04.
 // Not here yet: 0x4ADD44 and 0x4ADE6C (near misses), and the rest of the
 // unit up to 0x4AEC2C. The callers of the slot lookup match only with the
 // lookup in the same file (armcc then knows which registers it keeps).
@@ -107,3 +107,71 @@ extern "C" float FUN_004aebb0(int id) {
     return length;
 }
 
+
+// 0x4ADB8C: add to value30 of the slot with this id and notify.
+extern "C" void FUN_004adb8c(int id, float add) {
+    if (DAT_006fbf94 != 0) {
+        int index = FUN_004adc3c(DAT_006fbf94, id);
+        if (index >= 0) {
+            DAT_006fbf94->slots[index].value30 += add;
+            FUN_004acc2c(id);
+            FUN_004acc08(id);
+            FUN_004ac9b4(id);
+            FUN_004ac990(id);
+        }
+    }
+}
+
+// 0x4AE8EC: start of the range the slot with this id uses, 0 if none.
+extern "C" float FUN_004ae8ec(int id) {
+    float start = 0.0f;
+    if (DAT_006fbf94 != 0) {
+        int index = FUN_004adc3c(DAT_006fbf94, id);
+        if (index >= 0) {
+            TimelineSlot* slot = &DAT_006fbf94->slots[index];
+            unsigned int kind = slot->kind;
+            if (kind == 1) start = slot->startA;
+            else if (kind == 2) start = slot->startB;
+            else if (kind == 3) start = slot->startA;
+            else if (kind == 4) start = slot->startB;
+        }
+    }
+    return start;
+}
+
+// 0x4AEB40: end of the range the slot with this id uses, 0 if none.
+extern "C" float FUN_004aeb40(int id) {
+    float end = 0.0f;
+    if (DAT_006fbf94 != 0) {
+        int index = FUN_004adc3c(DAT_006fbf94, id);
+        if (index >= 0) {
+            TimelineSlot* slot = &DAT_006fbf94->slots[index];
+            unsigned int kind = slot->kind;
+            if (kind == 1) end = slot->endA;
+            else if (kind == 2) end = slot->endB;
+            else if (kind == 3) end = slot->endA;
+            else if (kind == 4) end = slot->endB;
+        }
+    }
+    return end;
+}
+
+// 0x4AF5D0: ratioNum / ratioDen for kinds 3 and 4 (1 when ratioDen <= 0), 0 otherwise.
+extern "C" float FUN_004af5d0(int id) {
+    float ratio = 0.0f;
+    if (DAT_006fbf94 != 0) {
+        int index = FUN_004adc3c(DAT_006fbf94, id);
+        if (index >= 0) {
+            TimelineSlot* slot = &DAT_006fbf94->slots[index];
+            if (slot->kind == 3 || slot->kind == 4) {
+                // Through a pointer to the pair: reading the two fields directly
+                // gives different code (tried 2026-12-10).
+                float* pair = &slot->ratioNum;
+                float den = pair[1];
+                if (den > 0.0f) ratio = pair[0] / den;
+                else ratio = 1.0f;
+            }
+        }
+    }
+    return ratio;
+}
