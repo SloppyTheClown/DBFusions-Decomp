@@ -13,16 +13,14 @@ are listed in `config/v2.2.0/matched.csv`. Most are still in `src/unsorted/`
 under placeholder names (`FUN_<address>`) until their owning class is known.
 `ninja` prints the current count.
 
-Progress as of 2026-12-10 (`python tools/report.py`):
+[![Code](https://bytematch.dev/SloppyTheClown/DBFusions-Decomp.svg?mode=shield&label=Code&measure=matched_code_percent)](https://bytematch.dev/SloppyTheClown/DBFusions-Decomp)
+[![Functions](https://bytematch.dev/SloppyTheClown/DBFusions-Decomp.svg?mode=shield&label=Functions&measure=matched_functions)](https://bytematch.dev/SloppyTheClown/DBFusions-Decomp)
 
-| Side | Functions matched | Code bytes matched |
-|---|---|---|
-| Game | 3,342 / 7,809 (42.80%) | 212,972 / 2,054,752 (10.37%) |
-| Library (SDK, runtime) | 631 / 9,814 (6.43%) | 8,218 / 2,575,234 (0.32%) |
-| **All** | **3,973 / 17,623 (22.54%)** | **221,190 / 4,629,986 (4.78%)** |
-
-Most matches so far are small functions, which is why the function share is
-far ahead of the byte share.
+Live progress, split into game code and libraries (SDK, CRI, Pia, NEX,
+runtime), is on [ByteMatch](https://bytematch.dev/SloppyTheClown/DBFusions-Decomp);
+`python tools/report.py` prints the same numbers locally. Most matches so far
+are small functions, which is why the function share is far ahead of the
+byte share.
 
 Progress is published as an objdiff report (artifact `USA_v2.2.0_report`,
 read by [ByteMatch](https://bytematch.dev)). CI has no game files, so it cannot check matches itself:

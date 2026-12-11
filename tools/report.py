@@ -21,9 +21,10 @@ function's literal pool and the build includes it.
 import argparse
 import csv
 import json
+import posixpath
 import sys
 from collections import defaultdict
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / 'config' / 'v2.2.0'
@@ -37,6 +38,8 @@ SOURCE_SUFFIXES = ('.cpp', '.c', '.s')
 # original files (src/<original path>).
 UNIT_SPAN = 0x10000
 SIDES = {'game': 'Game code', 'library': 'Libraries (SDK, CRI, Pia, NEX, runtime)'}
+# Where a side's source lives, for units with nothing matched yet.
+SIDE_SOURCE_ROOTS = {'game': 'src', 'library': 'libs'}
 
 
 def fail(message: str):
@@ -99,6 +102,23 @@ def measures(functions: list[dict]) -> dict:
     }
 
 
+def unit_source_path(side: str, members: list[dict]) -> str | None:
+    """Folder for ByteMatch's "View source" (unit metadata.source_path).
+
+    Our units are address ranges, not files, so this is the deepest folder
+    holding every matched function of the unit. ByteMatch searches a folder
+    for files named after the function's start address (FUN_<address>.cpp
+    style) and falls back to the whole repo, so a broad folder still works.
+    None when the matches share no folder (library code placed in both
+    libs/ and src/unsorted/trivial/): the field is then left out and
+    ByteMatch searches the whole repo.
+    """
+    folders = [str(PurePosixPath(f['source']).parent) for f in members if f['source']]
+    if not folders:
+        return SIDE_SOURCE_ROOTS[side]
+    return posixpath.commonpath(folders) or None
+
+
 def build_report() -> dict:
     functions = {}
     for row in read_csv(FUNCTIONS_CSV):
@@ -144,6 +164,9 @@ def build_report() -> dict:
             } for f in members],
             'metadata': {'complete': complete, 'progress_categories': [side]},
         })
+        source_path = unit_source_path(side, members)
+        if source_path:
+            units[-1]['metadata']['source_path'] = source_path
 
     everything = list(functions.values())
     top = measures(everything)
