@@ -1,2 +1,8 @@
 name,instruction,source
 _ZNK12Result57D3845ValueEv,e1d000b6,"Result57D384::Value() const: return value (ldrh r0,[r0,#6]); used by 0x5727F4"
+Owned43ab0cSub240,e2800d09,"sub-object getter: add r0,r0,#0x240; used by 0x43AB0C 0x43ABA0 0x43AC10"
+Ctx3a6cdcGet304,e5900304,"context field getter: ldr r0,[r0,#0x304]; result unused at 0x3A6CDC"
+ListCount994,e590002c,"list count getter: ldr r0,[r0,#0x2c]; loop bound at 0x4A5994"
+ResourcePtrAt,e7900001,"pointer read at base+offset: ldr r0,[r0,r1]; used by 0x4B4F48"
+SetOwner3e9ba8,e5801000,"entry owner setter: str r1,[r0]; used by 0x3E9BA8"
+SetDof3db7f4,e58019b0,"setter: str r1,[r0,#0x9b0]; used by 0x3DB7F4"

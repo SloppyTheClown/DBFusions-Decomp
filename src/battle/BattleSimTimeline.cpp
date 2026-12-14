@@ -1,6 +1,5 @@
 // battle\BattleSimTimeline.cpp (0x4ADC3C-0x4AEC2C; 0x4ADB8C and 0x4AF5D0 also call the lookup, so the unit is wider). Built with armcc 5.04.
-// Not here yet: 0x4ADD44 and 0x4ADE6C (near misses), and the rest of the
-// unit up to 0x4AEC2C. The callers of the slot lookup match only with the
+// Not here yet: the rest of the unit up to 0x4AEC2C. The callers of the slot lookup match only with the
 // lookup in the same file (armcc then knows which registers it keeps).
 #include "battle/BattleSimTimeline.h"
 
@@ -25,6 +24,39 @@ extern "C" __declspec(noinline) int FUN_004adc3c(BattleSimTimeline* timeline, in
     return freeIndex;
 }
 
+// 0x4ADBF8: value28 of the slot with this id, 0 if none.
+extern "C" float FUN_004adbf8(int id) {
+    float value = 0.0f;
+    if (DAT_006fbf94 != 0) {
+        int index = FUN_004adc3c(DAT_006fbf94, id);
+        if (index >= 0) {
+            value = DAT_006fbf94->slots[index].value28;
+        }
+    }
+    return value;
+}
+
+// 0x4ADD44: set value28 of the slot with this id.
+extern "C" void FUN_004add44(int id, float value) {
+    if (DAT_006fbf94 != 0) {
+        int index = FUN_004adc3c(DAT_006fbf94, id);
+        if (index >= 0) {
+            BattleSimTimeline* timeline = DAT_006fbf94;
+            timeline->slots[index].value28 = value;
+        }
+    }
+}
+
+// 0x4ADE6C: add to value2C of the slot with this id.
+extern "C" void FUN_004ade6c(int id, float add) {
+    if (DAT_006fbf94 != 0) {
+        int index = FUN_004adc3c(DAT_006fbf94, id);
+        if (index >= 0) {
+            BattleSimTimeline* timeline = DAT_006fbf94;
+            timeline->slots[index].value2C = timeline->slots[index].value2C + add;
+        }
+    }
+}
 
 // 0x4ADC88
 extern "C" float FUN_004adc88(int id) {

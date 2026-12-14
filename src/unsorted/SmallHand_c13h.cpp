@@ -309,23 +309,8 @@ struct Obj_58e15c { u8 pad[0x184]; u32 w184; u8 p188[0x460 - 0x188]; char* p460;
 
 extern "C" int FUN_0058cb2c(Obj_58e15c* o, char* e, int k);
 
-extern "C" u32 FUN_0058e15c(Obj_58e15c* o, int k) {
-    if (k == 0x1ff) {
-        return o->w464 + o->w184;
-    }
-    u32 count = 0;
-    u32 i = 0;
-    for (; i < o->w464; i++) {
-        if (o->w184 > i) {
-            count++;
-        } else {
-            if (FUN_0058cb2c(o, o->p460 + 0x26 + (i - o->w184) * 0x30, k) != 0) {
-                count++;
-            }
-        }
-    }
-    return count;
-}
+// FUN_0058e15c: moved to SmallHand_c15j_gs38.cpp (its callers there need it in the same file).
+extern "C" u32 FUN_0058e15c(Obj_58e15c* o, int k);
 
 // --- 0x40CA54 ---
 

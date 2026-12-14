@@ -290,7 +290,8 @@ struct DT0c4 { int year, month, day, hour, min, sec; };
 
 struct Tm0c4 { int sec, min, hour, mday, mon, year, wday, yday, isdst, p24, p28; };
 
-extern "C" void FUN_005970c4(const DT0c4* s, Tm0c4* t) {
+// noinline: 0x56B874 below calls it; retail keeps the call (c15j gs list 37).
+extern "C" __attribute__((noinline)) void FUN_005970c4(const DT0c4* s, Tm0c4* t) {
     t->sec = 0; t->min = 0; t->hour = 0; t->mday = 0; t->mon = 0; t->year = 0;
     t->wday = 0; t->yday = 0; t->isdst = 0; t->p24 = 0; t->p28 = 0;
     t->year = s->year - 1900;
@@ -299,6 +300,25 @@ extern "C" void FUN_005970c4(const DT0c4* s, Tm0c4* t) {
     t->hour = s->hour;
     t->min = s->min;
     t->sec = s->sec;
+}
+
+// 0x56B874: date/time plus N hours (via struct tm, then back with FUN_0056b7dc).
+// Lives here because it needs FUN_005970c4 visible in the same file (c15j gs list 37).
+extern "C" void FUN_0056b7dc(DT0c4* d, Tm0c4* t);
+
+extern "C" void FUN_0056b874(DT0c4* d, int hours) {
+    Tm0c4 t;
+    FUN_005970c4(d, &t);
+    t.hour += hours;
+    FUN_0056b7dc(d, &t);
+}
+
+// 0x56B3B4: date/time plus N minutes (same shape as 0x56B874; needs FUN_005970c4 in this file, c15j gs list 44).
+extern "C" void FUN_0056b3b4(DT0c4* d, int minutes) {
+    Tm0c4 t;
+    FUN_005970c4(d, &t);
+    t.min += minutes;
+    FUN_0056b7dc(d, &t);
 }
 
 // --- 0x59726C ---

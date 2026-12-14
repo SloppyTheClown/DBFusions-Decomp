@@ -1,7 +1,7 @@
 // Same code as FUN_005d0620 (libs/unsorted/src/FUN_005d0620.cpp): its source with the
 // placeholder names of this copy's callees and data.
 // armcc: 4.1
-// 0x5D33D8: pushes a node list (siblings via +8, children via +0xC,
+// 0x1E2F24: pushes a node list (siblings via +8, children via +0xC,
 // recursively) onto the owner's free list at +4. Same source as the 5.04
 // FUN_005d71b0, built with 4.1 here.
 struct FreeNode5D0620 {
@@ -17,10 +17,10 @@ struct FreeList5D0620 {
 
 // Pushes a node tree (siblings via next, children recursively) onto the
 // owner's free list.
-extern "C" void FUN_005d33d8(FreeList5D0620* list, FreeNode5D0620* node)
+extern "C" void FUN_001e2f24(FreeList5D0620* list, FreeNode5D0620* node)
 {
     while (node != 0) {
-        FUN_005d33d8(list, node->children);
+        FUN_001e2f24(list, node->children);
         FreeNode5D0620* next = node->next;
         node->children = list->freeHead;
         list->freeHead = node;

@@ -157,98 +157,20 @@ struct Ob8e350 { u8 p0[0x3a4]; Ent8e350 arr[1]; u32 cnt; u8 p450[0x30]; Ent8e350
 
 extern "C" int FUN_0058cb2c(void* o, void* e, int key);
 
-extern "C" Ent8e350* FUN_0058e350(Ob8e350* o, u32 n, int key) {
-    if (key == 0x1ff) {
-        if (n < o->cnt) {
-            return &o->arr[n];
-        }
-        return &o->ext[n - o->cnt];
-    }
-    u32 i = 0;
-    if (o->extCnt != -o->cnt) {
-      do {
-        if (i < o->cnt) {
-            if (n == 0) {
-                return &o->arr[i];
-            }
-            n--;
-        } else {
-            if (FUN_0058cb2c(o, o->ext[i - o->cnt].f9c, key)) {
-                if (n == 0) {
-                    return &o->ext[i - o->cnt];
-                }
-                n--;
-            }
-        }
-        i++;
-      } while (i < o->extCnt + o->cnt);
-    }
-    return 0;
-}
+// FUN_0058e350: moved to SmallHand_c15j_gs38.cpp (its callers there need it in the same file).
+extern "C" Ent8e350* FUN_0058e350(Ob8e350* o, u32 n, int key);
 
 // --- 0x58E538: same search on the second array pair
 struct Ob8e538 { u8 p0[0x2f8]; Ent8e350 arr[1]; u32 cnt; u8 p3a4[0xd4]; Ent8e350* ext; u32 extCnt; };
 
-extern "C" Ent8e350* FUN_0058e538(Ob8e538* o, u32 n, int key) {
-    if (key == 0x1ff) {
-        if (n < o->cnt) {
-            return &o->arr[n];
-        }
-        return &o->ext[n - o->cnt];
-    }
-    u32 i = 0;
-    if (o->extCnt != -o->cnt) {
-      do {
-        if (i < o->cnt) {
-            if (n == 0) {
-                return &o->arr[i];
-            }
-            n--;
-        } else {
-            if (FUN_0058cb2c(o, o->ext[i - o->cnt].f9c, key)) {
-                if (n == 0) {
-                    return &o->ext[i - o->cnt];
-                }
-                n--;
-            }
-        }
-        i++;
-      } while (i < o->extCnt + o->cnt);
-    }
-    return 0;
-}
+// FUN_0058e538: moved to SmallHand_c15j_gs38.cpp (its callers there need it in the same file).
+extern "C" Ent8e350* FUN_0058e538(Ob8e538* o, u32 n, int key);
 
 // --- 0x58E674: same search on the third array pair
 struct Ob8e674 { u8 p0[0x24c]; Ent8e350 arr[1]; u32 cnt; u8 p2f8[0x178]; Ent8e350* ext; u32 extCnt; };
 
-extern "C" Ent8e350* FUN_0058e674(Ob8e674* o, u32 n, int key) {
-    if (key == 0x1ff) {
-        if (n < o->cnt) {
-            return &o->arr[n];
-        }
-        return &o->ext[n - o->cnt];
-    }
-    u32 i = 0;
-    if (o->extCnt != -o->cnt) {
-      do {
-        if (i < o->cnt) {
-            if (n == 0) {
-                return &o->arr[i];
-            }
-            n--;
-        } else {
-            if (FUN_0058cb2c(o, o->ext[i - o->cnt].f9c, key)) {
-                if (n == 0) {
-                    return &o->ext[i - o->cnt];
-                }
-                n--;
-            }
-        }
-        i++;
-      } while (i < o->extCnt + o->cnt);
-    }
-    return 0;
-}
+// FUN_0058e674: moved to SmallHand_c15j_gs38.cpp (its callers there need it in the same file).
+extern "C" Ent8e350* FUN_0058e674(Ob8e674* o, u32 n, int key);
 
 // --- 0x40BFD8: constructor-like init of a record from two source records and a float
 struct Src40bfd8 { int a0; int a4; int a8; int ac; int a10; int a14; int a18; int a1c; u8 p20[0x18]; int a38; };

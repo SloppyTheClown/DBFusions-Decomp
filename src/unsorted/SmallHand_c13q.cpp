@@ -140,69 +140,21 @@ struct Lst58cfc8 { u8 p0[0x120]; Ent58cfc8 inl[1]; u32 cntA; u8 p154[0x458 - 0x1
 
 extern "C" int FUN_0058cb2c(void* o, void* e, int type);
 
-extern "C" Ent58cfc8* FUN_0058cfc8(Lst58cfc8* o, u32 idx, int type) {
-    if (type == 0x1ff) {
-        if (idx < o->cntA) return &o->inl[idx];
-        return &o->heap[idx - o->cntA];
-    }
-    u32 i = 0;
-    if (o->cntB == -o->cntA) return 0;
-    do {
-        if (i < o->cntA) {
-            if (idx == 0) return &o->inl[i];
-        } else {
-            if (FUN_0058cb2c(o, &o->heap[i - o->cntA].f26, type) == 0) continue;
-            if (idx == 0) return &o->heap[i - o->cntA];
-        }
-        idx--;
-    } while (++i < o->cntB + o->cntA);
-    return 0;
-}
+// FUN_0058cfc8: moved to SmallHand_c15j_gs38.cpp (its callers there need it in the same file).
+extern "C" Ent58cfc8* FUN_0058cfc8(Lst58cfc8* o, u32 idx, int type);
 
 // --- 0x58D0F0: same walk on the second list (inline slot at 0x154, heap at 0x460)
 struct Ent58d0f0 { u8 p[0x26]; u8 f26; u8 rest[9]; };
 
 struct Lst58d0f0 { u8 p0[0x154]; Ent58d0f0 inl[1]; u32 cntA; u8 p188[0x460 - 0x188]; Ent58d0f0* heap; u32 cntB; };
 
-extern "C" Ent58d0f0* FUN_0058d0f0(Lst58d0f0* o, u32 idx, int type) {
-    if (type == 0x1ff) {
-        if (idx < o->cntA) return &o->inl[idx];
-        return &o->heap[idx - o->cntA];
-    }
-    u32 i = 0;
-    if (o->cntB == -o->cntA) return 0;
-    do {
-        if (i < o->cntA) {
-            if (idx == 0) return &o->inl[i];
-        } else {
-            if (FUN_0058cb2c(o, &o->heap[i - o->cntA].f26, type) == 0) continue;
-            if (idx == 0) return &o->heap[i - o->cntA];
-        }
-        idx--;
-    } while (++i < o->cntB + o->cntA);
-    return 0;
-}
+// FUN_0058d0f0: moved to SmallHand_c15j_gs38.cpp (its callers there need it in the same file).
+extern "C" Ent58d0f0* FUN_0058d0f0(Lst58d0f0* o, u32 idx, int type);
 
 // --- 0x58D58C: same walk, 20-byte entries (inline slot at 0x188, heap at 0x488)
 struct Ent58d58c { u8 p[8]; u8 f8; u8 rest[11]; };
 
 struct Lst58d58c { u8 p0[0x188]; Ent58d58c inl[1]; u32 cntA; u8 p1a0[0x488 - 0x1a0]; Ent58d58c* heap; u32 cntB; };
 
-extern "C" Ent58d58c* FUN_0058d58c(Lst58d58c* o, u32 idx, int type) {
-    if (type == 0x1ff) {
-        if (idx < o->cntA) return &o->inl[idx];
-        return &o->heap[idx - o->cntA];
-    }
-    u32 i = 0;
-    if (o->cntB == -o->cntA) return 0;
-    do {
-        if (i < o->cntA) {
-            if (idx == 0) return &o->inl[i];
-        } else {
-            if (FUN_0058cb2c(o, &o->heap[i - o->cntA].f8, type) == 0) continue;
-            if (idx == 0) return &o->heap[i - o->cntA];
-        }
-        idx--;
-    } while (++i < o->cntB + o->cntA);
-    return 0;
-}
+// FUN_0058d58c: moved to SmallHand_c15j_gs38.cpp (its callers there need it in the same file).
+extern "C" Ent58d58c* FUN_0058d58c(Lst58d58c* o, u32 idx, int type);

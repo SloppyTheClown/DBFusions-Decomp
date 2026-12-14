@@ -21,21 +21,8 @@ extern "C" Rec80e0* FUN_0013c5e0(Obj80e0* o, int a, int key, int b, int c);
 
 extern "C" void FUN_00124ff4(Obj80e0* o);
 
-// --- 0x5381B4: same as 0x5380E0 but the key is passed by value
-extern "C" void FUN_005381b4(Obj80e0* o, int key, u32 a2, int a3, int s0, int s1, int s2) {
-    int n = o->f508;
-    if (n > 0 && o->e[n].key == key) return;
-    if (s0 < 0) s0 = o->f24;
-    if (s1 < 0) s1 = o->f28;
-    if (s2 < 0) s2 = o->f2c;
-    if (n > 0 && a3 != 0) {
-        FUN_0013c674(o, 0, key, s0, s1);
-        Ent80e0* e = &o->e[o->f508];
-        e->b10 = 1;
-    }
-    FUN_0013c5e0(o, 7, key, a2, s0 + s1 + s2);
-    if (o->b1e) FUN_00124ff4(o);
-}
+// FUN_005381b4: moved to SmallHand_c15j_gs45.cpp (its callers there need it in the same file).
+extern "C" void FUN_005381b4(Obj80e0* o, int key, u32 a2, int a3, int s0, int s1, int s2);
 
 // --- 0x5488A4 ---
 

@@ -79,20 +79,8 @@ struct Obj8e7b0 { u8 p0[0x468]; Ent8e7b0* arr; u32 n46c; };
 
 extern "C" int FUN_0058cb2c(Obj8e7b0* o, void* p, int key);
 
-extern "C" Ent8e7b0* FUN_0058e7b0(Obj8e7b0* o, u32 skip, int key) {
-    if (key == 0x1ff) {
-        return &o->arr[skip];
-    }
-    for (u32 i = 0; i < o->n46c; i++) {
-        if (FUN_0058cb2c(o, o->arr[i].f9c, key)) {
-            if (skip == 0) {
-                return &o->arr[i];
-            }
-            skip--;
-        }
-    }
-    return 0;
-}
+// FUN_0058e7b0: moved to SmallHand_c15j_gs38.cpp (its callers there need it in the same file).
+extern "C" Ent8e7b0* FUN_0058e7b0(Obj8e7b0* o, u32 skip, int key);
 
 // --- 0x480A94: queue every active item of two lists
 struct Glob0a94 { u8 p0[0x24]; int n24; };

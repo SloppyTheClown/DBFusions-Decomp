@@ -389,7 +389,8 @@ extern "C" void FUN_004f33fc(int i, u32 add) {
 
 // --- 0x4F375C ---
 
-extern "C" void FUN_004f375c(int i, u32 v) {
+// noinline: 0x4F3718 below only gets retail's str lr frame with this callee visible (c15j gs list 44).
+extern "C" __attribute__((noinline)) void FUN_004f375c(int i, u32 v) {
     u32* c = Counters();
     if (c[i] != v) MarkDirty();
     c[i] = v;
@@ -439,4 +440,13 @@ extern "C" bool FUN_004ead60(Od60* o, int k) {
     float d = o->Distance(k);
     float lim = 1.0f + o->reach * 0.5f;
     return d < lim;
+}
+
+// --- 0x4F3718: reset save counters 0x1A..0x1E to zero (last call is a tail call)
+extern "C" void FUN_004f3718() {
+    FUN_004f375c(0x1a, 0);
+    FUN_004f375c(0x1b, 0);
+    FUN_004f375c(0x1c, 0);
+    FUN_004f375c(0x1d, 0);
+    FUN_004f375c(0x1e, 0);
 }
