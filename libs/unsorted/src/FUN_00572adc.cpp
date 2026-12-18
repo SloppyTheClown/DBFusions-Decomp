@@ -1,4 +1,4 @@
-// Same code as FUN_005727f4 (src/unsorted/FUN_005727f4.cpp): its source with the
+// Same code as FUN_005727f4 (src/unsorted/functions/0057/FUN_005727f4.cpp): its source with the
 // placeholder names of this copy's callees and data.
 // armcc: 4.1
 // 0x572ADC: reads a 16-bit value of the target object through an 8-byte

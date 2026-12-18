@@ -1,4 +1,4 @@
-// Same code as FUN_0055a358 (src/unsorted/SmallHand_c15i_41.cpp): its source with the
+// Same code as FUN_0055a358 (src/unsorted/batches/c15/SmallHand_c15i_41.cpp): its source with the
 // placeholder names of this copy's callees and data.
 // armcc: 4.1
 // Small game functions matched by hand (hand batch c15i, Opus, 2026-12-12)

@@ -1,4 +1,4 @@
-// Same code as FUN_005dbab0 (src/unsorted/FUN_005dbab0.cpp): its source with the
+// Same code as FUN_005dbab0 (src/unsorted/functions/005d/FUN_005dbab0.cpp): its source with the
 // placeholder names of this copy's callees and data.
 // armcc: 4.1
 // 0x5DBB08: invokes a bound pointer-to-member-function (target object at +4,

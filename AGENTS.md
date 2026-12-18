@@ -55,7 +55,9 @@ their verbs to this project.
   place.py writes that word over each `bl` to it. For an empty callee
   (`e1a00000`) it also does so for a conditional `bl`.
 * File placement: `src/<original path>` when the binary names the file
-  (`Z:\DOF\program\src\...` strings), else `src/unsorted/FUN_<address>.cpp`.
+  (`Z:\DOF\program\src\...` strings), else `src/unsorted/functions/<first 4 digits>/FUN_<address>.cpp`
+  (`functions/0038/FUN_0038652c.cpp`). Files with many small hand-matched functions go to
+  `src/unsorted/batches/<batch>/`.
   Library code (`// armcc: 4.1`) goes under `libs/<library>/`: Nintendo SDK
   in `libs/nn/src/nn/<module>/` (headers `libs/nn/include/nn/`), library
   functions of unknown family in `libs/unsorted/src/FUN_<address>.cpp`.
