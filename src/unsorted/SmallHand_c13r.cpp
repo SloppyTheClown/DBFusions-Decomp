@@ -112,7 +112,7 @@ struct Ent95ec { int ref; int m4; int m8; int mc; };
 
 struct Obj95ec { int heap; };
 
-extern "C" int* FUN_005096c0(Obj95ec* o);
+extern "C" int* FUN_005096c0(Obj95ec* o, void* entry);
 
 extern "C" Ent95ec* FUN_00113bd8(Obj95ec* o, int k);
 
@@ -120,8 +120,8 @@ extern "C" void FUN_0010bbd4(void* p);
 
 extern "C" void FUN_001570d0(int heap, int h);
 
-extern "C" void FUN_005095ec(Obj95ec* o) {
-    int* k = FUN_005096c0(o);
+extern "C" void FUN_005095ec(Obj95ec* o, void* entry) {
+    int* k = FUN_005096c0(o, entry);
     if (k != 0) {
         Ent95ec* e = FUN_00113bd8(o, k[1]);
         if (e != 0) {

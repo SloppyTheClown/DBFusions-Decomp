@@ -2,6 +2,7 @@
 // Assembled from a hand batch: each function keeps only the types
 // it needs. Names and layouts are placeholders; offsets, constants and
 // hashes come from the retail code.
+#include "game/character_limit.h"
 
 #include "unsorted/SceneNodeCalls.h"
 #include "unsorted/Obj373194.h"
@@ -204,7 +205,7 @@ extern "C" void FUN_003e7b38(O3e7b* o) {
     if (o->mdc4 == 0) {
         int none = -1;
         o->m52d0 = none;
-        FUN_003c2ffc(o->m52d4, 0x44c, none, 1);
+        FUN_003c2ffc(o->m52d4, SYSTEM_CHARACTER(0xC), none, 1);
         S3e7b* s = &o->s;
         s->mc = o->m52d0;
         FUN_003cdb74(s);

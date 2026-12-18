@@ -120,10 +120,10 @@ extern "C" void FUN_003e0c24(Owner13c* self)
 // --- 0x41b64c: set slot value and load the common chara anim/timeline files for slot index
 struct Slot41b { char p0[0x54]; void* f54; int p58; void* f5c; char p60[0x44]; int fa4; };   // 0x58-byte stride
 struct Obj41b { char p0[0x24]; Heap* heap; };
-extern "C" void FUN_0041a6b0(Obj41b* self);
+extern "C" void FUN_0041a6b0(Obj41b* self, int index, int value);
 extern "C" void FUN_0041b64c(Obj41b* self, int index, int value)
 {
-    FUN_0041a6b0(self);
+    FUN_0041a6b0(self, index, value);
     Slot41b* s = (Slot41b*)((char*)self + index * 0x58);
     s->fa4 = value;
     char path[0x40];

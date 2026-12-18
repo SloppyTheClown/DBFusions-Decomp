@@ -29,6 +29,9 @@ def include_dirs() -> list:
 # Placeholder names carry their own address, so only real names and Thumb
 # functions need a row in symbols.csv.
 PLACEHOLDER = re.compile(r'^(FUN|DAT)_([0-9a-fA-F]{8})$')
+# The same names as the C++ compiler mangles them: `void FUN_0010abcd(int)` -> _Z12FUN_0010abcdi,
+# `void Foo::FUN_0010abcd()` -> _ZN3Foo12FUN_0010abcdEv (12 = the name's length).
+MANGLED_PLACEHOLDER = re.compile(r'^_Z(?:NK?(?:\d+[A-Za-z_]\w*?)+)?12(FUN|DAT)_([0-9a-fA-F]{8})')
 
 
 class Target:
@@ -65,7 +68,7 @@ class Target:
         if name in self.symbols:
             address, kind = self.symbols[name]
             return address | 1 if kind == 'thumb' else address
-        placeholder = PLACEHOLDER.match(name)
+        placeholder = PLACEHOLDER.match(name) or MANGLED_PLACEHOLDER.match(name)
         if placeholder:
             address = int(placeholder[2], 16)
             return address | 1 if address in self.thumb else address
@@ -114,6 +117,21 @@ def wants_armcc41(source) -> bool:
     """True when the source file carries the `// armcc: 4.1` marker."""
     with open(source, encoding='utf-8', errors='replace') as text:
         return any(line.strip() == COMPILER_MARKER for _, line in zip(range(MARKER_LINES), text))
+
+
+FLAGS_MARKER = '// armcc-flags:'
+
+
+def extra_flags(source) -> list:
+    """Flags from a `// armcc-flags: ...` line near the top of the file.
+
+    For library files whose original build used other settings (zlib: C90...).
+    They go after the target's flags, and armcc lets the last one win."""
+    with open(source, encoding='utf-8', errors='replace') as text:
+        for _, line in zip(range(MARKER_LINES), text):
+            if line.startswith(FLAGS_MARKER):
+                return line[len(FLAGS_MARKER):].split()
+    return []
 
 
 def compiler(source=None) -> str:

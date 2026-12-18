@@ -9,5 +9,5 @@
 // Kept apart from thunks.cpp: its declarations clash with that file's.
 
 // 0x193520
-extern "C" void FUN_00193528(void*);
-extern "C" void FUN_00193520(unsigned char* object) { FUN_00193528(object + 8); }
+extern "C" void FUN_00193528(void*, int arg1, int arg2, int arg3);
+extern "C" void FUN_00193520(unsigned char* object, int arg1, int arg2, int arg3) { FUN_00193528(object + 8, arg1, arg2, arg3); }

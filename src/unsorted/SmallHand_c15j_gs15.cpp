@@ -77,14 +77,15 @@ extern "C" void FUN_003ce8c0(Obj3ce* o)
 struct Obj405 { char p0[0x174]; int x174; char p178[0x2c]; float f1a4; };
 extern "C" char DAT_0077271c[];
 extern "C" int FUN_0055ece4(void* tbl, int key);
-extern "C" void FUN_00560474(float f);
+extern "C" void FUN_00560474(float f, int object);
 extern "C" void FUN_00405fa4(Obj405* o, int flag, float f)
 {
     o->f1a4 = f;
     if (flag != 0) {
         char* tbl = DAT_0077271c;
-        if (FUN_0055ece4(tbl, o->x174) != 0)
-            FUN_00560474(f);
+        int found = FUN_0055ece4(tbl, o->x174);
+        if (found != 0)
+            FUN_00560474(f, found);
     }
 }
 

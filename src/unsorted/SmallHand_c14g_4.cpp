@@ -16,7 +16,7 @@ extern "C" Gdf4* DAT_006fcdf4;
 extern "C" void FUN_004316a4(O609c* o, int a, int b, int c);
 extern "C" void FUN_00431064(O609c* o, int x);
 // Stores through extern-linkage inline setters (not plain stores): stop armcc
-// sharing the constant with a later use (c14f lever, Tools/try_ptr_setter.py).
+// sharing the constant with a later use (c14f lever, pointer-setter sweep).
 template<class T> inline void PSet_0043609c_2(T* g, unsigned char v) { g->m3c = v; }
 template<class T> inline void PSet_0043609c_0(T* g, unsigned char v) { g->m1087 = v; }
 extern "C" int FUN_0043609c(O609c* o) {

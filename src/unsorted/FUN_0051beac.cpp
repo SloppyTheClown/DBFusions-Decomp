@@ -10,15 +10,15 @@ struct Obj {
     char field_0a;      // 0x0A
 };
 
-extern "C" void FUN_0052c730();
-extern "C" void FUN_0052c910();
+extern "C" void FUN_0052c730(Obj* obj);
+extern "C" void FUN_0052c910(Obj* obj);
 
 extern "C" void FUN_0051beac(Obj* obj, int value) {
     if (obj->field_0a == value) return;
     obj->field_0a = (char)value;
     if (value == 0) {
-        FUN_0052c910();
+        FUN_0052c910(obj);
         return;
     }
-    FUN_0052c730();
+    FUN_0052c730(obj);
 }

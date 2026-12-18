@@ -12,9 +12,9 @@ struct Outer_43d1d8 {
 };
 
 extern "C" void* DAT_006fef08;
-extern "C" void FUN_0051a714(void* p, float f);
+extern "C" void FUN_0051a714(void* p, float f, int arg1);
 
-extern "C" void FUN_0043d1d8(Outer_43d1d8* arg) {
+extern "C" void FUN_0043d1d8(Outer_43d1d8* arg, int arg1) {
     float f = arg->holder.value;
-    FUN_0051a714(DAT_006fef08, f);
+    FUN_0051a714(DAT_006fef08, f, arg1);
 }

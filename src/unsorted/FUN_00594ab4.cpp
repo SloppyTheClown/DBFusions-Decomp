@@ -6,6 +6,6 @@
 // function's owner is known, then it moves to that owner's file.
 
 // 0x594AB4
-extern "C" void FUN_004f562c();
-extern "C" void FUN_00594ac4();
-extern "C" void FUN_00594ab4() { FUN_004f562c(); FUN_00594ac4(); }
+extern "C" void* FUN_004f562c();
+extern "C" void FUN_00594ac4(void* object);
+extern "C" void FUN_00594ab4() { FUN_00594ac4(FUN_004f562c()); }

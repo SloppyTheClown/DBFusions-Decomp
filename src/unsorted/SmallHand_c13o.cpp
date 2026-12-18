@@ -21,9 +21,8 @@ struct O68 { u8 p0[0x68]; u8 flags; u8 p69[3]; C28* c6c; C44* c70; };
 
 extern "C" void FUN_0051c24c(void* w, void* t);
 
-// Declared int with no return statement: the original returned a value (armcc only warns); with void the
-// register choice differs (int-return lever, Tools/try_int_return.py, 2026-12-10).
-extern "C" int FUN_00515db0(O68* o) {
+// The barrier emits no code; without it the last call becomes a tail call and the registers differ.
+extern "C" void FUN_00515db0(O68* o) {
     u8 f = o->flags;
     if (f & 2) return;
     f |= 2;
@@ -48,12 +47,12 @@ extern "C" int FUN_00515db0(O68* o) {
             if (!(h & 1)) FUN_0051c24c(DAT_006fe81c + 0x9c, d);
         }
     }
+    __schedule_barrier();
 }
 
 // --- 0x5160F8: mirror of 0x515DB0 with bits 1 / 2 swapped
-// Declared int with no return statement: the original returned a value (armcc only warns); with void the
-// register choice differs (int-return lever, Tools/try_int_return.py, 2026-12-10).
-extern "C" int FUN_005160f8(O68* o) {
+// The barrier emits no code; without it the last call becomes a tail call and the registers differ.
+extern "C" void FUN_005160f8(O68* o) {
     u8 f = o->flags;
     if (f & 1) return;
     f |= 1;
@@ -78,6 +77,7 @@ extern "C" int FUN_005160f8(O68* o) {
             if (!(h & 1)) FUN_0051c24c(DAT_006fe81c + 0x9c, d);
         }
     }
+    __schedule_barrier();
 }
 
 // --- 0x3EA194: replace every occurrence of a UTF-16 key in a string by another string
@@ -91,15 +91,16 @@ extern "C" void FUN_00100914(void* d, void* s);
 
 extern "C" void FUN_0010302a(void* d, void* s);
 
-// Declared int with no return statement: the original returned a value (armcc only warns); with void the
-// register choice differs (int-return lever, Tools/try_int_return.py, 2026-12-10).
-extern "C" int FUN_003ea194(u16* s, u16* key, u16* repl) {
+// for (;;) with a break, not while (): gives retail's register choice.
+extern "C" void FUN_003ea194(u16* s, u16* key, u16* repl) {
     u16 head[0x400];
     u16 tail[0x400];
     FUN_00301e60(head, 0x800);
     FUN_00301e60(tail, 0x800);
     u16* p;
-    while ((p = FUN_00100a48(s, key)) != 0) {
+    for (;;) {
+        p = FUN_00100a48(s, key);
+        if (p == 0) break;
         FUN_001005c0(head, s, p - s);
         FUN_00100914(tail, p + FUN_00100958(key));
         FUN_00100914(s, head);
@@ -132,9 +133,8 @@ static inline void Drop2d10(Od10* o) {
     }
 }
 
-// Declared int with no return statement: the original returned a value (armcc only warns); with void the
-// register choice differs (int-return lever, Tools/try_int_return.py, 2026-12-10).
-extern "C" int FUN_00515d10(Od10* o) {
+// The barrier emits no code; without it the last call becomes a tail call and the registers differ.
+extern "C" void FUN_00515d10(Od10* o) {
     if (o->flags & 2) {
         o->flags &= ~2;
         if (!(o->flags & 1)) {
@@ -142,13 +142,13 @@ extern "C" int FUN_00515d10(Od10* o) {
             Drop2d10(o);
         }
     }
+    __schedule_barrier();
 }
 
 // --- 0x515F48 ---
 
-// Declared int with no return statement: the original returned a value (armcc only warns); with void the
-// register choice differs (int-return lever, Tools/try_int_return.py, 2026-12-10).
-extern "C" int FUN_00515f48(Od10* o) {
+// The barrier emits no code; without it the last call becomes a tail call and the registers differ.
+extern "C" void FUN_00515f48(Od10* o) {
     if (o->flags & 1) {
         o->flags &= ~1;
         if (!(o->flags & 2)) {
@@ -156,4 +156,5 @@ extern "C" int FUN_00515f48(Od10* o) {
             Drop2d10(o);
         }
     }
+    __schedule_barrier();
 }

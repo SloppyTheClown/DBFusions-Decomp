@@ -6,12 +6,12 @@ struct Object_1ac_540298 {
     void* field_1b0;      // +0x1B0
 };
 
-extern "C" void FUN_00155fb0(void* arg);
+extern "C" void FUN_00155fb0(void* arg, int value);
 
 extern "C" void FUN_00540298(Object_1ac_540298* obj, int value) {
     if (obj->field_1ac == value) {
         return;
     }
     obj->field_1ac = value;
-    FUN_00155fb0(obj->field_1b0);
+    FUN_00155fb0(obj->field_1b0, value);
 }

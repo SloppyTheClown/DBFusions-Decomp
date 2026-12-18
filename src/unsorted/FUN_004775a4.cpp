@@ -9,13 +9,13 @@ struct Obj_4775a4 {
     int field_3b58;
 };
 
-extern "C" void FUN_0048f0c4(int x);
+extern "C" void FUN_0048f0c4(int x, float farg0);
 extern "C" void FUN_0042f9d0(Obj_4775a4* obj, float f);
 extern "C" void FUN_005013cc(int handle, float* vec3);
 
 extern "C" void FUN_004775a4(Obj_4775a4* obj, float f) {
     float vec[3];
-    FUN_0048f0c4(obj->field_25f0);
+    FUN_0048f0c4(obj->field_25f0, f);
     FUN_0042f9d0(obj, f);
     if (obj->field_3b58 != 0) {
         vec[0] = f;

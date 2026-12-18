@@ -39,13 +39,13 @@ typedef unsigned short u16;
 struct Ent42e { char p0[0xd8]; };
 struct Src42e { char p0[0x74]; Ent42e* x74; };
 struct Obj42e { char p0[0xe14]; char sub[4]; };
-extern "C" int FUN_0058d1f0(void* s);
+extern "C" int FUN_0058d1f0(void* s, int key);
 extern "C" int FUN_0040c0e8(void* a, int b, Ent42e* c, void* d, int e);
 
-extern "C" int FUN_0042e778(Obj42e* o, int unused, Src42e* s, int e, int idx)
+extern "C" int FUN_0042e778(Obj42e* o, int key, Src42e* s, int e, int idx)
 {
     char* t = o->sub;
-    int r = FUN_0058d1f0(s);
+    int r = FUN_0058d1f0(s, key);
     int i = idx;
     if (i < 0) i = *(u16*)((char*)r + 0x114);
     Ent42e* arr = s->x74;
@@ -58,15 +58,16 @@ struct Slot443 { u8 b0; char p0[0xf]; void* x10; };
 struct Obj443 { char p0[0x44]; Slot443* slot[1]; };
 extern "C" char DAT_0077271c[];
 extern "C" int FUN_0055ece4(void* p, void* h);
-extern "C" void FUN_0056840c();
+extern "C" void FUN_0056840c(int object);
 extern "C" void FUN_005012f4(void* p);
 
 extern "C" void FUN_004437b8(Obj443* o, int idx, int keep)
 {
     void* h = o->slot[idx]->x10;
     if (h != 0) {
-        if (FUN_0055ece4(DAT_0077271c, h) != 0) {
-            FUN_0056840c();
+        int found = FUN_0055ece4(DAT_0077271c, h);
+        if (found != 0) {
+            FUN_0056840c(found);
             FUN_005012f4(o->slot[idx]->x10);
         }
         o->slot[idx]->x10 = 0;
@@ -76,15 +77,15 @@ extern "C" void FUN_004437b8(Obj443* o, int idx, int keep)
 
 // --- 0x55524c: clamp a float to [0,1] (MAX(0, MIN(v, 1)) macros), pass it to x4, then apply x44
 struct Obj555 { int p0; void* x4; char p1[0x3c]; int x44; };
-extern "C" void FUN_001b34a4(void* p, float v);
+extern "C" void FUN_001b34a4(void* p, float v, int arg1);
 extern "C" void FUN_001887c8(void* p, int a);
 #define MIN555(a, b) ((a) < (b) ? (a) : (b))
 #define MAX555(a, b) ((a) > (b) ? (a) : (b))
 
-extern "C" void FUN_0055524c(Obj555* o, float v)
+extern "C" void FUN_0055524c(Obj555* o, float v, int arg1)
 {
     v = MAX555(0.0f, MIN555(v, 1.0f));
-    FUN_001b34a4(o->x4, v);
+    FUN_001b34a4(o->x4, v, arg1);
     FUN_001887c8(o->x4, o->x44);
 }
 

@@ -11,7 +11,7 @@ struct Sub388;
 struct Sub388Vt { void* p0[2]; void (*f8)(Sub388*); };            // +0x8: clear
 struct Sub388 { Sub388Vt* vt; char p4[0x304]; int f308; };
 struct Obj388 { char p0[0x10]; Sub388 sub; char p31c[0x334 - 0x31c]; Node388* n334; Node388* n338; };
-extern "C" void FUN_003885a0(Obj388* self);
+extern "C" void FUN_003885a0(Obj388* self, int a);
 extern "C" void FUN_0038652c(Sub388* s, int id, int a, int b);
 extern "C" void FUN_003857e0(Sub388* s, int on);
 extern "C" void FUN_003888a4(Obj388* self, int a);
@@ -30,7 +30,7 @@ static inline void Reset(Sub388* s, int id, int a, int b, int zero)
 
 extern "C" void FUN_00388a30(Obj388* self, int a, int id)
 {
-    FUN_003885a0(self);
+    FUN_003885a0(self, a);
     Sub388* s = &self->sub;
     Reset(s, id, -1, -1, 0);                      // -1, -1: default params of FUN_0038652c
     if (id) {

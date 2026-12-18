@@ -19,7 +19,7 @@ struct Object_56cc30 {
 };
 
 extern "C" void* FUN_0013f120(void* param, int size);
-extern "C" void FUN_0056cb48();
+extern "C" void FUN_0056cb48(void* object);
 
 extern "C" GlobalState_56cc30 DAT_006fe91c;
 
@@ -34,6 +34,6 @@ extern "C" void* FUN_0056cc30(void* param_1) {
     obj->field_10 = 0;
     obj->field_14 = -1;
     obj->field_18 = 0;
-    FUN_0056cb48();
+    FUN_0056cb48(obj);
     return DAT_006fe91c.object;
 }

@@ -8,14 +8,15 @@ struct Object_471e48 {
 };
 
 extern "C" int FUN_0055ece4(void* registry, void* entry);
-extern "C" void FUN_0056840c();
+extern "C" void FUN_0056840c(int object);
 extern "C" void FUN_005012f4(void* entry);
 extern "C" char DAT_0077271c[];
 
 extern "C" void FUN_00471e48(Object_471e48* obj, int index) {
     if (obj->entries_1e4[index] != 0) {
-        if (FUN_0055ece4(DAT_0077271c, obj->entries_1e4[index]) != 0) {
-            FUN_0056840c();
+        int found = FUN_0055ece4(DAT_0077271c, obj->entries_1e4[index]);
+        if (found != 0) {
+            FUN_0056840c(found);
             FUN_005012f4(obj->entries_1e4[index]);
         }
         obj->entries_1e4[index] = 0;

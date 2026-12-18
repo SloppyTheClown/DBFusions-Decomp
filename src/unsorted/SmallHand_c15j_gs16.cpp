@@ -41,10 +41,10 @@ extern "C" void FUN_0049b2d4()
 
 // --- 0x509014: forward the global manager to FUN_0059754c
 extern "C" void* DAT_006fe924;
-extern "C" void* FUN_0059754c(void* p);
-extern "C" void* FUN_00509014()
+extern "C" void* FUN_0059754c(void* p, int arg1);
+extern "C" void* FUN_00509014(void* unused, int arg1)
 {
-    return FUN_0059754c(DAT_006fe924);
+    return FUN_0059754c(DAT_006fe924, arg1);
 }
 
 // --- 0x4f7914: look up in the manager, then forward the result with b

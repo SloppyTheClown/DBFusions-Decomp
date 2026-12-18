@@ -1,17 +1,21 @@
-"""Build a patched code.bin: retail code plus semantic (non-matching) functions.
+"""Build a patched code.bin: retail code plus the functions in nonmatching/.
 
-Usage: python tools/patch.py [--src <dir>] [--install-azahar <user dir>]
-                             [--install-luma <sd root>] [--uninstall]
+Usage: python tools/patch.py [--mods] [--src <dir>] [--install-azahar <user dir>] [--install-luma <sd root>]
+                             [--uninstall]
 
-A semantic function is C++ that does what the retail function does but does
-not compile to the same bytes yet (a near miss). The matching build cannot
-take it; this fixed-address build can, so it can be boot-tested in an
-emulator before it matches, and it is the first step toward mods.
+nonmatching/ holds C++ that does what the retail function does but compiles
+to other bytes (near_miss/, external/). The matching build never takes it; this
+fixed-address build does, so it can be tested in an emulator. Every file must
+carry the label described in nonmatching/README.md.
 
-Nothing moves: every function from --src (default semantic/) is compiled,
+Code that changes the game on purpose (kind "mod") does not live in this repo, but
+--src <its folder> --mods builds it. A mod that changes more than whole functions
+passes a Change to run() from its own script.
+
+Nothing moves: every function from --src (default nonmatching/) is compiled,
 relocated to its retail address and written there, and it must fit the
 retail slot (up to the next function's start, from config/<version>/
-functions.csv). Everything else stays byte-for-byte retail; the tool checks
+functions.csv, or to an unlisted function the game calls or points to). Everything else stays byte-for-byte retail; the tool checks
 that no byte outside the patched slots changed.
 
 Limits (each is reported, not silently patched around):
@@ -32,7 +36,9 @@ import argparse
 import csv
 import hashlib
 import json
+import re
 import shutil
+import struct
 import subprocess
 import sys
 from bisect import bisect_right
@@ -44,6 +50,8 @@ from place import place
 from target import BUILD, CONFIG, ROOT, Target
 
 OUT = BUILD / 'patched'
+LABEL = re.compile(r'// NOT BYTE-MATCHED\. Kind: (near miss|external|mod)\. Origin: (\S.*)\.\s*$')
+FOLDER_KIND = {'near_miss': 'near miss', 'external': 'external'}
 SMALLEST_SLOT = 9   # see the module docstring: slots of 8 bytes or less may be inlined by armlink
 IPS_EOF = 0x454F46  # 'EOF': an IPS record may not start at this offset
 IPS_MAX_RECORD = 0xFFFF
@@ -66,6 +74,44 @@ def slot_size(starts, address, text_end):
         return None
     following = starts[index + 1] if index + 1 < len(starts) else text_end
     return following - address
+
+
+def returns(instruction: int) -> bool:
+    """Is this ARM word an unconditional return: bx lr, or pop {..., pc}."""
+    return instruction == 0xE12FFF1E or instruction & 0xFFFF8000 == 0xE8BD8000
+
+
+class HiddenEntries:
+    """Retail functions that functions.csv does not list, found by how the game reaches them.
+
+    Such a function looks like free space behind the one before it. 0x42DC80, right after 0x42DB28,
+    was overwritten that way and the game crashed when it loaded a save."""
+
+    def __init__(self, image: bytes, base: int, text_end: int):
+        self.base = base
+        self.words = struct.unpack(f'<{len(image) // 4}I', image[:len(image) // 4 * 4])
+        self.references = []   # sorted (target, source)
+        for index, word in enumerate(self.words):
+            source = base + 4 * index
+            if source < text_end and word >> 25 & 7 == 5 and word >> 28 != 15:   # b, bl
+                offset = (word & 0xFFFFFF) - ((word & 0x800000) << 1)
+                self.references.append((source + 8 + 4 * offset, source))
+            # A data word may equal an address by chance: only one right after a return counts.
+            if base < word < text_end and word % 4 == 0 and returns(self.words[(word - base) // 4 - 1]):
+                self.references.append((word, source))
+        self.references.sort()
+
+    def limit(self, start: int, slot: int) -> int:
+        """The slot, cut short at the first address in it that is entered from outside it."""
+        first = bisect_right(self.references, (start, 0xFFFFFFFF))
+        last = bisect_right(self.references, (start + slot - 1, 0xFFFFFFFF))
+        within = self.references[first:last]
+        # Code after an early return is reached by a branch inside the function: no new function.
+        own = {target for target, source in within if start <= source < start + slot}
+        for target, source in within:
+            if target not in own:
+                return target - start
+        return slot
 
 
 def changed_runs(old: bytes, new: bytes):
@@ -126,18 +172,57 @@ def apply_ips(old: bytes, patch: bytes) -> bytes:
     return bytes(image)
 
 
-def build(source_dir: Path, target: Target):
+def read_label(source: Path):
+    """(kind, origin) from a nonmatching source's first line, or None."""
+    with open(source, encoding='utf-8-sig') as text:
+        found = LABEL.match(text.readline())
+    return found.groups() if found else None
+
+
+class Change:
+    """What a mod kept outside this repo may add to the build. This one adds nothing."""
+
+    origin = ''     # manifest text for the matched sources it rebuilds
+
+    def matched_sources(self):
+        """Byte-matched sources to rebuild; of those only the functions that change are patched in."""
+        return []
+
+    def unit(self, source: Path, folder: Path) -> Path:
+        """The file to compile for `source`: itself, or a wrapper written to `folder`."""
+        return source
+
+    def apply(self, image: bytearray, target: Target, rebuilt):
+        """Change `image` further. rebuilt = [(address, size)] already placed. Returns (manifest entries, problems)."""
+        return [], []
+
+
+def build(source_dir: Path, target: Target, mods=False, change=Change(), out=OUT):
     """Compile and place every source; returns (image, patches, failures)."""
     starts = function_starts()
     text_end = int(target.settings['text_end'], 16)
+    hidden = HiddenEntries(target.image, target.base, text_end)
     image = bytearray(target.image)
     patches = []   # dicts for the manifest
     failures = []
-    obj_dir = OUT / 'obj'
+    obj_dir = out / 'obj'
     obj_dir.mkdir(parents=True, exist_ok=True)
-    for source in sorted(source_dir.rglob('*.cpp')):
+    sources = [(source, False) for source in sorted(source_dir.rglob('*.cpp'))]
+    sources += [(source, True) for source in change.matched_sources()]
+    for source, matched in sources:
+        label = ('mod', change.origin) if matched else read_label(source)
+        if label is None:
+            failures.append(f'{source.name}: first line is not the NOT BYTE-MATCHED label (nonmatching/README.md)')
+            continue
+        kind, origin = label
+        folder = None if matched else source.relative_to(source_dir).parts[0]
+        if FOLDER_KIND.get(folder, kind) != kind:
+            failures.append(f'{source.name}: labelled "{kind}" but is in {folder}/')
+            continue
+        if kind == 'mod' and not mods and not matched:
+            continue
         obj = obj_dir / (source.stem + '.o')
-        compiled = subprocess.run(compile_command(source, obj, target.settings), capture_output=True, text=True)
+        compiled = subprocess.run(compile_command(change.unit(source, obj_dir), obj, target.settings), capture_output=True, text=True)
         if compiled.returncode != 0:
             failures.append(f'{source.name}: compile error\n{(compiled.stdout + compiled.stderr).strip()}')
             continue
@@ -148,10 +233,15 @@ def build(source_dir: Path, target: Target):
             if function.problems:
                 failures += [f'{where}: {problem}' for problem in function.problems]
                 continue
+            if matched and function.code == function.original:
+                continue   # the change does not affect it
             slot = slot_size(starts, function.address, text_end)
+            if slot is None and matched:
+                slot = len(function.original)
             if slot is None:
                 failures.append(f'{where}: not a retail function start (functions.csv)')
                 continue
+            slot = hidden.limit(function.address, slot)
             if slot < SMALLEST_SLOT:
                 failures.append(f'{where}: slot is 0x{slot:X} bytes; armlink may have inlined it into callers')
                 continue
@@ -162,8 +252,12 @@ def build(source_dir: Path, target: Target):
             image[start:start + len(function.code)] = function.code
             patches.append({'name': function.name, 'address': f'0x{function.address:X}',
                             'size': len(function.code), 'slot': slot,
+                            'kind': kind, 'origin': origin,
                             'matches_retail': function.code == function.original,
                             'source': (source.relative_to(ROOT) if ROOT in source.parents else source).as_posix()})
+    changed, problems = change.apply(image, target, [(int(p['address'], 16), p['size']) for p in patches])
+    patches += changed
+    failures += problems
     patches.sort(key=lambda p: int(p['address'], 16))
     for first, second in zip(patches, patches[1:]):
         if int(first['address'], 16) + first['size'] > int(second['address'], 16):
@@ -195,9 +289,42 @@ def install(code_path: Path, destination: Path, uninstall: bool):
     print(f'installed {destination}')
 
 
+def run(source_dir: Path, target: Target, mods=False, change=Change(), out=OUT):
+    """Build, check and write code.bin, code.ips and manifest.json to `out`; returns the path of code.bin."""
+    image, patches, failures = build(source_dir.resolve(), target, mods, change, out)
+    if failures:
+        print('\n'.join(failures))
+        raise SystemExit(f'FAILED: {len(failures)} problem(s); nothing written')
+    stray = check_only_slots_changed(target.image, image, patches, target.base)
+    if stray:
+        raise SystemExit(f'FAILED: {len(stray)} byte(s) changed outside the patched slots, '
+                         f'first at 0x{stray[0]:X} (a bug in this tool)')
+    ips = make_ips(target.image, image)
+    if apply_ips(target.image, ips) != image:
+        raise SystemExit('FAILED: the IPS patch does not reproduce the image (a bug in this tool)')
+
+    out.mkdir(parents=True, exist_ok=True)
+    code_path = out / 'code.bin'
+    code_path.write_bytes(image)
+    (out / 'code.ips').write_bytes(ips)
+    sha1 = hashlib.sha1(image).hexdigest()
+    manifest = {'retail_sha1': target.settings['sha1'], 'sha1': sha1,
+                'title_id': target.settings['title_id'].upper(), 'functions': patches}
+    (out / 'manifest.json').write_text(json.dumps(manifest, indent=1))
+    differing = [p for p in patches if not p['matches_retail']]
+    for p in patches:
+        note = '' if not p['matches_retail'] else ' (matches retail: move it to src/)'
+        print(f'  {p["name"]} at {p["address"]}: 0x{p["size"]:X} of 0x{p["slot"]:X} bytes, {p["kind"]}{note}')
+    shown = code_path.relative_to(ROOT) if ROOT in code_path.parents else code_path
+    print(f'OK: {len(patches)} function(s), {len(differing)} differ from retail; '
+          f'{shown.as_posix()} sha1 {sha1}, code.ips {len(ips)} bytes')
+    return code_path
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    parser.add_argument('--src', type=Path, default=ROOT / 'semantic')
+    parser.add_argument('--src', type=Path, default=ROOT / 'nonmatching')
+    parser.add_argument('--mods', action='store_true', help='also build sources of kind "mod" (they change the game)')
     parser.add_argument('--install-azahar', type=Path, metavar='USER_DIR')
     parser.add_argument('--install-luma', type=Path, metavar='SD_ROOT')
     parser.add_argument('--uninstall', action='store_true', help='remove what --install-* would write')
@@ -224,32 +351,7 @@ def main():
 
     if not args.src.is_dir():
         raise SystemExit(f'{args.src} is not a folder')
-    image, patches, failures = build(args.src.resolve(), target)
-    if failures:
-        print('\n'.join(failures))
-        raise SystemExit(f'FAILED: {len(failures)} problem(s); nothing written')
-    stray = check_only_slots_changed(target.image, image, patches, target.base)
-    if stray:
-        raise SystemExit(f'FAILED: {len(stray)} byte(s) changed outside the patched slots, '
-                         f'first at 0x{stray[0]:X} (a bug in this tool)')
-    ips = make_ips(target.image, image)
-    if apply_ips(target.image, ips) != image:
-        raise SystemExit('FAILED: the IPS patch does not reproduce the image (a bug in this tool)')
-
-    OUT.mkdir(parents=True, exist_ok=True)
-    code_path = OUT / 'code.bin'
-    code_path.write_bytes(image)
-    (OUT / 'code.ips').write_bytes(ips)
-    sha1 = hashlib.sha1(image).hexdigest()
-    manifest = {'retail_sha1': target.settings['sha1'], 'sha1': sha1,
-                'title_id': title_id, 'functions': patches}
-    (OUT / 'manifest.json').write_text(json.dumps(manifest, indent=1))
-    differing = [p for p in patches if not p['matches_retail']]
-    for p in patches:
-        note = '' if not p['matches_retail'] else ' (matches retail: move it to src/)'
-        print(f'  {p["name"]} at {p["address"]}: 0x{p["size"]:X} of 0x{p["slot"]:X} bytes{note}')
-    print(f'OK: {len(patches)} function(s), {len(differing)} differ from retail; '
-          f'build/patched/code.bin sha1 {sha1}, code.ips {len(ips)} bytes')
+    code_path = run(args.src, target, args.mods)
     for destination in destinations:
         install(code_path, destination, False)
 

@@ -138,9 +138,9 @@ extern "C" int FUN_0058f1b8(int unused, Obj58F1B8* p, int x) {
 
 // ---- 0x58FC18: passes +0x20 of what 0x58F6AC returns to the next function.
 struct Result58F6AC { char unknown0[0x20]; int m20; };
-extern "C" Result58F6AC* FUN_0058f6ac(void*);
+extern "C" Result58F6AC* FUN_0058f6ac(void*, int key);
 extern "C" void FUN_0058fc34(void*, int);
-extern "C" void FUN_0058fc18(void* o) { FUN_0058fc34(o, FUN_0058f6ac(o)->m20); }
+extern "C" void FUN_0058fc18(void* o, int key) { FUN_0058fc34(o, FUN_0058f6ac(o, key)->m20); }
 
 // ---- 0x590414: splits the word at +0x4 into its top byte (looked up by
 // 0x422EF0) and its low 24 bits, and passes both to the next function.
@@ -163,8 +163,8 @@ extern "C" void FUN_0059171c(char* o, int i) { FUN_00591728(o + 0xc2 + i * 2); }
 
 // ---- 0x591C14: calls the next function on the member at +0x2FC.
 struct Obj591C14 { char unknown0[0x2fc]; void* m2fc; };
-extern "C" void FUN_00591c1c(void*);
-extern "C" void FUN_00591c14(Obj591C14* o) { FUN_00591c1c(o->m2fc); }
+extern "C" void FUN_00591c1c(void*, int arg1);
+extern "C" void FUN_00591c14(Obj591C14* o, int arg1) { FUN_00591c1c(o->m2fc, arg1); }
 
 // ---- 0x592E90: getter for +0x25C8.
 struct Obj592E90 { char unknown0[0x25c8]; int m25c8; };

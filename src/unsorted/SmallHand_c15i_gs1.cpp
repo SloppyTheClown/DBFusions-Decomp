@@ -70,10 +70,10 @@ extern "C" int FUN_004c3d70(char* self)
 
 // --- 0x501394: pass field +0xdf0 on to the next function (0x50139c)
 struct Obj501394 { char p0[0xdf0]; int xdf0; };
-extern "C" int FUN_0050139c(int v);
-extern "C" int FUN_00501394(Obj501394* self)
+extern "C" int FUN_0050139c(int v, int param_2);
+extern "C" int FUN_00501394(Obj501394* self, int arg1)
 {
-    return FUN_0050139c(self->xdf0);
+    return FUN_0050139c(self->xdf0, arg1);
 }
 
 // --- 0x50c5b4: rotate the arguments (a, b, c) -> (c, b, a) for the next function (0x50c5c4)

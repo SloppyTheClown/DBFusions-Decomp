@@ -121,7 +121,7 @@ extern "C" void* DAT_006fcdf4;
 
 extern "C" Rg6804* DAT_006fced8;
 
-extern "C" void FUN_00470aec(void* p);
+extern "C" void FUN_00470aec(void* p, int h);
 
 extern "C" void FUN_00456ccc(Rg6804* r, int h, int z);
 
@@ -129,11 +129,11 @@ extern "C" void FUN_00436804(Ob6804* o, u32 mask) {
     void* p = DAT_006fcdf4;
     if (p == 0) return;
     int any = 0;
-    if (o->h[0] != 0 && o->h[0] != -1) { FUN_00470aec(p); FUN_00456ccc(DAT_006fced8, o->h[0], 0); any = 1; }
-    if (o->h[1] != 0 && o->h[1] != -1) { FUN_00470aec(p); FUN_00456ccc(DAT_006fced8, o->h[1], 0); any = 1; }
-    if (o->h[2] != 0 && o->h[2] != -1) { FUN_00470aec(p); FUN_00456ccc(DAT_006fced8, o->h[2], 0); any = 1; }
-    if (o->h[3] != 0 && o->h[3] != -1) { FUN_00470aec(p); FUN_00456ccc(DAT_006fced8, o->h[3], 0); any = 1; }
-    if (o->h[4] != 0 && o->h[4] != -1) { FUN_00470aec(p); FUN_00456ccc(DAT_006fced8, o->h[4], 0); any = 1; }
+    if (o->h[0] != 0 && o->h[0] != -1) { FUN_00470aec(p, o->h[0]); FUN_00456ccc(DAT_006fced8, o->h[0], 0); any = 1; }
+    if (o->h[1] != 0 && o->h[1] != -1) { FUN_00470aec(p, o->h[1]); FUN_00456ccc(DAT_006fced8, o->h[1], 0); any = 1; }
+    if (o->h[2] != 0 && o->h[2] != -1) { FUN_00470aec(p, o->h[2]); FUN_00456ccc(DAT_006fced8, o->h[2], 0); any = 1; }
+    if (o->h[3] != 0 && o->h[3] != -1) { FUN_00470aec(p, o->h[3]); FUN_00456ccc(DAT_006fced8, o->h[3], 0); any = 1; }
+    if (o->h[4] != 0 && o->h[4] != -1) { FUN_00470aec(p, o->h[4]); FUN_00456ccc(DAT_006fced8, o->h[4], 0); any = 1; }
     if ((any & ~mask) != 0) {
         Rg6804* r = DAT_006fced8;
         r->b2b = 1;

@@ -1,6 +1,6 @@
 extern "C" int DAT_006fcea0;
 
-extern "C" void FUN_0041aab8();
+extern "C" void FUN_0041aab8(int object);
 extern "C" void FUN_0038b778(int value, int arg);
 
 struct Ptr18_003f2acc {
@@ -17,7 +17,7 @@ struct Obj_003f2acc {
 
 extern "C" void FUN_003f2acc(Obj_003f2acc* obj) {
     if (DAT_006fcea0 != 0) {
-        FUN_0041aab8();
+        FUN_0041aab8(DAT_006fcea0);
     }
     FUN_0038b778(obj->ptr_18->value, 0);
     FUN_0038b778(obj->ptr_18->value, 5);

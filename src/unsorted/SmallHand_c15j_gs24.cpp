@@ -18,10 +18,10 @@ extern "C" void FUN_003a5854(Obj3a5854* o)
 
 // --- 0x50905c: FUN_0056ce28 on the global at 0x6fe924
 extern "C" void* DAT_006fe924;
-extern "C" int FUN_0056ce28(void* p);
-extern "C" int FUN_0050905c()
+extern "C" int FUN_0056ce28(void* p, int a);
+extern "C" int FUN_0050905c(void* unused, int a)
 {
-    return FUN_0056ce28(DAT_006fe924);
+    return FUN_0056ce28(DAT_006fe924, a);
 }
 
 // --- 0x506c10: FUN_0056f6c4 on the global at 0x6fe530

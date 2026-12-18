@@ -15,12 +15,12 @@ from pathlib import Path
 import elf
 from disasm import listing
 from place import place
-from target import BUILD, ROOT, Target, compiler, include_dirs
+from target import BUILD, ROOT, Target, compiler, extra_flags, include_dirs
 
 
 def compile_command(source: Path, obj: Path, settings: dict) -> list:
     includes = [arg for folder in include_dirs() for arg in ('-I', str(folder))]
-    return [compiler(source), *settings['flags'], *includes, str(source), '-c', '-o', str(obj)]
+    return [compiler(source), *settings['flags'], *extra_flags(source), *includes, str(source), '-c', '-o', str(obj)]
 
 
 def show_difference(target, function, size: int):

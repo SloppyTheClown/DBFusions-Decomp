@@ -360,4 +360,4 @@ struct DAT_006fe838_type {
     int field_48; // +0x48
 };
 extern "C" DAT_006fe838_type DAT_006fe838;
-extern "C" void FUN_00558d84(unsigned char value) { DAT_006fe838.field_2 = value; }
+extern "C" void FUN_00558d84(int value) { DAT_006fe838.field_2 = value; }

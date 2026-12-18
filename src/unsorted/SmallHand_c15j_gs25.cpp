@@ -1,5 +1,6 @@
 // Game functions matched by hand (batch c15j, gs list 25, 2026-12-13, armcc 5.04).
 // gs list 25 (game functions 0x104-0x180 bytes): matched with armcc 5.04
+#include "game/character_limit.h"
 typedef unsigned int u32;
 
 // --- 0x3EF3E0: event handler: mode 2 sets a label from a table, mode 0 checks two event names
@@ -88,11 +89,11 @@ struct Get58a100 { static int Get(void* node) { return FUN_0058a100(node, 0); } 
 template <class Getter> static inline void CollectIds381(Mgr381* m, int* ids)
 {
     u32 missingCount = 0;
-    int values[0x440]; // one slot per id (0x440 ids)
-    int missing[0x440];
-    Fill381(values, 0x440, -1);
+    int values[CHARACTER_LIMIT]; // one slot per id (0x440 ids)
+    int missing[CHARACTER_LIMIT];
+    Fill381(values, CHARACTER_LIMIT, -1);
     int count = 0;
-    for (u32 id = 0; id < 0x440; id++) {
+    for (u32 id = 0; id < CHARACTER_LIMIT; id++) {
         if (FUN_0058eee0(m->table, id)) {
             Res381 r;
             FUN_003a0bdc(&r, FUN_0058fe18(m->table, id), m->w0);

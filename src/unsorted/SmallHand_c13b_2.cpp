@@ -22,7 +22,7 @@ struct Obj336a8 { u8 p[0x14]; Sub336a8* m14; };
 
 extern "C" int DAT_006fceb0;
 
-extern "C" void FUN_004441bc(float f);
+extern "C" void FUN_004441bc(float f, int object);
 
 extern "C" void FUN_00458cac(u8* g, void* t);
 
@@ -38,7 +38,7 @@ extern "C" int FUN_004336a8(Obj336a8* t, int a, int b) {
         if (r != 0) {
             Sub336a8* s = t->m14;
             if (s != 0) {
-                if (DAT_006fceb0) FUN_004441bc(-1.0f);
+                if (int x = DAT_006fceb0) FUN_004441bc(-1.0f, x);
                 FUN_00458cac(DAT_006fced8, t);
                 FUN_00431064(t, r);
                 if (s->m6c != 0 && s->m6c != -0x0b2420df) { int v = s->m6c; FUN_00456e18(DAT_006fced8, s, v, 0); }

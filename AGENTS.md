@@ -21,7 +21,7 @@ their verbs to this project.
 | configure | `python configure.py --armcc <4.1 armcc.exe> --armcc5 <5.04 armcc.exe> [--code-bin <code.bin>]` (again after adding/removing a source) |
 | build + gate | `ninja` (compiles `src/` and `libs/*/src/`, places every function, checks the sha1; about a second) |
 | match <file> | `python tools/match.py <source> [--size <hex>]` - verdict per function and a retail/yours listing where they differ |
-| patched image | `python tools/patch.py [--install-azahar <user dir>] [--install-luma <sd root>] [--uninstall]` - retail + `semantic/` near misses at their retail slots, `build/patched/code.bin` + `code.ips`; for boot tests |
+| patched image | `python tools/patch.py [--mods] [--src <dir>] [--install-azahar <user dir>] [--install-luma <sd root>] [--uninstall]` - retail + `nonmatching/` at the retail slots, `build/patched/code.bin` + `code.ips`; for boot tests |
 | disasm | `python tools/disasm.py <address> <size> [--thumb]` |
 | report | `build/report.json` (written by `ninja`: matched functions and bytes) |
 | publish progress | after a passing `ninja`: `python tools/report.py --update` (writes `config/v2.2.0/matched.csv`; commit it). CI (`.github/workflows/report.yml`) runs `python tools/report.py` to make the objdiff report for ByteMatch, artifact `USA_v2.2.0_report` |
@@ -52,7 +52,8 @@ their verbs to this project.
   armlink inlined at every call and then dropped. Retail has `X` where the
   `bl` was. Leave it undefined and list it in `config/v2.2.0/linker_inlined.csv`
   (`name,instruction,source`: mangled name, the instruction word in hex, why);
-  place.py writes that word over each `bl` to it.
+  place.py writes that word over each `bl` to it. For an empty callee
+  (`e1a00000`) it also does so for a conditional `bl`.
 * File placement: `src/<original path>` when the binary names the file
   (`Z:\DOF\program\src\...` strings), else `src/unsorted/FUN_<address>.cpp`.
   Library code (`// armcc: 4.1`) goes under `libs/<library>/`: Nintendo SDK
@@ -62,11 +63,18 @@ their verbs to this project.
   are grouped by shape in `src/unsorted/trivial/<shape>.cpp`; a function moves
   out to its owner's file once that is known.
 
+* Markers in the first 10 lines: `// armcc: 4.1` picks the compiler, `// armcc-flags: <flags>` adds
+  flags for this file only.
+* `UNPLACED_<name>`: a function of a third-party file that retail does not have (dropped by the
+  linker) or has in another form. It is neither placed nor counted; placed code may not refer to it.
+
 ## Layout
 `src/`, `include/` = matched game source and headers; `libs/<name>/src`,
 `libs/<name>/include` = library code (`nn` = Nintendo SDK, `unsorted` =
-family not known yet; each is split into its own repo later); `semantic/` = equivalent but not yet
-matching (patched image only); `config/v2.2.0/` = target settings, symbols
+family not known yet; `zlib` = zlib 1.2.5, linked twice; `from_<project>` = byte-matching code from
+that project, names are guesses; each is split into its own repo later);
+**`nonmatching/` = everything that is not byte-matched** (patched image only, never counted; its README
+has the label every file needs); `config/v2.2.0/` = target settings, symbols
 and `functions.csv` (every function's address/size/mode), `report_functions.csv`
 (progress denominator: address/size/game-or-library/name) and `matched.csv`
 (last passing build's matches, for the CI report); `tools/` = the build (`elf.py`, `place.py`, `link.py`, `match.py`,

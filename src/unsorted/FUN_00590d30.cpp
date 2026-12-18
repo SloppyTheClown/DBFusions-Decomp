@@ -8,9 +8,9 @@ struct Object {
     int value; // +0x54
 };
 
-extern "C" void FUN_0058d284(Object* object);
+extern "C" void FUN_0058d284(Object* object, int key);
 extern "C" Object* DAT_006fc140;
 
-extern "C" void FUN_00590d30() {
-    FUN_0058d284(DAT_006fc140);
+extern "C" void FUN_00590d30(void* unused, int key) {
+    FUN_0058d284(DAT_006fc140, key);
 }

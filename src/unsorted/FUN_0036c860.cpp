@@ -10,9 +10,9 @@ struct Object {
     int value; // +0x54
 };
 
-extern "C" void FUN_0010a3f0(Object* object);
+extern "C" void FUN_0010a3f0(Object* object, int a, int b);
 extern "C" Object* DAT_006fed14;
 
-extern "C" void FUN_0036c860() {
-    FUN_0010a3f0(DAT_006fed14);
+extern "C" void FUN_0036c860(void* unused, int a, int b) {
+    FUN_0010a3f0(DAT_006fed14, a, b);
 }

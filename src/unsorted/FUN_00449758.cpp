@@ -7,13 +7,13 @@ struct Obj {
     int value;           // +0x528
 };
 
-extern "C" void FUN_0043ac60();
+extern "C" void FUN_0043ac60(int value);
 
 extern "C" void FUN_00449758(Obj* obj) {
     if (obj->callback != 0) {
         obj->callback();
     }
     if (obj->value != 0) {
-        FUN_0043ac60();
+        FUN_0043ac60(obj->value);
     }
 }

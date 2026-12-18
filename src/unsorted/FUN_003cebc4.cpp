@@ -10,12 +10,12 @@ struct Object_003cebc4 {
     unsigned char member344[0x14];    // +0x344, passed to FUN_003e8c90
     int enabled358;                   // +0x358
 };
-extern "C" void FUN_003bb91c(void* member);
+extern "C" void FUN_003bb91c(void* member, int value);
 extern "C" void FUN_003e8c90(void* member, int value);
 
 extern "C" void FUN_003cebc4(Object_003cebc4* object, int value) {
     if (object->enabled1c != 0) {
-        FUN_003bb91c(object->member8);
+        FUN_003bb91c(object->member8, value);
     }
     if (object->enabled358 == 0) {
         return;

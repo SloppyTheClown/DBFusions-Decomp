@@ -15,12 +15,12 @@ struct Obj_541720 {
     char unknown_324[0x754 - 0x324];
     float f754;                              // +0x754
 };
-extern "C" void FUN_0050fc54(char* member);
+extern "C" void FUN_0050fc54(char* member, Source_541720* source);
 extern "C" void FUN_005402b4(Obj_541720* p);
 extern "C" void FUN_00156350(Obj_541720* p);
 extern "C" void FUN_00541720(Obj_541720* obj, Source_541720* source) {
     obj->source = source;
-    FUN_0050fc54(&obj->member_1b8);
+    FUN_0050fc54(&obj->member_1b8, source);
     float v = obj->source->scale * obj->f754;
     obj->f250 = v;
     FUN_005402b4(obj);

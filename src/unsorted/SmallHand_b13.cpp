@@ -231,7 +231,7 @@ extern "C" void FUN_003b1c14(O3b1c* o, int v) {
 // --- 0x3B2494 --- in the +0x44 / +0x48 tree (0x170488(a) == 1 picks the second), find 0x90173482 under 0x13C9DC's node and show it
 extern "C" void* DAT_006fbeec;
 
-extern "C" int FUN_0016c1e8(void* m);
+extern "C" int FUN_0016c1e8(void* m, int arg1);
 
 extern "C" int FUN_00170488(int a);
 
@@ -246,7 +246,7 @@ extern "C" void FUN_0013cd08(N3b2* n, int a, int b, int c);
 struct O3b2494 { char p[0x44]; void* tree[2]; };
 
 extern "C" void FUN_003b2494(O3b2494* o, int a) {
-    int x = FUN_0016c1e8(DAT_006fbeec);
+    int x = FUN_0016c1e8(DAT_006fbeec, a);
     int i = 0;
     if (FUN_00170488(a) == 1) i = 1;
     N3b2* n = FUN_0013c9dc(o->tree[i], x);

@@ -8,5 +8,5 @@
 // function's owner is known, then it moves to that owner's file.
 
 // 0x1AD7F0
-extern "C" void FUN_001ad7f8(void*);
-extern "C" void FUN_001ad7f0(unsigned char* object) { FUN_001ad7f8(object + 12); }
+extern "C" void FUN_001ad7f8(void*, int arg1);
+extern "C" void FUN_001ad7f0(unsigned char* object, int arg1) { FUN_001ad7f8(object + 12, arg1); }

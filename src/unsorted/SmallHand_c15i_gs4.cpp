@@ -2,6 +2,7 @@
 // Names and layouts are placeholders; offsets come from the retail code.
 // Constructors/destructors of known classes are called through their mangled
 // names declared extern "C" (the names are in symbols.csv); they return `this`.
+#include "game/character_limit.h"
 typedef unsigned int u32;
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -10,12 +11,12 @@ typedef unsigned short u16;
 extern "C" char* FUN_00109d98(void* p);
 extern "C" void* _ZN13Derived3F4B94D2Ev(void* self);
 
-// --- 0x39e94c: deleting-destructor tail: store the vtable passed in r1, destroy the
-// (empty) member at +0x88 and the Derived3F4B94 base, then free. The retail entry is
-// the tail of a function that loads the vtable just before it.
-extern "C" void FUN_0039e94c(void** self, void* vtable)
+// --- 0x39e948: deleting destructor: store the vtable, destroy the
+// (empty) member at +0x88 and the Derived3F4B94 base, then free.
+extern "C" char DAT_006d9748[];
+extern "C" void FUN_0039e948(void** self)
 {
-    *self = vtable;
+    *self = DAT_006d9748;
     operator delete(_ZN13Derived3F4B94D2Ev(FUN_00109d98((char*)self + 0x88) - 0x88));
 }
 
@@ -148,18 +149,18 @@ extern "C" void FUN_00422d38(VObj422d38** self)
 extern "C" char* FUN_004285d8(char* self, int kind)
 {
     if (kind == 0) return self + 0x350;
-    if (kind == 0x455) return self + 0xa34;
-    if (kind == 0x457) return self + 0xadc;
+    if (kind == SYSTEM_CHARACTER(0x15)) return self + 0xa34;
+    if (kind == SYSTEM_CHARACTER(0x17)) return self + 0xadc;
     return 0;
 }
 
 // --- 0x42d538: FUN_0042d788 on the object at +0xc30, then the next function (0x42d55c) with key
 struct Obj42d538 { char p0[0xc30]; void* xc30; };
-extern "C" void FUN_0042d788(void* p);
+extern "C" void FUN_0042d788(void* p, int key);
 extern "C" void FUN_0042d55c(void* p, int key);
 extern "C" void FUN_0042d538(Obj42d538* self, int key)
 {
-    FUN_0042d788(self->xc30);
+    FUN_0042d788(self->xc30, key);
     FUN_0042d55c(self->xc30, key);
 }
 
@@ -209,7 +210,7 @@ extern "C" void FUN_003d1e60(Obj3d1ccc* self, bool on)
 
 // --- 0x3a07e8: store v at +0xc, init the member at +0x10, load the staff-roll param file into +0x3c8
 // (loader global 0x6FEF00, heap global 0x6FECDC, mode 1)
-extern "C" void FUN_003cff40(void* p);
+extern "C" void FUN_003cff40(void* p, int arg1);
 extern "C" int FUN_00124574(void* loader, const char* path, int mode, void* heap);
 extern "C" void* DAT_006fecdc;
 extern "C" void* DAT_006fef00;
@@ -217,7 +218,7 @@ struct Obj3a07e8 { char p0[0xc]; int xc; char x10[0x3b8]; int x3c8; };
 extern "C" void FUN_003a07e8(Obj3a07e8* self, int v)
 {
     self->xc = v;
-    FUN_003cff40(self->x10);
+    FUN_003cff40(self->x10, v);
     self->x3c8 = FUN_00124574(DAT_006fef00, "ui/param/staffroll/staffroll_param.bin", 1, DAT_006fecdc);
 }
 

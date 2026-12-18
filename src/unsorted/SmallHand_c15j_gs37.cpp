@@ -35,10 +35,9 @@ extern "C" void FUN_004b8aa4(Obj4b8aa4* self, int a, u8 value) {
     FUN_004b8ab4(self->ptr25e8, a);
 }
 
-// --- 0x59969C: empty call (linker nop) then FUN_00163fc4
-extern "C" void FUN_00109d98(void* p);            // empty function
-extern "C" void FUN_00163fc4();
-extern "C" void FUN_0059969c(void* p) {
-    FUN_00109d98(p);
-    FUN_00163fc4();
+// --- 0x599698: object 0x5C0 below the member, empty call (linker nop) then FUN_00163fc4
+extern "C" void* FUN_00109d98(void* p);            // empty function
+extern "C" void FUN_00163fc4(void* object);
+extern "C" void FUN_00599698(char* member) {
+    FUN_00163fc4(FUN_00109d98(member - 0x5c0));
 }

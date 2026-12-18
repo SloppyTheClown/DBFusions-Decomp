@@ -70,14 +70,14 @@ extern "C" void FUN_004b7f0c(Heap* heap) {
 // --- 0x4B80C8: store ratio num/den into arr[idx] and tell the manager
 extern "C" u8* DAT_006fdc24;
 
-extern "C" void FUN_003b4428(void* m, float v);
+extern "C" void FUN_003b4428(void* m, float v, int arg1);
 
 extern "C" void FUN_003b4f24(void* m, int idx, int n);
 
 extern "C" void FUN_004b80c8(float* arr, int idx, int num, int den) {
     float v = (float)num;
     v /= (float)den;
-    FUN_003b4428(DAT_006fdc24 + 0x8004, v);
+    FUN_003b4428(DAT_006fdc24 + 0x8004, v, idx);
     FUN_003b4f24(DAT_006fdc24 + 0x8004, idx, num);
     arr[idx] = v;
 }
@@ -211,47 +211,14 @@ extern "C" void FUN_00547c98(Own547c98* o, int idx, int flag) {
     o->slot[idx]->flags |= 1;
 }
 
-// --- 0x4AFC38: when a singleton knows the object, run its update with dt then four follow-up calls
-struct G4afc38 { int p0; };
-
-extern "C" int FUN_0011eb10(void* o);
-
-extern "C" void FUN_004c984c();
-
-extern "C" G4afc38* DAT_006fbf94;
-
-extern "C" int FUN_004adc3c(G4afc38* g, void* o);
-
-extern "C" void FUN_004ae020(G4afc38* g, int idx, float dt);
-
-extern "C" void FUN_004acc08(void* o);
-
-extern "C" void FUN_004ac990(void* o);
-
-extern "C" void FUN_004acc2c(void* o);
-
-extern "C" void FUN_004ac9b4(void* o);
-
-extern "C" void FUN_004afc38(void* o, float dt) {
-    if (FUN_0011eb10(o)) FUN_004c984c();
-    if (DAT_006fbf94 == 0) return;
-    int idx = FUN_004adc3c(DAT_006fbf94, o);
-    if (idx < 0) return;
-    FUN_004ae020(DAT_006fbf94, idx, dt);
-    FUN_004acc08(o);
-    FUN_004ac990(o);
-    FUN_004acc2c(o);
-    FUN_004ac9b4(o);
-}
-
 // --- 0x5048C8: reset a manager: run init calls, init two 0x60-byte slots, clear two blocks, clear a global field
 struct O48c8 { u8 p0[0x2700]; u8 slots[0x60 * 2]; };
 
 struct Blk48c8 { int a[0x1d10 / 4]; int b[0x168 / 4]; };
 
-extern "C" void FUN_00556bb0();
+extern "C" int FUN_00556bb0();
 
-extern "C" void FUN_00558d84();
+extern "C" void FUN_00558d84(int value);
 
 extern "C" void FUN_005592c0(int a, int b);
 
@@ -266,8 +233,7 @@ extern "C" int DAT_006fd7e8[2];
 extern "C" void* memset(void* p, int v, unsigned int n);
 
 extern "C" void FUN_005048c8(Blk48c8* o) {
-    FUN_00556bb0();
-    FUN_00558d84();
+    FUN_00558d84(FUN_00556bb0());
     FUN_005592c0(2, 1);
     FUN_00490dac(DAT_006fbef4);
     for (u32 i = 0; i < 2; i++) {

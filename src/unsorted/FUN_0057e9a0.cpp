@@ -6,9 +6,9 @@ struct Obj_57e9a0 {
     int value04;   // +0x04
 };
 
-extern "C" Obj_57e9a0* FUN_0057e8d4();
+extern "C" Obj_57e9a0* FUN_0057e8d4(void* object, int arg1, int arg2);
 
-extern "C" int FUN_0057e9a0() {
-    Obj_57e9a0* obj = FUN_0057e8d4();
+extern "C" int FUN_0057e9a0(void* object, int arg1, int arg2) {
+    Obj_57e9a0* obj = FUN_0057e8d4(object, arg1, arg2);
     return obj ? obj->value04 : 0;
 }

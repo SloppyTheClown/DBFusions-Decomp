@@ -7,12 +7,12 @@ struct Obj_3a2b0c {
     unsigned char field_39;
 };
 
-extern "C" void FUN_00498fb0();
+extern "C" void FUN_00498fb0(int object);
 extern "C" int DAT_006fbd34;
 
 extern "C" unsigned char FUN_003a2b0c(Obj_3a2b0c* obj) {
     if (obj->field_38 != 1 && DAT_006fbd34 != 0) {
-        FUN_00498fb0();
+        FUN_00498fb0(DAT_006fbd34);
     }
     return obj->field_39;
 }

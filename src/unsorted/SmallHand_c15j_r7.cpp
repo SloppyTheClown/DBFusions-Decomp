@@ -23,7 +23,7 @@ struct Obj3e0 {
     u8 locked[1];   // +0x5fe, indexed by id
 };
 extern "C" void* FUN_0053bbd4(void* ev);
-extern "C" void FUN_003eca94(int se);
+extern "C" void FUN_003eca94(int se, int arg1);
 extern "C" void FUN_00118f38(Win3e0* w);
 extern "C" void FUN_003f2b68(void* o, unsigned hash, int a, int b);
 extern "C" void FUN_003f2a54(void* o, unsigned hash, void* p, int b);
@@ -44,7 +44,7 @@ extern "C" int FUN_003e0718(Obj3e0* o, Ev3e0* ev, int kind)
         int locked = (int)o->locked;
         o->current = o->ids[idx];
         // int add with the id first: retail ldrb [id, base] operand order
-        if (*(u8*)(o->current + locked)) FUN_003eca94(7); // se id
+        if (*(u8*)(o->current + locked)) FUN_003eca94(7, o->current); // se id
         __nop();
         __nop();
         break;

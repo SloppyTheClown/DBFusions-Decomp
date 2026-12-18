@@ -207,7 +207,7 @@ extern "C" int DAT_006fecdc;
 
 extern "C" void* FUN_00422ef0();
 
-extern "C" u32 FUN_00591540();
+extern "C" u32 FUN_00591540(void* object);
 
 extern "C" u32 FUN_0058f264(void* g, u32 k);
 
@@ -225,7 +225,7 @@ extern "C" void FUN_003a0c70(ResBd6* r);
 
 extern "C" void FUN_003b6ed4() {
     void* g = FUN_00422ef0();
-    u32 k = FUN_00591540();
+    u32 k = FUN_00591540(g);
     int v = DAT_006fecdc;
     for (u32 i = 0; FUN_0058f264(g, k) > i; i++) {
         ResBd6 r;
@@ -384,9 +384,9 @@ extern "C" void FUN_004801e0(float* out, float* in) {
 
 struct Ob8f70 { u8 p0[0x30]; u32 f30; u8 p34[4]; u8 b38; u8 p39[0xb4 - 0x39]; void* fb4; u8 pb8[0x6f0 - 0xb8]; void* f6f0; };
 
-extern "C" void FUN_0041ece8();
+extern "C" int FUN_0041ece8();
 
-extern "C" void FUN_0041f1dc();
+extern "C" void FUN_0041f1dc(int object);
 
 extern "C" void* FUN_004f562c();
 
@@ -400,8 +400,7 @@ extern "C" void FUN_00380270(Ob8f70* o, int a);
 
 extern "C" void FUN_003c8f70(Ob8f70* o, int a) {
     if (o->b38 == 1 || o->f30 == 0xc2c3a4a8) {
-        FUN_0041ece8();
-        FUN_0041f1dc();
+        FUN_0041f1dc(FUN_0041ece8());
         void* r = FUN_004f562c();
         FUN_004f5844(r, 0x7d0, 0, -1);
     }
@@ -570,12 +569,12 @@ extern "C" void FUN_00505bb8(int idx, u8 v) {
 
 struct Nd1d00 { u8 p0[8]; u8* f8; u8* fc; u8 p10[8]; u8 f18[0x4c]; int f64; };
 
-extern "C" int FUN_00303144(void* p);
+extern "C" int FUN_00303144(const void* a, const void* b);
 
-extern "C" Nd1d00* FUN_00541d00(Nd1d00* n, int key2, int key) {
-    int a = key2;
+extern "C" Nd1d00* FUN_00541d00(Nd1d00* n, const char* key2, int key) {
+    const char* a = key2;
     if (n->f64 == key) {
-        if (FUN_00303144(n->f18) == 0) return n;
+        if (FUN_00303144(n->f18, a) == 0) return n;
     } else if (n->f64 != -1) {
         return 0;
     }
@@ -591,43 +590,6 @@ extern "C" Nd1d00* FUN_00541d00(Nd1d00* n, int key2, int key) {
         }
     }
     return 0;
-}
-
-// --- 0x4AE3C4 ---
-
-struct Ent3c4 { u8 p0[0x20]; u8 b20; u8 p21[0x27]; };
-
-extern "C" Ent3c4* DAT_006fbf94;
-
-extern "C" int FUN_004adc3c(Ent3c4* g, int k);
-
-extern "C" int FUN_0011eb10(int k);
-
-extern "C" int FUN_0017047c(int k);
-
-extern "C" float FUN_005887a4(int h, int a, int b);
-
-extern "C" float FUN_004ae3c4(int k) {
-    Ent3c4** pg = &DAT_006fbf94;
-    float zero = 0.0f;
-    if (*pg) {
-        int i = FUN_004adc3c(*pg, k);
-        if (i >= 0) {
-            int r = FUN_0011eb10(k);
-            if (r) {
-                Ent3c4* e = *pg + i;
-                if (e->b20 == 1 || e->b20 == 2) {
-                    float v = FUN_005887a4(FUN_0017047c(r), 0x17, 0) + 1.0f;
-                    if (v < zero) {
-                        v = zero;
-                    }
-                    return v;
-                }
-            }
-            return 1.0f;
-        }
-    }
-    return zero;
 }
 
 // --- 0x5458A0 ---

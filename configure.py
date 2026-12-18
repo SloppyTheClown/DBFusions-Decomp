@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / 'tools'))
-from target import include_dirs, source_roots, wants_armcc41  # noqa: E402
+from target import extra_flags, include_dirs, source_roots, wants_armcc41  # noqa: E402
 
 
 def escape(path) -> str:
@@ -64,7 +64,7 @@ def main():
         f'flags = {" ".join(settings["flags"])} {includes}',
         f'python = "{sys.executable}"',
         'rule cc',
-        '  command = $armcc $flags $in -c -o $out',
+        '  command = $armcc $flags $extra $in -c -o $out',
         '  description = armcc $in',
         'rule link',
         '  command = $python tools/link.py $out @$out.rsp',
@@ -73,6 +73,10 @@ def main():
         '  rspfile_content = $in_newline',
     ]
     objects = []
+    mislabelled = [s for s in sources if b'NOT BYTE-MATCHED' in (ROOT / s).read_bytes()[:400]]
+    if mislabelled:
+        raise SystemExit('labelled NOT BYTE-MATCHED, so it belongs in nonmatching/: '
+                         + ', '.join(s.as_posix() for s in mislabelled))
     for source in sources:
         obj = Path('build/obj') / source.with_suffix('.o')
         objects.append(obj)
@@ -80,6 +84,8 @@ def main():
         lines.append(f'build {escape(obj.as_posix())}: cc {escape(source.as_posix())}{depends}')
         if wants_armcc41(ROOT / source):
             lines.append('  armcc = $armcc41')
+        if extra_flags(ROOT / source):
+            lines.append(f'  extra = {" ".join(extra_flags(ROOT / source))}')
     implicit = ' '.join(escape(p.as_posix()) for p in tools + config + [code_bin])
     lines.append(f'build build/code.bin: link {" ".join(escape(o.as_posix()) for o in objects)} | {implicit}')
     lines.append('default build/code.bin')

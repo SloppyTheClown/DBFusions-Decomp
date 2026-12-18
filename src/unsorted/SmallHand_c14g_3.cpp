@@ -1,4 +1,4 @@
-// Small game functions matched by hand (hand batch c14g, Claude (Opus, c14f pointer-setter lever over old batches/sweeps: Tools/try_ptr_setter.py), 2026-12-11).
+// Small game functions matched by hand (hand batch c14g, Claude (Opus, c14f pointer-setter lever over old batches/sweeps: pointer-setter sweep), 2026-12-11).
 // Assembled from a hand batch: each function keeps only the types
 // it needs. Names and layouts are placeholders; offsets, constants and
 // hashes come from the retail code.
@@ -40,7 +40,7 @@ extern "C" void FUN_003f2948(void* o, int a, int b);
 struct G9c30 { u8 p[0xc]; u8 bc; };
 
 // Store through an extern-linkage inline setter (not a plain store): stops armcc sharing the
-// constant with a later use (c14f lever, Tools/try_ptr_setter.py).
+// constant with a later use (c14f lever, pointer-setter sweep).
 template<class T> inline void PSet_003f9c30_0(T* g, int v) { g->pa0 = v; }
 
 extern "C" void FUN_003f9c30(Ob9c30* o) {

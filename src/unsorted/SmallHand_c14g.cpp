@@ -1,4 +1,4 @@
-// Small game functions matched by hand (hand batch c14g, Claude (Opus, c14f pointer-setter lever over old batches/sweeps: Tools/try_ptr_setter.py), 2026-12-11).
+// Small game functions matched by hand (hand batch c14g, Claude (Opus, c14f pointer-setter lever over old batches/sweeps: pointer-setter sweep), 2026-12-11).
 // Assembled from a hand batch: each function keeps only the types
 // it needs. Names and layouts are placeholders; offsets, constants and
 // hashes come from the retail code.
@@ -16,7 +16,7 @@ struct Obj39D640 { int m0; int** m4; u8 m8; u8 m9; u8 ma; };
 extern "C" void* const DAT_006d96d4[];
 
 // Store through an extern-linkage inline setter (not a plain store): stops armcc sharing the
-// constant with a later use (c14f lever, Tools/try_ptr_setter.py).
+// constant with a later use (c14f lever, pointer-setter sweep).
 template<class T> inline void PSet_0039d870_2(T* g, unsigned char v) { g->m9 = v; }
 
 extern "C" void FUN_0039d870(Obj39D640* o) {
@@ -38,7 +38,7 @@ extern "C" void FUN_003f2948(void* o, int a, int b);
 extern "C" void FUN_003f2a54(void* o, u32 hash, void* r, int k);
 
 // Store through an extern-linkage inline setter (not a plain store): stops armcc sharing the
-// constant with a later use (c14f lever, Tools/try_ptr_setter.py).
+// constant with a later use (c14f lever, pointer-setter sweep).
 template<class T> inline void PSet_003883ec_6(T* g, int v) { g->m10 = v; }
 
 extern "C" void FUN_003883ec(O3883ec* o) {
@@ -67,7 +67,7 @@ extern "C" void FUN_0041b2f8();
 struct Obj41A444 { char pad[0x28]; void (*m28)(); char pad2[4]; u16 m30; u8 m32; char pad3[0x44 - 0x33]; int m44; char pad4[4]; int m4c, m50, m54, m58, m5c, m60; };
 
 // Store through an extern-linkage inline setter (not a plain store): stops armcc sharing the
-// constant with a later use (c14f lever, Tools/try_ptr_setter.py).
+// constant with a later use (c14f lever, pointer-setter sweep).
 template<class T> inline void PSet_0041a444_2(T* g, unsigned char v) { g->m32 = v; }
 
 extern "C" void FUN_0041a444(Obj41A444* o, int a) {
@@ -97,7 +97,7 @@ extern "C" Tbl4220 DAT_005e3870;
 extern "C" G4220* DAT_006fd868;
 
 // Store through an extern-linkage inline setter (not a plain store): stops armcc sharing the
-// constant with a later use (c14f lever, Tools/try_ptr_setter.py).
+// constant with a later use (c14f lever, pointer-setter sweep).
 template<class T> inline void PSet_003a4220_2(T* g, unsigned char v) { g->fb0 = v; }
 
 extern "C" void FUN_003a4220(O4220* o, int idx) {
@@ -118,7 +118,7 @@ struct S1df44 { int f0; int f4; int f8; int fc; int f10; int f14; int f18; int f
 extern "C" u8* DAT_006fcb78;
 
 // Store through an extern-linkage inline setter (not a plain store): stops armcc sharing the
-// constant with a later use (c14f lever, Tools/try_ptr_setter.py).
+// constant with a later use (c14f lever, pointer-setter sweep).
 template<class T> inline void PSet_0041df44_0(T* g, int v) { g->f4 = v; }
 
 extern "C" void FUN_0041df44(S1df44* o) {
@@ -149,7 +149,7 @@ extern "C" char DAT_006d416c[];
 struct O57d77c { int m0; u8 b4; char p[3]; u8 b8; char q[3]; void* mc; int m10; int m14; int m18; int m1c; int m20; int m24; };
 
 // Store through an extern-linkage inline setter (not a plain store): stops armcc sharing the
-// constant with a later use (c14f lever, Tools/try_ptr_setter.py).
+// constant with a later use (c14f lever, pointer-setter sweep).
 template<class T> inline void PSet_0057d77c_2(T* g, unsigned char v) { g->b4 = v; }
 
 extern "C" void FUN_0057d77c(O57d77c* o) {
@@ -180,7 +180,7 @@ extern "C" void FUN_00470aec(Root6FCDF4* r, int id);
 extern "C" void FUN_00456ccc(O58c* o, int id, int v);
 
 // Store through an extern-linkage inline setter (not a plain store): stops armcc sharing the
-// constant with a later use (c14f lever, Tools/try_ptr_setter.py).
+// constant with a later use (c14f lever, pointer-setter sweep).
 template<class T> inline void PSet_00458cac_0(T* g, unsigned char v) { g->b2b = v; }
 
 extern "C" void FUN_00458cac(O58c* o, X58* x) {

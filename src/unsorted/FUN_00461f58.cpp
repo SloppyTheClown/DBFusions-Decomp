@@ -2,6 +2,6 @@
 // placeholder names of this copy's callees and data.
 // 0x461f58: forwards to 0x15ECD4 with a tail call (`b`). Signatures are
 // unknown; void() is enough since no registers are touched.
-extern "C" void FUN_00461f5c();
+extern "C" void FUN_00461f5c(void* object);
 
-extern "C" void FUN_00461f58() { FUN_00461f5c(); }
+extern "C" void FUN_00461f58(void* object) { FUN_00461f5c(object); }

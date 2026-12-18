@@ -5,6 +5,6 @@
 // shape per file; names and struct layouts are placeholders until each
 // function's owner is known, then it moves to that owner's file.
 
-extern "C" void FUN_004c4040(void*);
+extern "C" void FUN_004c4040(void*, int index);
 // 0x4C4038
-extern "C" void FUN_004c4038(unsigned char* object) { FUN_004c4040(object + 0x560); }
+extern "C" void FUN_004c4038(unsigned char* object, int index) { FUN_004c4040(object + 0x560, index); }

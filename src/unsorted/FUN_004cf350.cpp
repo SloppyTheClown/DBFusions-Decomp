@@ -6,15 +6,15 @@ struct Ctx4cf350 {
     void* table; // +0x24
 };
 extern "C" Ctx4cf350* DAT_006fbeec;
-extern "C" void FUN_004ca65c();
+extern "C" void FUN_004ca65c(void* object);
 extern "C" int FUN_004bc30c(void* table, int* out);
 extern "C" void FUN_0055a6a8();
 extern "C" void FUN_00487850(Ctx4cf350* ctx, int a, void (*callback)(), int b);
 extern "C" void FUN_004850a4(Ctx4cf350* ctx, int value);
 
-extern "C" void FUN_004cf350()
+extern "C" void FUN_004cf350(void* object)
 {
-    FUN_004ca65c();
+    FUN_004ca65c(object);
     int value = 0;
     if (FUN_004bc30c(DAT_006fbeec->table, &value) != 0) {
         FUN_00487850(DAT_006fbeec, 0, FUN_0055a6a8, 1);

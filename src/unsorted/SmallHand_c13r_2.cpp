@@ -25,15 +25,15 @@ extern "C" void FUN_00420644(int a, int b);
 
 extern "C" void FUN_00420bd0(int a);
 
-extern "C" void FUN_00111e04(int a);
+extern "C" int FUN_00111e04(int a);
 
-extern "C" void FUN_0049269c();
+extern "C" void FUN_0049269c(int a);
 
-extern "C" void FUN_00509144();
+extern "C" void FUN_00509144(int a);
 
-extern "C" void FUN_005090ec();
+extern "C" int FUN_005090ec();
 
-extern "C" void FUN_00509190();
+extern "C" void FUN_00509190(int a);
 
 extern "C" int FUN_004fcdb4() {
     FUN_004074f4();
@@ -42,11 +42,8 @@ extern "C" int FUN_004fcdb4() {
     FUN_00429598(FUN_00422ef0());
     FUN_00420644(FUN_0041ece8(), 0);
     FUN_00420bd0(FUN_0041ece8());
-    FUN_00111e04(1);
-    FUN_0049269c();
-    FUN_00111e04(1);
-    FUN_00509144();
-    FUN_005090ec();
-    FUN_00509190();
+    FUN_0049269c(FUN_00111e04(1));
+    FUN_00509144(FUN_00111e04(1));
+    FUN_00509190(FUN_005090ec());
     return 1;
 }

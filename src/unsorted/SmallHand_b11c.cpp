@@ -53,7 +53,7 @@ extern "C" void FUN_004f0784(O784* o) {
 }
 
 // --- 0x4F2BC4 ---
-extern "C" void FUN_00117edc();
+extern "C" void FUN_00117edc(void* object);
 
 extern "C" void* FUN_004925d0();
 
@@ -68,7 +68,7 @@ struct O2bc { int m0; Link2bc* head; };
 static inline Node2bc* Owner2bc(Link2bc* l) { return l ? (Node2bc*)((char*)l - 4) : 0; }
 
 extern "C" void FUN_004f2bc4(O2bc* o) {
-    FUN_00117edc();
+    FUN_00117edc(o);
     if (!FUN_004925d0()) return;
     for (Node2bc* n = Owner2bc(o->head); n; n = Owner2bc(n->link.next))
         FUN_004927c4(FUN_004925d0(), n);
@@ -159,14 +159,14 @@ typedef unsigned char u8;
 // --- 0x537A68 ---
 struct O7a68 { char p[0x100]; void* m100; char q[0x108 - 0x104]; void* m108; char r[0x110 - 0x10c]; u8 flags; };
 
-extern "C" void FUN_00512978(void* p);
+extern "C" void FUN_00512978(void* p, float v);
 
 extern "C" void FUN_00569c5c(O7a68* o, int a, int b);
 
 extern "C" void FUN_0055f1ec(O7a68* o);
 
-extern "C" void FUN_00537a68(O7a68* o) {
-    if (!(o->flags & 4) && o->m100) FUN_00512978(o->m100);
+extern "C" void FUN_00537a68(O7a68* o, float v) {
+    if (!(o->flags & 4) && o->m100) FUN_00512978(o->m100, v);
     FUN_00569c5c(o, 1, 0);
     if (!(o->flags & 2)) {
         FUN_0055f1ec(o);

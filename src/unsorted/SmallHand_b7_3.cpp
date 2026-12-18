@@ -185,13 +185,14 @@ extern "C" float FUN_004c5fb8(void* o, int n, float s) {
     return s;
 }
 
-extern "C" bool FUN_00590a70(void*, int, int);
+extern "C" void* FUN_00590a70(void*, int, int);
 
-extern "C" bool FUN_0058837c();
+extern "C" bool FUN_0058837c(void* object);
 
-extern "C" bool FUN_003c933c() {
-    if (FUN_00590a70(FUN_00422ef0(), 1, 0xf0ffffff) && FUN_0058837c()) return FUN_00590a70(FUN_00422ef0(), 1, 0xf0ffffff);
-    return false;
+extern "C" void* FUN_003c933c() {
+    void* found = FUN_00590a70(FUN_00422ef0(), 1, 0xf0ffffff);
+    if (found && FUN_0058837c(found)) return FUN_00590a70(FUN_00422ef0(), 1, 0xf0ffffff);
+    return 0;
 }
 
 struct N4F7 { int m0; N4F7* next; int m8; int mc; int m10; };

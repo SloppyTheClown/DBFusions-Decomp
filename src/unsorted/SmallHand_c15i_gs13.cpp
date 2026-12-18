@@ -97,8 +97,8 @@ struct G6fcb78;
 extern "C" G6fcb78* DAT_006fcb78;
 extern "C" void FUN_0043eee4(G6fcb78* g, int a, int b);
 extern "C" void FUN_003f9360(void* o, bool on);
-extern "C" void FUN_00479a20();
-extern "C" void FUN_0047a0f8();
+extern "C" void* FUN_00479a20();
+extern "C" void FUN_0047a0f8(void* o);
 union Val4c8 { float v; int bits; };
 // tuning block at DAT_006fbeec+0x1000: one value per battle mode, 0x19c..0x224
 struct Tune4c8 { char p0[0x19c]; Val4c8 x19c, x1a0, x1a4, x1a8, x1ac, x1b0, x1b4, x1b8, x1bc, x1c0, x1c4, x1c8, x1cc, x1d0, x1d4, x1d8, x1dc, x1e0, x1e4, x1e8, x1ec, x1f0, x1f4, x1f8, x1fc, x200, x204, x208, x20c, x210, x214, x218, x21c, x220, x224; };
@@ -118,14 +118,13 @@ extern "C" void FUN_004cbff8(Obj4cb* self)
     FUN_003f9360(&DAT_006fdc24->sub, true);
     self->b25 = 1;
     { SoundSub4cb* s = &DAT_006fdc24->sub; s->flag = 1; } // local pointer keeps the 0x1064 base (no 0x1080 fold)
-    FUN_00479a20();
-    FUN_0047a0f8();
+    FUN_0047a0f8(FUN_00479a20());
     DAT_006fbeec->f7efc = 0;
     FUN_004c3fac(DAT_006fbeec->sub7f0c);
     FUN_00481e90(DAT_006fbeec);
 }
 struct Node4c8;
-extern "C" int FUN_0017047c();
+extern "C" int FUN_0017047c(Node4c8* self);
 extern "C" int FUN_0058799c(int);
 extern "C" Node4c8* FUN_00141a54(Node4c8* self, int index);
 extern "C" void FUN_004c6120(Node4c8* self, Val4c8* value);
@@ -133,7 +132,7 @@ extern "C" void FUN_004c6120(Node4c8* self, Val4c8* value);
 extern "C" float FUN_004c8fe8(Node4c8* self)
 {
     Val4c8 value; value.v = 0.0f;
-    switch (FUN_0058799c(FUN_0017047c())) {
+    switch (FUN_0058799c(FUN_0017047c(self))) {
     case 0: { Tune4c8* t = &DAT_006fbeec->tune; value.bits = t->x1a8.bits; break; }
     case 1: { Tune4c8* t = &DAT_006fbeec->tune; value.bits = t->x1a0.bits; break; }
     case 2: { Tune4c8* t = &DAT_006fbeec->tune; value.bits = t->x19c.bits; break; }
@@ -153,7 +152,7 @@ extern "C" float FUN_004c8fe8(Node4c8* self)
 extern "C" float FUN_004c9738(Node4c8* self)
 {
     Val4c8 value; value.v = 0.0f;
-    switch (FUN_0058799c(FUN_0017047c())) {
+    switch (FUN_0058799c(FUN_0017047c(self))) {
     case 0: { Tune4c8* t = &DAT_006fbeec->tune; value.bits = t->x20c.bits; break; }
     case 1: { Tune4c8* t = &DAT_006fbeec->tune; value.bits = t->x204.bits; break; }
     case 2: { Tune4c8* t = &DAT_006fbeec->tune; value.bits = t->x200.bits; break; }
@@ -173,7 +172,7 @@ extern "C" float FUN_004c9738(Node4c8* self)
 extern "C" float FUN_004c9990(Node4c8* self)
 {
     Val4c8 value; value.v = 0.0f;
-    switch (FUN_0058799c(FUN_0017047c())) {
+    switch (FUN_0058799c(FUN_0017047c(self))) {
     case 0: { Tune4c8* t = &DAT_006fbeec->tune; value.bits = t->x1e4.bits; break; }
     case 1: { Tune4c8* t = &DAT_006fbeec->tune; value.bits = t->x1dc.bits; break; }
     case 2: { Tune4c8* t = &DAT_006fbeec->tune; value.bits = t->x1d8.bits; break; }
@@ -193,7 +192,7 @@ extern "C" float FUN_004c9990(Node4c8* self)
 extern "C" float FUN_004c9aa4(Node4c8* self)
 {
     Val4c8 value; value.v = 0.0f;
-    switch (FUN_0058799c(FUN_0017047c())) {
+    switch (FUN_0058799c(FUN_0017047c(self))) {
     case 0: { Tune4c8* t = &DAT_006fbeec->tune; value.bits = t->x1d0.bits; break; }
     case 1: { Tune4c8* t = &DAT_006fbeec->tune; value.bits = t->x1c8.bits; break; }
     case 2: { Tune4c8* t = &DAT_006fbeec->tune; value.bits = t->x1c4.bits; break; }
@@ -213,7 +212,7 @@ extern "C" float FUN_004c9aa4(Node4c8* self)
 extern "C" float FUN_004c9da4(Node4c8* self)
 {
     Val4c8 value; value.v = 0.0f;
-    switch (FUN_0058799c(FUN_0017047c())) {
+    switch (FUN_0058799c(FUN_0017047c(self))) {
     case 0: { Tune4c8* t = &DAT_006fbeec->tune; value.bits = t->x1bc.bits; break; }
     case 1: { Tune4c8* t = &DAT_006fbeec->tune; value.bits = t->x1b4.bits; break; }
     case 2: { Tune4c8* t = &DAT_006fbeec->tune; value.bits = t->x1b0.bits; break; }
@@ -233,7 +232,7 @@ extern "C" float FUN_004c9da4(Node4c8* self)
 extern "C" float FUN_004ca2b4(Node4c8* self)
 {
     Val4c8 value; value.v = 0.0f;
-    switch (FUN_0058799c(FUN_0017047c())) {
+    switch (FUN_0058799c(FUN_0017047c(self))) {
     case 0: { Tune4c8* t = &DAT_006fbeec->tune; value.bits = t->x1f8.bits; break; }
     case 1: { Tune4c8* t = &DAT_006fbeec->tune; value.bits = t->x1f0.bits; break; }
     case 2: { Tune4c8* t = &DAT_006fbeec->tune; value.bits = t->x1ec.bits; break; }

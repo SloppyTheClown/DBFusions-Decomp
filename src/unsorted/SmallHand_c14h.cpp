@@ -410,15 +410,15 @@ extern "C" int* DAT_006fbeec;
 
 // c14h: long long return on both callees is what makes armcc pick r2 for the stm after the calls
 // (match lever, semantics unverified)
-extern "C" long long FUN_004c4de8(int* g, ...);
+extern "C" long long FUN_004c4de8(int* g, void* unit);
 
-extern "C" long long FUN_004e4ed0(Obj03c* o);
+extern "C" long long FUN_004e4ed0(Obj03c* o, void* arg1);
 
 template<class T> inline void PSet_004e503c_13(T* g, int v) { g->state = v; }
-extern "C" int FUN_004e503c(Obj03c* o) {
+extern "C" int FUN_004e503c(Obj03c* o, void* unit) {
     switch (o->state) {
     case 0:
-        FUN_004c4de8(DAT_006fbeec);
+        FUN_004c4de8(DAT_006fbeec, unit);
         FUN_004c4de8(DAT_006fbeec, o);
         o->state = 1;
         o->cnt = 0;
@@ -427,7 +427,7 @@ extern "C" int FUN_004e503c(Obj03c* o) {
         if (o->cnt >= 15) { o->state = 2; o->cnt = 0; }
         break;
     case 2:
-        FUN_004e4ed0(o);
+        FUN_004e4ed0(o, unit);
         o->state = 3;
         o->cnt = 0;
         break;
@@ -455,18 +455,19 @@ extern "C" O571b7c* FUN_00571b7c(O571b7c* o, int a) {
 // --- 0x50E3B8 ---
 
 // --- 0x50E3B8 / 0x50FBCC ---
-struct Ctl3b8 { char p[8]; int m8; char q[0x18 - 0xc]; float m18; char r[0x65 - 0x1c]; bool m65; };
+struct Ctl3b8 { char p[8]; int m8; char q[0x18 - 0xc]; float m18; char r[0x65 - 0x1c]; u8 m65; };
 
 struct Own3b8 { char p[0x98c]; Ctl3b8* ctl; };
 
-struct O3b8 { char p[8]; Own3b8* owner; char q[0x148 - 0xc]; float speed; bool on; char r[3]; int m150; char s[0x160 - 0x154]; O3b8* child; };
+struct O3b8 { char p[8]; Own3b8* owner; char q[0x148 - 0xc]; float speed; u8 on; char r[3]; int m150; char s[0x160 - 0x154]; O3b8* child; };
 
 template<class T> inline void PSet_0050e3b8_1(T* g, int v) { g->m8 = v; }
-extern "C" void FUN_0050e3b8(O3b8* o, bool on) {
+// `on` is a byte, not bool: 2 is passed too and stored unchanged
+extern "C" void FUN_0050e3b8(O3b8* o, u8 on) {
     o->on = on;
     if (o->child) FUN_0050e3b8(o->child, on);
     if (o->m150 == 0) {
-        o->owner->ctl->m65 = o->on; PSet_0050e3b8_1(o->owner->ctl, 0);
+        Own3b8* owner = o->owner; owner->ctl->m65 = o->on; PSet_0050e3b8_1(o->owner->ctl, 0);
     }
 }
 

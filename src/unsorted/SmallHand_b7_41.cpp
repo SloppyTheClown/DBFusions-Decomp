@@ -27,13 +27,13 @@ extern "C" void* DAT_006fced8;
 
 extern "C" void* DAT_006fcdf4;
 
-extern "C" void FUN_00136cc0(void*);
+extern "C" void FUN_00136cc0(void*, int arg1);
 
 extern "C" void FUN_0045d08c(void*, int);
 
 extern "C" void FUN_003b4044(void* o, int a) {
     if (DAT_006fced8 && DAT_006fcdf4) {
-        FUN_00136cc0(DAT_006fcdf4);
+        FUN_00136cc0(DAT_006fcdf4, a);
         FUN_0045d08c(DAT_006fced8, a);
     }
 }

@@ -290,30 +290,6 @@ extern "C" int FUN_00495c4c(O5c4c* o, const M5c4c& m) {
     return 0;
 }
 
-// --- 0x4ADCCC ---
-
-struct S0cc { float v; };
-
-struct E0cc { char p0[0x34]; S0cc s; char rest[0x48 - 0x38]; };
-
-struct G0cc { E0cc e[10]; };
-
-extern "C" G0cc* DAT_006fbf94;
-
-extern "C" void FUN_0055bd60(S0cc* s, float f);
-
-static inline bool Running0cc(S0cc* s) { return s->v > 0.0f; }
-
-extern "C" bool FUN_004adccc(float t) {
-    G0cc* g = DAT_006fbf94;
-    if (!g) return false;
-    bool r = false;
-    for (int i = 0; i < 10; i++) {
-        if (Running0cc(&g->e[i].s)) { FUN_0055bd60(&g->e[i].s, t * (1.0f / 30.0f)); r = true; }
-    }
-    return r;
-}
-
 // --- 0x4BC1FC ---
 
 struct Ec1fc { void* m0; char p4[0x10]; int a[2]; int b[2]; };

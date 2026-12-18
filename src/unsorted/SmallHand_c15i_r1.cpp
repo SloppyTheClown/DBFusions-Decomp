@@ -1,5 +1,6 @@
 // Game functions matched by hand (batch c15i, near-miss retry 1, 2026-12-13, armcc 5.04).
 // Retry round 1 (near misses from near_1.txt): functions that match under armcc 5.04.
+#include "game/character_limit.h"
 #include <string.h>
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -39,7 +40,7 @@ struct Tbl42d {
     void ClearFlagChecked(int key, int bit)
     {
         int idx = FUN_0058fff4(FUN_00422ef0(), key);
-        if (idx != -1 && (unsigned)idx < 0x440) base[idx * 16 + 12] &= ~bit;
+        if (idx != -1 && (unsigned)idx < CHARACTER_LIMIT) base[idx * 16 + 12] &= ~bit;
     }
     unsigned char* Entry(int key, int unused)
     {

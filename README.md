@@ -54,6 +54,13 @@ relocations are applied there, and the bytes must equal the retail ones
 relocations for the whole image; that is planned for later, and the sources
 written now carry over to it.
 
+## Code that is not byte-matched
+Everything in `src/` and `libs/` is byte-matched; the build fails otherwise. Code that only does the
+same as the game, comes from elsewhere without matching, or changes the game is kept apart in
+[`nonmatching/`](nonmatching/README.md). Each source there says so in its first line, `ninja` never
+compiles it and it is never counted as progress. `python tools/patch.py` puts it into a separate
+patched image for testing and mods.
+
 ## AI use
 **This project is developed with AI assistance.** Claude (Anthropic) does the
 reverse engineering, writes and reviews source, and builds the tools; local
@@ -83,6 +90,16 @@ match; corrections are welcome.
   [gradenGnostic/pokemoon](https://github.com/gradenGnostic/pokemoon),
   [mhvuze/mh4u-decomp](https://github.com/mhvuze/mh4u-decomp) - reference
   3DS decompilation setups studied.
+* NecroRex - FusionStudio, a viewer and Blender add-on for the game's models,
+  motions and effects. Its notes on the game's code gave the meaning and the
+  proposed names of many functions here.
+* [zeldaret/3ds_sdk](https://github.com/zeldaret/3ds_sdk) - 3DS SDK headers
+  (error record layout).
+* `albw-decomp-ai` contributors (MIT, `libs/from_albw/LICENSE`) and `oras-decomp` (CC0) - library
+  functions that also match this game, in `libs/from_albw/` and `libs/from_oras/`. They were
+  compiled and checked here like all other code.
+* zlib 1.2.5 by Jean-loup Gailly and Mark Adler (zlib licence) in `libs/zlib/`, by way of
+  `dqmj3-decomp` (CC0).
 * [AI Signal: AI game decompilation how-to (2026)](https://aisignal.day/en/ai-game-decompile-howto-2026/)
   - workflow guide.
 * Game code found by reverse engineering the game.

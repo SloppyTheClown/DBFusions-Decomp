@@ -14,9 +14,9 @@ struct Owner_004b8784 {
 };
 
 // 0x4B873C: not matched yet.
-extern "C" void FUN_004b8790(Part_004b873c* part);
+extern "C" void FUN_004b8790(Part_004b873c* part, int value);
 
-extern "C" void FUN_004b8784(Owner_004b8784* object)
+extern "C" void FUN_004b8784(Owner_004b8784* object, int value)
 {
-    FUN_004b8790(object->part);
+    FUN_004b8790(object->part, value);
 }

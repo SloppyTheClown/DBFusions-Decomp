@@ -5,11 +5,11 @@ struct Obj {
     int value;
 };
 
-extern "C" void FUN_004f863c();
+extern "C" void FUN_004f863c(int ptr);
 
 extern "C" void FUN_00461e34(Obj* obj) {
     if (obj->value != -1) {
-        FUN_004f863c();
+        FUN_004f863c(obj->value);
         obj->value = -1;
     }
 }

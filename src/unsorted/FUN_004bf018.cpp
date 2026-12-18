@@ -5,12 +5,12 @@ struct Object_4b7c20 {
     int field_18;
 };
 
-extern "C" int FUN_004b0a44();
+extern "C" int FUN_004b0a44(void* object);
 extern "C" void FUN_004b8174(int value);
 extern "C" void FUN_004bde6c(Object_4b7c20* obj);
 
 extern "C" void FUN_004bf018(Object_4b7c20* obj) {
-    if (FUN_004b0a44() == 0) {
+    if (FUN_004b0a44(obj) == 0) {
         FUN_004b8174(obj->field_18);
         return FUN_004bde6c(obj);
     }

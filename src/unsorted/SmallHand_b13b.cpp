@@ -365,7 +365,7 @@ extern "C" void FUN_00462284() {
 
 // --- 0x4622D4 ---
 
-extern "C" void FUN_0013cf3c(Mgr284* m);
+extern "C" void FUN_0013cf3c(Mgr284* m, int arg1);
 
 struct S2d4 { int m0; float m4; float m8; float mc; char p10[8]; u8 m18; };
 
@@ -375,7 +375,7 @@ extern "C" void FUN_004622d4(S2d4* s, float a, float b) {
     s->m4 = a;
     s->m8 = b;
     s->m18 = 0;
-    FUN_0013cf3c(DAT_006fde94->m33fcc);
+    FUN_0013cf3c(DAT_006fde94->m33fcc, 0);
     FUN_00353544(DAT_006fde94->m33fcc, 1);
 }
 
@@ -460,7 +460,8 @@ struct FRect { float x, y, w, h; FRect(float a, float b, float c, float d) : x(a
 
 struct Sys16c { IRect r; char p[8]; int m18; };
 
-struct O3f4d { bool m0; char p[0x73]; char m74[0x18]; bool m8c; };
+// m0 and m8c are bytes, not bool: m0 also holds 2 at run time
+struct O3f4d { u8 m0; char p[0x73]; char m74[0x18]; u8 m8c; };
 
 extern "C" Sys16c* FUN_0016c440();
 

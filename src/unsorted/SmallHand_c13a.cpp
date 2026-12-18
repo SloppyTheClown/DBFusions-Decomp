@@ -14,7 +14,7 @@ struct Obj4c8 { char p0[0x64]; int idx; };
 
 extern "C" int* DAT_006fef08;
 
-extern "C" void FUN_004f5844(Obj4c8* o);
+extern "C" void FUN_004f5844(Obj4c8* o, int arg1, int arg2, int arg3);
 
 extern "C" int FUN_004f8518(int a, int b, int c, int d, int e, int f, int g, int h, int i, int j);
 
@@ -23,7 +23,7 @@ extern "C" int FUN_00156104(int* p, int h);
 extern "C" void FUN_0016e598(int a, int b, float c);
 
 extern "C" int FUN_004f54c8(Obj4c8* o, int a, int b, int c) {
-    FUN_004f5844(o);
+    FUN_004f5844(o, a, b, c);
     if (o->idx < 0) return -1;
     Ent4c8* e = (Ent4c8*)o + o->idx;
     if (e->h4 == -1) {

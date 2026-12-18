@@ -10,5 +10,5 @@ struct Object_0040db24 {
     unsigned char pad0[0x20];
     int value; // +0x20
 };
-extern "C" void FUN_0040db2c(int);
-extern "C" void FUN_0040db24(Object_0040db24* object) { FUN_0040db2c(object->value); }
+extern "C" void FUN_0040db2c(int, unsigned char slot, int arg2);
+extern "C" void FUN_0040db24(Object_0040db24* object, unsigned char slot, int arg2) { FUN_0040db2c(object->value, slot, arg2); }

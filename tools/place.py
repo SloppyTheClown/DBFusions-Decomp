@@ -27,6 +27,7 @@ R_ARM_TARGET1 = 38  # armcc uses it like ABS32
 ARM_LINKER_NOP = 0xE1A00000  # mov r0,r0: what armlink writes for --branchnop
 ARM_BX_LR = 0xE12FFF1E
 ARM_BL_ALWAYS = 0xEB         # top byte of an unconditional ARM bl
+ARM_NOP = 0xE1A00000         # mov r0,r0, what armlink writes for a call to an empty function
 # armlink's ARM->Thumb interworking veneer, placed right before its Thumb target:
 # `add ip, pc, #1; bx ip` (pc reads veneer+8 = the target, +1 = Thumb state).
 # Census of the retail text: 20 such veneers, no other veneer shape; every ARM
@@ -35,6 +36,9 @@ ARM_BL_ALWAYS = 0xEB         # top byte of an unconditional ARM bl
 ARM_VENEER_ADD_IP_PC_1 = 0xE28FC001
 ARM_VENEER_BX_IP = 0xE12FFF1C
 ARM_VENEER_SIZE = 8
+# A function of a third-party file that the game does not have (the linker dropped it) or has
+# in another form. The name says so, and the function is neither placed nor counted.
+UNPLACED = 'UNPLACED_'
 
 
 def _arm_uses_pc(instruction: int) -> bool:
@@ -73,6 +77,17 @@ def branch_inline(callee_body: int, after: int):
     if after == ARM_BX_LR and callee_body != ARM_LINKER_NOP and not _arm_uses_pc(callee_body):
         return callee_body
     return None
+
+
+def _can_inline_call(kind, top_byte, instruction):
+    """True when armlink replaces this call with the callee's one instruction.
+
+    A conditional bl (R_ARM_JUMP24) is only known to be replaced when the callee is empty:
+    the nop is then written without the condition (retail 0x45D164 after `ldreq`).
+    """
+    if kind in (R_ARM_CALL, R_ARM_PC24) and top_byte == ARM_BL_ALWAYS:
+        return True
+    return kind == R_ARM_JUMP24 and top_byte & 0x0F == 0x0B and instruction == ARM_NOP
 
 
 @dataclass
@@ -201,7 +216,10 @@ class _Placer:
         for section in code:
             if section.index in self.code_at or section.index in self.eliminated:
                 continue
-            names = ', '.join(s.name for s in self.obj.symbols_in(section) if s.type == elf.STT_FUNC)
+            functions = [s.name for s in self.obj.symbols_in(section) if s.type == elf.STT_FUNC]
+            if functions and all(name.startswith(UNPLACED) for name in functions):
+                continue  # still an error if placed code refers to it (_resolve)
+            names = ', '.join(functions)
             self.problems.append(f'no address for {names or section.name}: name it FUN_<address> or add it '
                                  f'to symbols.csv (a helper that was not inlined shows up here too)')
 
@@ -323,7 +341,9 @@ class _Placer:
                     if address is None:
                         raise RelocationError('reference to own data from a place outside the image')
                     buffer[at:at + 4] = address.to_bytes(4, 'little')
-                elif symbol.section == elf.SHN_UNDEF and symbol.name in self.target.linker_inlined and                         relocation.type in (R_ARM_CALL, R_ARM_PC24) and buffer[at + 3] == ARM_BL_ALWAYS:
+                elif symbol.section == elf.SHN_UNDEF and symbol.name in self.target.linker_inlined and \
+                        _can_inline_call(relocation.type, buffer[at + 3],
+                                         self.target.linker_inlined[symbol.name]):
                     # A `X; bx lr` callee from another file that armlink inlined at every
                     # call and then removed: the bl becomes X (config linker_inlined.csv).
                     buffer[at:at + 4] = self.target.linker_inlined[symbol.name].to_bytes(4, 'little')
@@ -349,6 +369,9 @@ class _Placer:
     def _check_data(self, section):
         anchors = self.anchors[section.index]
         if not anchors:
+            names = [s.name for s in self.obj.symbols_in(section) if s.type != elf.STT_SECTION and s.name[:1] != '$']
+            if names and all(name.startswith(UNPLACED) for name in names):
+                return
             self.problems.append(f'{section.name}: 0x{section.size:X} bytes of data that no placed function '
                                  f'refers to, so they cannot be checked')
             return

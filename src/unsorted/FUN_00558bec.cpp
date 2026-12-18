@@ -8,10 +8,10 @@ struct GlobalBlock_558bec {
 
 extern "C" GlobalBlock_558bec DAT_006fe838;
 
-extern "C" int FUN_0011920c();
+extern "C" int FUN_0011920c(int object);
 
 extern "C" int FUN_00558bec(int param) {
-    if (FUN_0011920c() != 0) {
+    if (FUN_0011920c(param) != 0) {
         return 1;
     }
     unsigned int v = DAT_006fe838.entries[param];

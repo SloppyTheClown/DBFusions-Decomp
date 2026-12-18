@@ -6,10 +6,10 @@ struct Object56f3a8 {
     int count;   // +0x8
 };
 
-extern "C" void FUN_001570d0(int handle);
+extern "C" void FUN_001570d0(int handle, void* mem);
 
-extern "C" void FUN_0056f3a8(Object56f3a8* self)
+extern "C" void FUN_0056f3a8(Object56f3a8* self, void* mem)
 {
-    FUN_001570d0(self->handle);
+    FUN_001570d0(self->handle, mem);
     self->count = self->count - 1;
 }

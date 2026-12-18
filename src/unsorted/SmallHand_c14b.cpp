@@ -170,7 +170,7 @@ extern "C" void FUN_004a7e74(void* o, int s);
 extern "C" int FUN_004c3d58(void* p);
 extern "C" void FUN_0048f388(void* p);
 extern "C" void FUN_004c9210(void* p, float f);
-extern "C" void FUN_004af7b8(void* p, int k);
+extern "C" void FUN_004af7b8(void* p, int k, float length);
 struct List4764 { u8 p[0x24]; int count; };
 struct Ent4764 { u8 p0[0x140]; u16 h140; u8 p142[0x291 - 0x142]; u8 b291; u8 b292; };
 struct Ent4764c { u8 p0[0x164]; };
@@ -184,15 +184,7 @@ extern "C" void FUN_00378f60(void* l, void* e);
 extern "C" void FUN_004afb78(void* e, int a, int b);
 extern "C" u8* FUN_0011eb40(void* l, int i);
 extern "C" void FUN_004e43e8(void* p, int k);
-struct Lst4794 { u8 p[0x2c]; u32 cnt; u8 q[4]; };
-struct Ent4794 { u8 p[0x25f0]; u8* f25f0; };
-extern "C" void* DAT_006fbf94;
-extern "C" void FUN_004c405c(void* l);
 extern "C" void* FUN_0017047c(void* e);
-extern "C" void FUN_0040ed30(void* o, int k, float dt);
-extern "C" void FUN_004c3d94(void* l, void* e);
-extern "C" void FUN_004af660(void* t, void* e, float dt);
-extern "C" void* FUN_004c4040(void* l, int i);
 struct Ent9ab0 { int f0; int p4[5]; };
 struct Sel9ab0 { u8 p0[0x10]; int kind; };
 struct Slot9ab0 { Sel9ab0* sel; u8 p4[20]; };
@@ -226,41 +218,6 @@ extern "C" Pair6960 DAT_006fe91c;
 extern "C" void FUN_0056a968(void* p);
 extern "C" void FUN_001570d0(void* h, void* p);
 extern "C" void FUN_0056ca1c(void* o);
-extern "C" u32 FUN_004c3d7c(void* l);
-// --- 0x4AE794: per-frame update over a list.
-// Lever: the per-entry flag at +0x1512 is read through a sub-record
-// pointer local at +0x1500 (retail: add #0x1500, then ldrb [#0x12]). The
-// list count is the retail getter FUN_004c3d7c (count at +0x2c), which
-// armlink inlines at the call site.
-struct Sb4794 { u8 q[0x12]; u8 b12; };
-
-
-struct Fl4794 { u8 p[0x1500]; u8 q[0x12]; u8 b12; };
-extern "C" void FUN_004ae794(float dt) {
-    void* t = DAT_006fbf94;
-    if (t != 0) {
-        float d = dt;
-        Lst4794 l;
-        FUN_004c405c(&l);
-        for (int i = 0; i < FUN_0049b504(DAT_006fbeec); i++) {
-            Ent4794* e = (Ent4794*)FUN_0049b3cc(DAT_006fbeec, i);
-            if (e != 0) {
-                FUN_0040ed30(FUN_0017047c(e), 1, d);
-                Sb4794* s = (Sb4794*)(e->f25f0 + 0x1500);
-                if (s->b12 != 0) {
-                    FUN_004c3d94(&l, e);
-                } else {
-                    FUN_004af660(t, e, d);
-                }
-            }
-        }
-        for (u32 i = 0; i < FUN_004c3d7c(&l); i++) {
-            FUN_004af660(t, FUN_004c4040(&l, i), d);
-        }
-        FUN_003033b8(&l);
-    }
-}
-
 // --- 0x47802C: build a message from o, send it to o's listener, then send a copy (with the handle changed) to every other idle object of the same group
 struct Ms802c { u8 p0[0x1f]; u8 b1f; u8 p20[0xc]; int f2c; };
 struct Ls802c { u8 p0[0x1c]; void* f1c; };

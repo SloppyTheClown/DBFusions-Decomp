@@ -3,9 +3,9 @@
 typedef unsigned int u32;
 typedef unsigned char u8;
 extern "C" void __aeabi_memclr4(void* p, u32 n);
-// --- 0x4b9f5c: ctor on base FUN_0012559c: vtable, owner value, clears its tables
+// --- 0x4b9f58: ctor on base FUN_0012559c: vtable, owner value, clears its tables
 struct Obj4b9 { void* vt; u8 p4[0x508]; int owner; int a510[22]; u8 b568; u8 p569[3]; u8 buf56c[0x44]; int a5b0[4]; };
-extern "C" Obj4b9* FUN_0012559c(void* self, int a, int b);
+extern "C" Obj4b9* FUN_0012559c(void* self, int a, int b, int arg3);
 extern "C" char DAT_006dcf50[]; // vtable
 // Member set-up after the base ctor, kept apart from the vtable store: inlined
 // this way the owner store lands after the vtable store, as in retail.
@@ -41,9 +41,9 @@ static inline void Init4b9(Obj4b9* o, int owner)
     o->a5b0[2] = 0;
     o->a5b0[3] = 0;
 }
-extern "C" Obj4b9* FUN_004b9f5c(void* self, int owner, int unused, int base)
+extern "C" Obj4b9* FUN_004b9f58(void* self, int owner)
 {
-    Obj4b9* o = FUN_0012559c(self, base, base);
+    Obj4b9* o = FUN_0012559c(self, 0, 0, 0);
     o->vt = DAT_006dcf50;
     Init4b9(o, owner);
     return o;
@@ -81,7 +81,7 @@ struct Pos313c { u8 pad[0x3c]; float x3c; float x40; float x44; };
 struct Ctl313c { u8 pad[0x138]; Pos313c* p138; };
 struct Task313c { u8 pad[0x18]; Ctl313c* p18; u8 pad1c[4]; float f20; float f24; float f28; u8 pad2c[0x38 - 0x2c]; u8 b38; u8 b39; };
 extern "C" Obj78* FUN_00478878(void* p);
-extern "C" void FUN_004c2eb0(void* t);
+extern "C" void FUN_004c2eb0(void* t, float farg0);
 extern "C" void FUN_004c313c(Task313c* o) {
     Own313c* a = ((Own313d*)o)->p18;
     Obj78* me = a->p50c;
@@ -90,10 +90,11 @@ extern "C" void FUN_004c313c(Task313c* o) {
     float dy = tg->y - me->y;
     float dz = tg->z - me->z;
     float s = dx * dx + dy * dy + dz * dz;
+    const float distance = s;  // the copy keeps the original register for s; passing s itself does not match
     if (s < 56.25f) {
         o->b39 = 0;
     } else {
-        FUN_004c2eb0(o);
+        FUN_004c2eb0(o, distance);
         o->b38 = 0;
     }
     Pos313c* p = ((Ctl313c*)me)->p138;

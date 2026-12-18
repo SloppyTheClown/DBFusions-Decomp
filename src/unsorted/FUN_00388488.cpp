@@ -5,9 +5,9 @@ struct Object_388488 {
     int field_88;        // +0x88
 };
 
-extern "C" void FUN_003f4580();
+extern "C" void FUN_003f4580(void* object);
 
 extern "C" void FUN_00388488(Object_388488* obj) {
-    FUN_003f4580();
+    FUN_003f4580(obj);
     obj->field_88 = 2;
 }

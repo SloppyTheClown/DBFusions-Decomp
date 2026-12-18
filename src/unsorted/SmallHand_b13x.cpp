@@ -42,40 +42,6 @@ extern "C" void FUN_00489f7c(O9f7c* o, int a, int b) {
     FUN_00554f78(d, b);
 }
 
-// --- 0x4AF934 ---
-
-struct Q934 { char p0[0x2d4]; float f2d4; u8 b2d8; char p2d9[7]; u8 b2e0; };
-
-extern "C" Q934* DAT_006fbf94;
-
-extern "C" int FUN_0049f1e8();
-
-extern "C" int FUN_004ae100(Q934* q, void* e, float dt);
-
-extern "C" float FUN_004af934(float dt) {
-    float zero = 0.0f;
-    Q934* p = DAT_006fbf94;
-    Q934* q;
-    int n;
-    if (p != 0 && FUN_0049f1e8() == 0 && p->b2d8 != 1) {
-        q = DAT_006fbf94;
-        n = q->b2e0 == 0 ? 1 : 5;
-    } else {
-        return zero;
-    }
-    do {
-        int hit = 0;
-        for (int i = 0; i < 10; i++) {
-            if (FUN_004ae100(q, (char*)q + i * 0x48 + 4, dt)) hit = 1;
-        }
-        if (hit) break;
-        n--;
-    } while (n > 0);
-    Q934* g = DAT_006fbf94;
-    float k = g->b2e0 != 0 ? 5.0f : 1.0f;
-    return g->f2d4 * (dt * k);
-}
-
 // --- 0x4BA0B8: find the result of the table slot (4 slots) whose key pair (or key[idx]) equals key
 struct Ent0b8 { int r; char p4[0x18]; int k[2]; };
 
@@ -153,11 +119,11 @@ struct O7a48 { char p0[0x7efc]; int cnt; };
 
 extern "C" char* DAT_006fdc24;
 
-extern "C" void FUN_003b1d0c(void* p);
+extern "C" void FUN_003b1d0c(void* p, int arg1);
 
 extern "C" void FUN_00487a48(O7a48* o, int d, int flag) {
     o->cnt = o->cnt + (d < 0 ? -d : d);
-    if (flag) FUN_003b1d0c(DAT_006fdc24 + 0x8850);
+    if (flag) FUN_003b1d0c(DAT_006fdc24 + 0x8850, o->cnt);
 }
 
 // --- 0x505588 ---

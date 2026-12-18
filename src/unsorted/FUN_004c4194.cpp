@@ -7,11 +7,11 @@ struct Object_4c4194 {
     int value;     // +0x158
 };
 
-extern "C" void FUN_00155fb0(void* ptr);
+extern "C" void FUN_00155fb0(void* ptr, int value);
 
 extern "C" void FUN_004c4194(Object_4c4194* obj, int value) {
     if (obj->value != value) {
-        FUN_00155fb0(obj->ptr);
+        FUN_00155fb0(obj->ptr, value);
         obj->value = value;
     }
 }

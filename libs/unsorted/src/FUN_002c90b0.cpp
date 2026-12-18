@@ -3,6 +3,6 @@
 // armcc: 4.1
 // 0x2c90b0: forwards to 0x15ECD4 with a tail call (`b`). Signatures are
 // unknown; void() is enough since no registers are touched.
-extern "C" void FUN_002c90b4();
+extern "C" void FUN_002c90b4(void* object);
 
-extern "C" void FUN_002c90b0() { FUN_002c90b4(); }
+extern "C" void FUN_002c90b0(void* object) { FUN_002c90b4(object); }

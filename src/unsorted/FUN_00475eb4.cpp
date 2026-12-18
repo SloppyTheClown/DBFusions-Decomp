@@ -6,12 +6,12 @@ struct Obj_475eb4 {
     int handle;   // +0x3B58
 };
 
-extern "C" void FUN_00501040();
+extern "C" void FUN_00501040(int key);
 extern "C" void FUN_005012f4(int handle);
 
 extern "C" void FUN_00475eb4(Obj_475eb4* p) {
     if (p->handle != 0) {
-        FUN_00501040();
+        FUN_00501040(p->handle);
         FUN_005012f4(p->handle);
     }
     p->handle = 0;

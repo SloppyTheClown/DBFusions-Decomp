@@ -55,10 +55,10 @@ extern "C" void* FUN_004917c8(Heap* heap) {
 // --- 0x492CD4 --- forward to +0x10
 struct O492cd4 { char p[0x10]; void* m10; };
 
-extern "C" void FUN_0047cc54(void* x, int a, int b, int c, int d);
+extern "C" void FUN_0047cc54(void* x, int a, int b, int c, int d, float farg0, float farg1);
 
-extern "C" void FUN_00492cd4(O492cd4* o, int a, int b, int c, int d) {
-    FUN_0047cc54(o->m10, a, b, c, d);
+extern "C" void FUN_00492cd4(O492cd4* o, int a, int b, int c, int d, float farg0, float farg1) {
+    FUN_0047cc54(o->m10, a, b, c, d, farg0, farg1);
 }
 
 // --- 0x497E4C --- store into the current 0x228-byte entry unless locked
@@ -91,11 +91,11 @@ extern "C" char* FUN_0049a950(int* out) {
 
 // --- 0x49A97C ---
 
-extern "C" int FUN_0049afbc(G49a* g, int a, int b, int c, int d);
+extern "C" int FUN_0049afbc(G49a* g, int a, int b, int c, int d, float farg0);
 
-extern "C" int FUN_0049a97c(int a, int b, int c, int d) {
+extern "C" int FUN_0049a97c(int a, int b, int c, int d, float farg0) {
     if (!DAT_006fbf90) return 0;
-    return FUN_0049afbc(DAT_006fbf90, a, b, c, d);
+    return FUN_0049afbc(DAT_006fbf90, a, b, c, d, farg0);
 }
 
 // --- 0x49B3D4 ---
@@ -199,14 +199,14 @@ extern "C" void FUN_004c7d3c(O4c7* o) { if (o->m430) o->m430->m150->v3(); }
 extern "C" void FUN_004c7d5c(O4c7* o) { if (o->m430) o->m430->m150->v4(); }
 
 // --- 0x4D28E8 --- update, then if ready notify 0x6FBEEC with 0x15
-extern "C" void FUN_004ca65c();
+extern "C" void FUN_004ca65c(void* object);
 
 extern "C" bool FUN_004b00c4();
 
 extern "C" void FUN_004850a4(void* g, int id);
 
-extern "C" void FUN_004d28e8() {
-    FUN_004ca65c();
+extern "C" void FUN_004d28e8(void* object) {
+    FUN_004ca65c(object);
     if (FUN_004b00c4()) FUN_004850a4(DAT_006fbeec, 0x15);
 }
 

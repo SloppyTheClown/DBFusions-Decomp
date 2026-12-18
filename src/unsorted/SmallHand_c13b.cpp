@@ -14,7 +14,7 @@ struct Key6198 { char p0[0xa0]; u32 key; };
 
 struct O6198 { char p0[0x2664]; Ent6198 ent[7]; u32 val[7]; int count; };
 
-extern "C" Key6198* FUN_0058f0d0(void* p);
+extern "C" Key6198* FUN_0058f0d0(void* p, int arg1);
 
 extern "C" void* FUN_002fef5c(void* d, void* s, int n);
 
@@ -22,7 +22,7 @@ extern "C" void* DAT_006fbeec;
 
 extern "C" void FUN_00476198(O6198* o, int a, u32 v) {
     O6198* p = o;
-    Key6198* k = FUN_0058f0d0(DAT_006fbeec);
+    Key6198* k = FUN_0058f0d0(DAT_006fbeec, a);
     if (p->count >= 7 || k == 0) return;
     for (int i = 0; p->count > i; i++) {
         if (p->ent[i].key == k->key) {

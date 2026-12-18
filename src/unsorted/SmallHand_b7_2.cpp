@@ -3,6 +3,7 @@
 // it needs. Names and layouts are placeholders; offsets, constants and
 // hashes come from the retail code.
 
+#include "game/character_limit.h"
 #include "unsorted/LibraryCallees.h"
 #include <stdarg.h>
 #include <math.h>
@@ -43,9 +44,9 @@ typedef unsigned char u8;
 
 struct Obj3B65E0 { char pad[0x38]; u8 m38; u8 m39; };
 
-extern "C" void FUN_0041ece8();
+extern "C" int FUN_0041ece8();
 
-extern "C" void FUN_0041f1dc();
+extern "C" void FUN_0041f1dc(int object);
 
 extern "C" void* FUN_004f562c();
 
@@ -53,8 +54,7 @@ extern "C" void FUN_004f5844(void*, int, int, int);
 
 extern "C" u8 FUN_003b65e0(Obj3B65E0* o) {
     if (o->m38 == 1) {
-        FUN_0041ece8();
-        FUN_0041f1dc();
+        FUN_0041f1dc(FUN_0041ece8());
         FUN_004f5844(FUN_004f562c(), 0x7d0, 0, -1);
     }
     return o->m39;
@@ -70,10 +70,11 @@ extern "C" void* FUN_00422ef0(void*);
 
 extern "C" int FUN_00590a70(void*, int, int);
 
-extern "C" void FUN_0058837c();
+extern "C" void FUN_0058837c(int object);
 
 extern "C" void FUN_003b7774(void* o) {
-    if (FUN_00590a70(FUN_00422ef0(o), 1, 0xf0ffffff)) FUN_0058837c();
+    int found = FUN_00590a70(FUN_00422ef0(o), 1, 0xf0ffffff);
+    if (found) FUN_0058837c(found);
 }
 
 struct Obj3BAFB8 { char pad[0x18]; void* m18; char pad2[0x14]; unsigned m30; };
@@ -619,14 +620,14 @@ extern "C" void FUN_003ef648(O3EF648* o) {
 
 extern "C" void* DAT_006fbeec;
 
-extern "C" int FUN_00153680(void*);
+extern "C" int FUN_00153680(void*, int arg1);
 
 extern "C" void FUN_0013cd08(int, int, int, int);
 
 struct E3F8 { char pad[0x28]; int m28; char pad2[0x40 - 0x2c]; int m40; char pad3[0xa0c - 0x44]; };
 
-extern "C" void FUN_003f8014(E3F8* o) {
-    int i = FUN_00153680(DAT_006fbeec);
+extern "C" void FUN_003f8014(E3F8* o, int arg1) {
+    int i = FUN_00153680(DAT_006fbeec, arg1);
     if (i >= 0) FUN_0013cd08(o[i].m40, o[i].m28, 0, 0);
 }
 
@@ -876,18 +877,6 @@ struct O4A9 { char pad[0x68]; void* m68; void* m6c; };
 extern "C" bool FUN_004a9d2c(O4A9* o) {
     if (o->m68 && o->m6c && !FUN_00475d04(o->m68) && !FUN_00475d04(o->m6c)) return true;
     return false;
-}
-
-struct E48 { char pad[0x24]; int m24; char pad2[8]; float m30; char pad3[0x48 - 0x34]; };
-
-extern "C" E48* DAT_006fbf94;
-
-extern "C" int FUN_004adc3c(E48*, int);
-
-extern "C" bool FUN_004adfd4(int id) {
-    if (!DAT_006fbf94) return false;
-    int i = FUN_004adc3c(DAT_006fbf94, id);
-    return DAT_006fbf94[i].m30 > 0.0f;
 }
 
 struct T4B1 { int m0; unsigned a[2]; unsigned mc; unsigned m10; };
@@ -1773,8 +1762,8 @@ extern "C" int FUN_0058fe18(O58FE* o, unsigned id) {
     if (id == 0xffffffffu) return -1;
     if (id == 0) return o->m350;
     if (id == 1) return o->m3a4;
-    if (id < 0x440) return o->m78[id].w[0];
-    return o->m80[id - 0x440].w[0];
+    if (id < CHARACTER_LIMIT) return o->m78[id].w[0];
+    return o->m80[id - CHARACTER_LIMIT].w[0];
 }
 
 struct Ids3 { u8 id[4]; };

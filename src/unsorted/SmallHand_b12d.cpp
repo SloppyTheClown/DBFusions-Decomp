@@ -350,12 +350,12 @@ extern "C" N5957* FUN_00595758(O595758* o, int v) {
 // --- 0x596960 --- the 252-byte entry (+0x10C) whose index 0x594D0C gives for +0xFC
 struct E5969 { char p[252]; };
 
-extern "C" int FUN_00594d0c(void* p);
+extern "C" int FUN_00594d0c(void* p, int index);
 
 struct O596960 { char p[0xfc]; void* mfc; char q[0x10c - 0x100]; E5969* ents; };
 
-extern "C" E5969* FUN_00596960(O596960* o) {
-    return &o->ents[FUN_00594d0c(o->mfc)];
+extern "C" E5969* FUN_00596960(O596960* o, int index) {
+    return &o->ents[FUN_00594d0c(o->mfc, index)];
 }
 
 // --- 0x596EA4 --- fill a 0x2C-byte record via 0x5970C4, pass it to 0x302218; -1 stays -1

@@ -8,12 +8,12 @@ struct Object {
     int field_24;       // +0x24
 };
 
-extern "C" void FUN_004f7a4c();
+extern "C" void FUN_004f7a4c(int object, int arg1);
 
-extern "C" void FUN_00461cb4(Object* obj) {
+extern "C" void FUN_00461cb4(Object* obj, int arg1) {
     if (obj->field_1c != -1) {
         if (obj->field_20 != -1) {
-            FUN_004f7a4c();
+            FUN_004f7a4c(obj->field_20, arg1);
             obj->field_20 = -1;
             obj->field_24 = 0;
         }

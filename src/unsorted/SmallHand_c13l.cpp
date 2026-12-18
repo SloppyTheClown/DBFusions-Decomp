@@ -11,7 +11,7 @@ typedef unsigned long long u64; typedef long long s64;
 extern "C" void* DAT_006fbeec;
 
 // --- 0x4CFBFC: forward the first matching state code to a handler
-extern "C" void FUN_004ca65c();
+extern "C" void FUN_004ca65c(void* object);
 
 extern "C" int FUN_004b3dd0();
 
@@ -27,8 +27,8 @@ extern "C" int FUN_004bd7a8(int v);
 
 extern "C" void FUN_004850a4(void* g, int v);
 
-extern "C" void FUN_004cfbfc() {
-    FUN_004ca65c();
+extern "C" void FUN_004cfbfc(void* object) {
+    FUN_004ca65c(object);
     if (!FUN_004b3dd0()) return;
     FUN_004b3d84();
     int v = FUN_004b3cc0();

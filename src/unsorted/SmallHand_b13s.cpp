@@ -118,7 +118,7 @@ extern "C" void FUN_004da56c(int x);
 
 extern "C" int FUN_00488f24(void* g, int x);
 
-extern "C" int FUN_004c3d58();
+extern "C" int FUN_004c3d58(int unit);
 
 extern "C" void FUN_004da84c(int a, int b);
 
@@ -130,9 +130,8 @@ struct O174 { u8 p0[0x28]; int f28; };
 
 extern "C" int FUN_004d6174(O174* o) {
     FUN_004da56c(1);
-    FUN_00488f24(DAT_006fbeec, 0);
     int a, b;
-    if (FUN_004c3d58()) {
+    if (FUN_004c3d58(FUN_00488f24(DAT_006fbeec, 0))) {
         a = FUN_00488f24(DAT_006fbeec, 0);
         b = FUN_00488f24(DAT_006fbeec, 1);
     } else {

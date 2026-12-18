@@ -13,5 +13,5 @@ struct Object_0013cc54 {
     unsigned char pad0[0x8];
     int value; // +0x8
 };
-extern "C" void FUN_0013cc5c(int);
-extern "C" void FUN_0013cc54(Object_0013cc54* object) { FUN_0013cc5c(object->value); }
+extern "C" void FUN_0013cc5c(int, unsigned int hash, int group);
+extern "C" void FUN_0013cc54(Object_0013cc54* object, unsigned int hash, int group) { FUN_0013cc5c(object->value, hash, group); }

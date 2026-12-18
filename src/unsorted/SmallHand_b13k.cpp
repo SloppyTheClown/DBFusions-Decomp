@@ -134,9 +134,9 @@ struct R0c0 { u8 kind; char p1[3]; int f4; int f8; int slot[10]; int f34; int f3
 
 struct O0c0 { char p0[0x28]; int m28; };
 
-extern "C" void FUN_00479a20();
+extern "C" void* FUN_00479a20();
 
-extern "C" void FUN_0047aac0();
+extern "C" void FUN_0047aac0(void* self);
 
 extern "C" void* FUN_00488f38(void* g);
 
@@ -147,8 +147,7 @@ extern "C" void* FUN_0011eaac(void* g);
 extern "C" void FUN_0047e600(void* m, int c, R0c0* r);
 
 extern "C" void FUN_004d10c0(O0c0* o) {
-    FUN_00479a20();
-    FUN_0047aac0();
+    FUN_0047aac0(FUN_00479a20());
     o->m28 = 0;
     void* c = FUN_00488f38(DAT_006fbeec);
     if (!c) return;

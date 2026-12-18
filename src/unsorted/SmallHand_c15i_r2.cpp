@@ -132,24 +132,6 @@ extern "C" void FUN_004900c8(Mask49009c* self, int bit)
 }
 
 
-// --- 0x4adeb0: create the singleton at 0x6fbf94 (0x2e4 bytes) on the given heap if it does not exist yet
-// (throwing operator new: no null check after the allocation, like retail)
-struct Heap;
-namespace std { class bad_alloc; }
-void* operator new(u32 size, Heap* heap) throw(std::bad_alloc);  // _ZnwjP4Heap
-extern "C" void __aeabi_memclr4(void* p, u32 n);
-extern "C" char DAT_006dcdd4[];                                    // vtable of Obj4adeb0
-struct Obj4adeb0 {
-    void* vt; char x4[0x2d0]; float a; u8 b; char p2d9[3]; float c; u8 d; u8 e;
-    Obj4adeb0(float a_, float c_) { vt = DAT_006dcdd4; a = a_; b = 0; c = c_; d = 0; e = 0; __aeabi_memclr4(x4, 0x2d0); }
-};
-extern "C" Obj4adeb0* DAT_006fbf94;
-extern "C" void FUN_004adeb0(Heap* heap, float a, float c)
-{
-    if (DAT_006fbf94 == 0) DAT_006fbf94 = new (heap) Obj4adeb0(a, c);
-}
-
-
 // --- 0x4e6ecc: look up the left/right palm bones of the model and create the attached object
 struct S4e6ecc { char p0[0x2ec]; int x2ec; int x2f0; char p2f4[0x48]; int x33c; }; // 0x12ec/0x12f0 palm bones, 0x133c object
 struct O4e6ecc { char p0[0x1000]; S4e6ecc s; };

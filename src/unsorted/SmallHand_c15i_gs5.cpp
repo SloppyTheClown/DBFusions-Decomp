@@ -94,13 +94,13 @@ extern "C" int FUN_004c4304(O4c4304* o)
     return FUN_004c432c(o->x594);
 }
 
-// --- 0x4e32dc: base ctor FUN_004e53a0, then this class's vtable
+// --- 0x4e32d8: base ctor FUN_004e53a0, then this class's vtable
 struct O4e325c { void** vt; char p4[0x12f8]; float x, y, z; u8 flag; };
 extern "C" O4e325c* FUN_004e53a0(void* self, int a, int b, int c);
 extern "C" void* DAT_006ddd5c[];
-extern "C" O4e325c* FUN_004e32dc(O4e325c* self, int a, int b, int c)
+extern "C" O4e325c* FUN_004e32d8(O4e325c* self, int a, int unused, int c)
 {
-    O4e325c* o = FUN_004e53a0(self, a, b, c);
+    O4e325c* o = FUN_004e53a0(self, a, 0, c);
     o->vt = DAT_006ddd5c;
     return o;
 }
@@ -178,17 +178,17 @@ extern "C" O4f9fbc* FUN_004f9fbc(void* self, int a, int b)
 
 // --- 0x50e3ac / 0x50fa54
 struct O50e3ac { char p0[0x1b4]; int x1b4; char x1b8[0x170]; u8 x328; };
-extern "C" int FUN_0050e3b8(void* p);
+extern "C" int FUN_0050e3b8(void* p, u8 v);
 extern "C" int FUN_0050e3ac(O50e3ac* o, u8 v)
 {
     o->x328 = v;
-    return FUN_0050e3b8(o->x1b8);
+    return FUN_0050e3b8(o->x1b8, v);
 }
-extern "C" int FUN_0050fa60(void* p);
+extern "C" int FUN_0050fa60(void* p, int img);
 extern "C" int FUN_0050fa54(O50e3ac* o, int v)
 {
     o->x1b4 = v;
-    return FUN_0050fa60(o->x1b8);
+    return FUN_0050fa60(o->x1b8, v);
 }
 
 // --- 0x511368
@@ -223,11 +223,11 @@ extern "C" int FUN_00516984(O516984* o)
 // --- 0x489a64: add |d| to the counter at +0x7f00; optionally poke the sub-object at +0x8850 of global 0x6fdc24
 struct O489a64 { char p0[0x7f00]; int x7f00; };
 extern "C" char* DAT_006fdc24;
-extern "C" void FUN_003b1d0c(void* p);
+extern "C" void FUN_003b1d0c(void* p, int arg1);
 extern "C" void FUN_00489a64(O489a64* o, int d, int flag)
 {
     o->x7f00 += d < 0 ? -d : d;
-    if (flag) FUN_003b1d0c(DAT_006fdc24 + 0x8850);
+    if (flag) FUN_003b1d0c(DAT_006fdc24 + 0x8850, o->x7f00);
 }
 
 // --- 0x4b1ec4: look up x's index (FUN_00170488) and return that word of the table at global 0x6fbf84 +4
@@ -254,10 +254,10 @@ extern "C" u32 FUN_004c7300(u32 a, u32 b, u32 c, u32 d)
 struct E509c2c { char p[0x408]; };   // slot size 0x408 = (i*129)<<3 in the retail address math
 extern "C" E509c2c DAT_0076c628[];
 extern "C" u8 DAT_006fe614[];
-extern "C" void FUN_002a74dc(void* p, int a, int b);
-extern "C" void FUN_00509c2c(int a, int i, int b)
+extern "C" void FUN_002a74dc(void* p, int a, int b, float farg0);
+extern "C" void FUN_00509c2c(int a, int i, int b, float farg0)
 {
-    FUN_002a74dc(&DAT_0076c628[i], a, b);
+    FUN_002a74dc(&DAT_0076c628[i], a, b, farg0);
     DAT_006fe614[i] = 1;
 }
 

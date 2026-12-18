@@ -11,5 +11,5 @@ struct Object_0054f254 {
     unsigned char pad0[0x8];
     int value; // +0x8
 };
-extern "C" void FUN_0054f25c(int);
-extern "C" void FUN_0054f254(Object_0054f254* object) { FUN_0054f25c(object->value); }
+extern "C" void FUN_0054f25c(int, int key, int grp);
+extern "C" void FUN_0054f254(Object_0054f254* object, int key, int grp) { FUN_0054f25c(object->value, key, grp); }

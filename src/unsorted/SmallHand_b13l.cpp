@@ -125,9 +125,9 @@ extern "C" void* DAT_006fd80c;
 
 extern "C" void* DAT_006fceb8;
 
-extern "C" void FUN_00111e04(int z);
+extern "C" void* FUN_00111e04(int z);
 
-extern "C" void FUN_004958c0();
+extern "C" void FUN_004958c0(void* heap);
 
 extern "C" void FUN_00481074(void* s);
 
@@ -142,8 +142,7 @@ extern "C" void FUN_00463d14(void* s);
 extern "C" void FUN_00464594(void* l, int z);
 
 extern "C" void FUN_004fb3a0(Ob3a0* o) {
-    FUN_00111e04(0);
-    FUN_004958c0();
+    FUN_004958c0(FUN_00111e04(0));
     FUN_00481074(o->scene);
     Gb3a0* g = (Gb3a0*)DAT_006fbeec;
     g->mode = 2;

@@ -23,11 +23,11 @@ struct G3b9c { u8 p[0x448]; int f448; };
 
 extern "C" void FUN_00501ba0(G3b9b* g);
 
-extern "C" void FUN_00429598();
+extern "C" void FUN_00429598(int object);
 
 extern "C" int FUN_0041ece8();
 
-extern "C" void FUN_00420bd0();
+extern "C" void FUN_00420bd0(int object);
 
 extern "C" void FUN_00111eb8(void* o, int a);
 
@@ -47,8 +47,9 @@ extern "C" void* DAT_006fd7e4;
 
 extern "C" void FUN_003b9b84(W3b9b* o) {
     FUN_00501ba0(DAT_006fd854);
-    if (FUN_00422ef0()) FUN_00429598();
-    if (FUN_0041ece8()) FUN_00420bd0();
+    int found;
+    if ((found = FUN_00422ef0())) FUN_00429598(found);
+    if ((found = FUN_0041ece8())) FUN_00420bd0(found);
     void* r = DAT_006fcdf4;
     if (r) {
         FUN_00111eb8(r, 1);

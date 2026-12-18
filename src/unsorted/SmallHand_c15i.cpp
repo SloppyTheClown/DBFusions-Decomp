@@ -77,9 +77,9 @@ extern "C" void FUN_002ad29c(void* a, int b) { Req29c req; FUN_001944a4(&req, a,
 // Call 0x176838 when 0x198C60 fails (0x179224 family). A result code fails
 // when its top bit is set; this spelling gives retail's `lsrs #31` test.
 struct Result224 { u32 value; bool IsFailure() const { return (int)value < 0; } };
-extern "C" Result224 FUN_00198c60(void* p);
+extern "C" Result224 FUN_00198c60(void* p, int arg1, int arg2, int arg3);
 extern "C" void FUN_00176838();
-extern "C" void FUN_00179224(void* p) { if (FUN_00198c60(p).IsFailure()) FUN_00176838(); }
+extern "C" void FUN_00179224(void* p, int arg1, int arg2, int arg3) { if (FUN_00198c60(p, arg1, arg2, arg3).IsFailure()) FUN_00176838(); }
 
 typedef signed char s8; typedef short s16;
 

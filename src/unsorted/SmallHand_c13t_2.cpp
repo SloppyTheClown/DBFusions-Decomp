@@ -20,7 +20,7 @@ extern "C" void* DAT_006fbd2c;
 
 extern "C" u8* DAT_006fbeec;
 
-extern "C" void FUN_004ca65c();
+extern "C" void FUN_004ca65c(void* object);
 
 extern "C" void FUN_0049347c(void* a);
 
@@ -34,8 +34,8 @@ extern "C" void FUN_004c5268(void* a);
 
 extern "C" void FUN_004850a4(void* a, int b);
 
-extern "C" void FUN_004d1d5c() {
-    FUN_004ca65c();
+extern "C" void FUN_004d1d5c(void* object) {
+    FUN_004ca65c(object);
     DAT_006fd810->vt->f[2](DAT_006fd810);
     FUN_0049347c(DAT_006fbcdc);
     FUN_0052c8dc();

@@ -3,6 +3,7 @@
 // it needs. Names and layouts are placeholders; offsets, constants and
 // hashes come from the retail code.
 
+#include "game/character_limit.h"
 #include "unsorted/LibraryCallees.h"
 #include "unsorted/Obj373194.h"
 typedef unsigned char u8;
@@ -33,10 +34,14 @@ extern "C" void* FUN_00467b04(void*, int);
 
 extern "C" int FUN_00136c2c(void*, int, void*);
 
-extern "C" bool FUN_004f4808(void** a, int unused, int b, void** c) {
-    void* t = *c;
-    if (!*a) return false;
-    void* r = FUN_00467b04(*a, b);
+extern "C" void* DAT_006fd740;
+extern "C" void* DAT_006fcdf4;
+
+extern "C" bool FUN_004f4800(void* self, int unused, int b) {
+    void* a = DAT_006fd740;
+    void* t = DAT_006fcdf4;
+    if (!a) return false;
+    void* r = FUN_00467b04(a, b);
     if (!FUN_00136c2c(t, 1, r)) return false;
     return FUN_00136c2c(t, 0, r) != 0;
 }
@@ -433,14 +438,15 @@ extern "C" void FUN_00512920(O5129* o) {
     o->m0 &= ~0x200;
 }
 
-struct O5426 { char p[0x1f0]; int m1f0, m1f4; char p1[0x244 - 0x1f8]; void* a[14]; };
+struct O5426 { char p[0x1f0]; void *m1f0, *m1f4; char p1[0x244 - 0x1f8]; void* a[14]; };
 
-extern "C" void FUN_0056986c();
+extern "C" void FUN_0056986c(void* p);
 
 extern "C" void FUN_005138f8(void*);
 
 extern "C" void FUN_00542680(O5426* o) {
-    if (o->m1f0 || o->m1f4) FUN_0056986c();
+    void* p;
+    if ((p = o->m1f0) != 0 || (p = o->m1f4) != 0) FUN_0056986c(p);
     for (int i = 0; i < sizeof(o->a) / sizeof(o->a[0]); i++) {
         if (o->a[i]) {
             FUN_005138f8(o->a[i]);
@@ -459,7 +465,7 @@ extern "C" int FUN_0058eee0(C3818*, int);
 extern "C" void FUN_00381f74(O3818* o, int* a, int mode) {
     int want = 1;
     if (mode == 2) want = 0;
-    for (unsigned i = 0; i < 0x440; i++)
+    for (unsigned i = 0; i < CHARACTER_LIMIT; i++)
         if (a[i] != -1 && FUN_0058eee0(o->m14, a[i]) != want) a[i] = -1;
 }
 

@@ -109,8 +109,8 @@ extern "C" void FUN_0011d868();
 extern "C" void FUN_0011d864() { FUN_0011d868(); }
 
 // 0x11F30C
-extern "C" void FUN_001374e4();
-extern "C" void FUN_0011f30c() { FUN_001374e4(); }
+extern "C" void FUN_001374e4(void* object);
+extern "C" void FUN_0011f30c(void* object) { FUN_001374e4(object); }
 
 // 0x11F330
 extern "C" void FUN_0011f338(void*);
@@ -146,12 +146,8 @@ extern "C" void FUN_001374c4(void*);
 extern "C" void FUN_001374bc(unsigned char* object) { FUN_001374c4(object + 40); }
 
 // 0x13E83C
-extern "C" void FUN_001abfec();
-extern "C" void FUN_0013e83c() { FUN_001abfec(); }
-
-// 0x14037C
-extern "C" void FUN_0014039c();
-extern "C" void FUN_0014037c() { FUN_0014039c(); }
+extern "C" void FUN_001abfec(void* object);
+extern "C" void FUN_0013e83c(void* object) { FUN_001abfec(object); }
 
 // 0x14994C
 extern "C" void FUN_00149954(void*);
@@ -197,8 +193,8 @@ extern "C" void FUN_00170474(int);
 extern "C" void FUN_0017046c(Object_0017046c* object) { FUN_00170474(object->value); }
 
 // 0x172CB8
-extern "C" void FUN_00172cbc();
-extern "C" void FUN_00172cb8() { FUN_00172cbc(); }
+extern "C" void FUN_00172cbc(int value);
+extern "C" void FUN_00172cb8(int value) { FUN_00172cbc(value); }
 
 // 0x177FC0
 extern "C" void FUN_00177fc4();
@@ -453,11 +449,11 @@ extern "C" void FUN_002ac278();
 extern "C" void FUN_002ac274() { FUN_002ac278(); }
 
 // 0x2B5D84
-extern "C" void FUN_001ad7f8(void*);
-extern "C" void FUN_002b5d84(unsigned char* object) { FUN_001ad7f8(object + 16); }
+extern "C" void FUN_001ad7f8(void*, int arg1);
+extern "C" void FUN_002b5d84(unsigned char* object, int arg1) { FUN_001ad7f8(object + 16, arg1); }
 
 // 0x2B5D8C
-extern "C" void FUN_002b5d8c(unsigned char* object) { FUN_001ad7f8(object + 4); }
+extern "C" void FUN_002b5d8c(unsigned char* object, int arg1) { FUN_001ad7f8(object + 4, arg1); }
 
 // 0x2D3880
 struct Object_002d3880 {
@@ -533,10 +529,6 @@ struct Object_0033bdcc {
 extern "C" void FUN_0033bdd4(int);
 extern "C" void FUN_0033bdcc(Object_0033bdcc* object) { FUN_0033bdd4(object->value); }
 
-// 0x35FF88
-extern "C" void FUN_0035ff98();
-extern "C" void FUN_0035ff88() { FUN_0035ff98(); }
-
 // 0x37D510
 extern "C" void FUN_003a584c(void*);
 extern "C" void FUN_0037d510(unsigned char* object) { FUN_003a584c(object + 128); }
@@ -598,15 +590,15 @@ struct Object_003b3390 {
     unsigned char pad0[0x4];
     int value; // +0x4
 };
-extern "C" void FUN_003ea800(int);
-extern "C" void FUN_003b3390(Object_003b3390* object) { FUN_003ea800(object->value); }
+extern "C" void FUN_003ea800(int, const void* record, int a, int b);
+extern "C" void FUN_003b3390(Object_003b3390* object, const void* record, int a, int b) { FUN_003ea800(object->value, record, a, b); }
 
 // 0x3C7EA8
 struct Object_003c7ea8 {
     unsigned char pad0[0x4];
     int value; // +0x4
 };
-extern "C" void FUN_003c7ea8(Object_003c7ea8* object) { FUN_003ea800(object->value); }
+extern "C" void FUN_003c7ea8(Object_003c7ea8* object, const void* record, int a, int b) { FUN_003ea800(object->value, record, a, b); }
 
 // 0x3D2038
 extern "C" void FUN_003d203c();
@@ -617,29 +609,25 @@ struct Object_003ddda4 {
     unsigned char pad0[0x4];
     int value; // +0x4
 };
-extern "C" void FUN_003ddda4(Object_003ddda4* object) { FUN_003ea800(object->value); }
+extern "C" void FUN_003ddda4(Object_003ddda4* object, const void* record, int a, int b) { FUN_003ea800(object->value, record, a, b); }
 
 // 0x3DE3C0
 struct Object_003de3c0 {
     unsigned char pad0[0x4];
     int value; // +0x4
 };
-extern "C" void FUN_003de3c0(Object_003de3c0* object) { FUN_003ea800(object->value); }
+extern "C" void FUN_003de3c0(Object_003de3c0* object, const void* record, int a, int b) { FUN_003ea800(object->value, record, a, b); }
 
 // 0x3E2C2C
 struct Object_003e2c2c {
     unsigned char pad0[0x4];
     int value; // +0x4
 };
-extern "C" void FUN_003e2c2c(Object_003e2c2c* object) { FUN_003ea800(object->value); }
+extern "C" void FUN_003e2c2c(Object_003e2c2c* object, const void* record, int a, int b) { FUN_003ea800(object->value, record, a, b); }
 
 // 0x3E62E8
 extern "C" void FUN_003b0cb8(void*);
 extern "C" void FUN_003e62e8(unsigned char* object) { FUN_003b0cb8(object + 12); }
-
-// 0x3EFF00
-extern "C" void FUN_003eff78();
-extern "C" void FUN_003eff00() { FUN_003eff78(); }
 
 // 0x404690
 extern "C" void FUN_00404694();
@@ -650,24 +638,24 @@ struct Object_0040895c {
     unsigned char pad0[0x18];
     int value; // +0x18
 };
-extern "C" void FUN_00408964(int);
-extern "C" void FUN_0040895c(Object_0040895c* object) { FUN_00408964(object->value); }
+extern "C" void FUN_00408964(int, int value);
+extern "C" void FUN_0040895c(Object_0040895c* object, int value) { FUN_00408964(object->value, value); }
 
 // 0x408980
 struct Object_00408980 {
     unsigned char pad0[0x18];
     int value; // +0x18
 };
-extern "C" void FUN_00408988(int);
-extern "C" void FUN_00408980(Object_00408980* object) { FUN_00408988(object->value); }
+extern "C" void FUN_00408988(int, int value);
+extern "C" void FUN_00408980(Object_00408980* object, int value) { FUN_00408988(object->value, value); }
 
 // 0x408A0C
 struct Object_00408a0c {
     unsigned char pad0[0x18];
     int value; // +0x18
 };
-extern "C" void FUN_00408a14(int);
-extern "C" void FUN_00408a0c(Object_00408a0c* object) { FUN_00408a14(object->value); }
+extern "C" void FUN_00408a14(int, int i);
+extern "C" void FUN_00408a0c(Object_00408a0c* object, int i) { FUN_00408a14(object->value, i); }
 
 // 0x40A174
 extern "C" void FUN_0040a178();
@@ -694,40 +682,40 @@ struct Object_0042d354 {
     unsigned char pad0[0xC30];
     int value; // +0xC30
 };
-extern "C" void FUN_0042d35c(int);
-extern "C" void FUN_0042d354(Object_0042d354* object) { FUN_0042d35c(object->value); }
+extern "C" void FUN_0042d35c(int, int row, int column, int value);
+extern "C" void FUN_0042d354(Object_0042d354* object, int row, int column, int value) { FUN_0042d35c(object->value, row, column, value); }
 
 // 0x42D378
 struct Object_0042d378 {
     unsigned char pad0[0xC30];
     int value; // +0xC30
 };
-extern "C" void FUN_0042d380(int);
-extern "C" void FUN_0042d378(Object_0042d378* object) { FUN_0042d380(object->value); }
+extern "C" void FUN_0042d380(int, int row, int column, unsigned char value);
+extern "C" void FUN_0042d378(Object_0042d378* object, int row, int column, unsigned char value) { FUN_0042d380(object->value, row, column, value); }
 
 // 0x42D524
 struct Object_0042d524 {
     unsigned char pad0[0xC30];
     int value; // +0xC30
 };
-extern "C" void FUN_0042d52c(int);
-extern "C" void FUN_0042d524(Object_0042d524* object) { FUN_0042d52c(object->value); }
+extern "C" void FUN_0042d52c(int, int index, int value);
+extern "C" void FUN_0042d524(Object_0042d524* object, int index, int value) { FUN_0042d52c(object->value, index, value); }
 
 // 0x42D664
 struct Object_0042d664 {
     unsigned char pad0[0xC30];
     int value; // +0xC30
 };
-extern "C" void FUN_0042d66c(int);
-extern "C" void FUN_0042d664(Object_0042d664* object) { FUN_0042d66c(object->value); }
+extern "C" void FUN_0042d66c(int, unsigned char value);
+extern "C" void FUN_0042d664(Object_0042d664* object, unsigned char value) { FUN_0042d66c(object->value, value); }
 
 // 0x42D764
 struct Object_0042d764 {
     unsigned char pad0[0xC30];
     int value; // +0xC30
 };
-extern "C" void FUN_0042d76c(int);
-extern "C" void FUN_0042d764(Object_0042d764* object) { FUN_0042d76c(object->value); }
+extern "C" void FUN_0042d76c(int, int row, int column);
+extern "C" void FUN_0042d764(Object_0042d764* object, int row, int column) { FUN_0042d76c(object->value, row, column); }
 
 // 0x432D1C
 extern "C" void FUN_00434c1c(int, int, int, int);
@@ -762,12 +750,12 @@ struct Object_00451ab4 {
     unsigned char pad0[0x4];
     int value; // +0x4
 };
-extern "C" void FUN_0058ec8c(int);
-extern "C" void FUN_00451ab4(Object_00451ab4* object) { FUN_0058ec8c(object->value); }
+extern "C" void FUN_0058ec8c(int, int arg1);
+extern "C" void FUN_00451ab4(Object_00451ab4* object, int arg1) { FUN_0058ec8c(object->value, arg1); }
 
 // 0x461EFC
-extern "C" void FUN_00461f04(void*);
-extern "C" void FUN_00461efc(unsigned char* object) { FUN_00461f04(object + 104); }
+extern "C" void FUN_00461f04(void*, int v);
+extern "C" void FUN_00461efc(unsigned char* object, int v) { FUN_00461f04(object + 104, v); }
 
 // 0x4BF440
 extern "C" void FUN_004bf444();
@@ -782,8 +770,8 @@ extern "C" void FUN_004c5100(void*);
 extern "C" void FUN_004c50f8(unsigned char* object) { FUN_004c5100(object + 0xF60); }
 
 // 0x4DF92C
-extern "C" void FUN_004c4040(void*);
-extern "C" void FUN_004df92c(unsigned char* object) { FUN_004c4040(object + 0x530); }
+extern "C" void FUN_004c4040(void*, int index);
+extern "C" void FUN_004df92c(unsigned char* object, int index) { FUN_004c4040(object + 0x530, index); }
 
 // 0x4E0110
 extern "C" void FUN_004c3d7c(void*);
@@ -841,24 +829,24 @@ extern "C" void FUN_00556778();
 extern "C" void FUN_00556774() { FUN_00556778(); }
 
 // 0x5567B0
-extern "C" void FUN_005567b4();
-extern "C" void FUN_005567b0() { FUN_005567b4(); }
+extern "C" int FUN_005567b4(int index);
+extern "C" int FUN_005567b0(int index) { return FUN_005567b4(index); }
 
 // 0x5567CC
 extern "C" void FUN_005567d0();
 extern "C" void FUN_005567cc() { FUN_005567d0(); }
 
 // 0x556808
-extern "C" void FUN_0055680c();
-extern "C" void FUN_00556808() { FUN_0055680c(); }
+extern "C" int FUN_0055680c(int param_1);
+extern "C" int FUN_00556808(int param_1) { return FUN_0055680c(param_1); }
 
 // 0x556824
 extern "C" void FUN_00556828();
 extern "C" void FUN_00556824() { FUN_00556828(); }
 
 // 0x556934
-extern "C" void FUN_00556938();
-extern "C" void FUN_00556934() { FUN_00556938(); }
+extern "C" int FUN_00556938(int index);
+extern "C" int FUN_00556934(int index) { return FUN_00556938(index); }
 
 // 0x556950
 extern "C" void FUN_00556954();
@@ -869,8 +857,8 @@ extern "C" void FUN_00556a40();
 extern "C" void FUN_00556a3c() { FUN_00556a40(); }
 
 // 0x556BB0
-extern "C" void FUN_00556bb4();
-extern "C" void FUN_00556bb0() { FUN_00556bb4(); }
+extern "C" int FUN_00556bb4();
+extern "C" int FUN_00556bb0() { return FUN_00556bb4(); }
 
 // 0x556C84
 extern "C" void FUN_00556c88();
@@ -893,8 +881,8 @@ extern "C" void FUN_00153200();
 extern "C" void FUN_00556e38() { FUN_00153200(); }
 
 // 0x556E3C
-extern "C" void FUN_00556e40();
-extern "C" void FUN_00556e3c() { FUN_00556e40(); }
+extern "C" void FUN_00556e40(int param_1, int param_2);
+extern "C" void FUN_00556e3c(int param_1, int param_2) { FUN_00556e40(param_1, param_2); }
 
 // 0x556E70
 extern "C" void FUN_00556e74();
@@ -937,16 +925,16 @@ struct Object_0056d014 {
     unsigned char pad0[0x4];
     int value; // +0x4
 };
-extern "C" void FUN_0056d01c(int);
-extern "C" void FUN_0056d014(Object_0056d014* object) { FUN_0056d01c(object->value); }
+extern "C" void FUN_0056d01c(int, int value);
+extern "C" void FUN_0056d014(Object_0056d014* object, int value) { FUN_0056d01c(object->value, value); }
 
 // 0x56D038
 struct Object_0056d038 {
     unsigned char pad0[0x4];
     int value; // +0x4
 };
-extern "C" void FUN_0056d040(int);
-extern "C" void FUN_0056d038(Object_0056d038* object) { FUN_0056d040(object->value); }
+extern "C" void FUN_0056d040(int, unsigned char value);
+extern "C" void FUN_0056d038(Object_0056d038* object, unsigned char value) { FUN_0056d040(object->value, value); }
 
 // 0x56D834
 extern "C" void FUN_0056d838();
@@ -977,16 +965,16 @@ struct Object_0056f5ac {
     unsigned char pad0[0x4];
     int value; // +0x4
 };
-extern "C" void FUN_001570d0(int);
-extern "C" void FUN_0056f5ac(Object_0056f5ac* object) { FUN_001570d0(object->value); }
+extern "C" void FUN_001570d0(int, void* mem);
+extern "C" void FUN_0056f5ac(Object_0056f5ac* object, void* mem) { FUN_001570d0(object->value, mem); }
 
 // 0x56F5B4
 struct Object_0056f5b4 {
     unsigned char pad0[0x4];
     int value; // +0x4
 };
-extern "C" void FUN_00157214(int);
-extern "C" void FUN_0056f5b4(Object_0056f5b4* object) { FUN_00157214(object->value); }
+extern "C" void FUN_00157214(int, int arg1, int arg2);
+extern "C" void FUN_0056f5b4(Object_0056f5b4* object, int arg1, int arg2) { FUN_00157214(object->value, arg1, arg2); }
 
 // 0x56F958
 extern "C" void FUN_0056f95c();
@@ -1001,8 +989,8 @@ extern "C" void FUN_00571df4(int, int, int);
 extern "C" void FUN_00571dec(int a0, int a1) { FUN_00571df4(a0, a1, 0); }
 
 // 0x572C28
-extern "C" void FUN_00572c30(void*);
-extern "C" void FUN_00572c28(unsigned char* object) { FUN_00572c30(object + 56); }
+extern "C" void FUN_00572c30(void*, unsigned int value);
+extern "C" void FUN_00572c28(unsigned char* object, unsigned int value) { FUN_00572c30(object + 56, value); }
 
 // 0x580108
 struct Object_00580108 {
@@ -1101,24 +1089,24 @@ struct Object_0058ecb0 {
     unsigned char pad0[0xC30];
     int value; // +0xC30
 };
-extern "C" void FUN_005912d4(int);
-extern "C" void FUN_0058ecb0(Object_0058ecb0* object) { FUN_005912d4(object->value); }
+extern "C" void FUN_005912d4(int, int entry, int value);
+extern "C" void FUN_0058ecb0(Object_0058ecb0* object, int entry, int value) { FUN_005912d4(object->value, entry, value); }
 
 // 0x58F264
 struct Object_0058f264 {
     unsigned char pad0[0xC30];
     int value; // +0xC30
 };
-extern "C" void FUN_0059144c(int);
-extern "C" void FUN_0058f264(Object_0058f264* object) { FUN_0059144c(object->value); }
+extern "C" void FUN_0059144c(int, int index);
+extern "C" void FUN_0058f264(Object_0058f264* object, int index) { FUN_0059144c(object->value, index); }
 
 // 0x590430
 struct Object_00590430 {
     unsigned char pad0[0xC30];
     int value; // +0xC30
 };
-extern "C" void FUN_005915a0(int);
-extern "C" void FUN_00590430(Object_00590430* object) { FUN_005915a0(object->value); }
+extern "C" void FUN_005915a0(int, int arg1);
+extern "C" void FUN_00590430(Object_00590430* object, int arg1) { FUN_005915a0(object->value, arg1); }
 
 // 0x591158
 struct Object_00591158 {
@@ -1149,51 +1137,51 @@ struct Object_00591438 {
     unsigned char pad0[0xC30];
     int value; // +0xC30
 };
-extern "C" void FUN_00591440(int);
-extern "C" void FUN_00591438(Object_00591438* object) { FUN_00591440(object->value); }
+extern "C" int FUN_00591440(int, int index);
+extern "C" int FUN_00591438(Object_00591438* object, int index) { return FUN_00591440(object->value, index); }
 
 // 0x594074
 struct Object_00594074 {
     unsigned char pad0[0x24];
     int value; // +0x24
 };
-extern "C" void FUN_0058bd74(int);
-extern "C" void FUN_00594074(Object_00594074* object) { FUN_0058bd74(object->value); }
+extern "C" void FUN_0058bd74(int, void* p);
+extern "C" void FUN_00594074(Object_00594074* object, void* p) { FUN_0058bd74(object->value, p); }
 
 // 0x59407C
 struct Object_0059407c {
     unsigned char pad0[0x24];
     int value; // +0x24
 };
-extern "C" void FUN_0059407c(Object_0059407c* object) { FUN_0058bd74(object->value); }
+extern "C" void FUN_0059407c(Object_0059407c* object, void* p) { FUN_0058bd74(object->value, p); }
 
 // 0x594084
 struct Object_00594084 {
     unsigned char pad0[0x24];
     int value; // +0x24
 };
-extern "C" void FUN_00594084(Object_00594084* object) { FUN_0058bd74(object->value); }
+extern "C" void FUN_00594084(Object_00594084* object, void* p) { FUN_0058bd74(object->value, p); }
 
 // 0x59408C
 struct Object_0059408c {
     unsigned char pad0[0x24];
     int value; // +0x24
 };
-extern "C" void FUN_0059408c(Object_0059408c* object) { FUN_0058bd74(object->value); }
+extern "C" void FUN_0059408c(Object_0059408c* object, void* p) { FUN_0058bd74(object->value, p); }
 
 // 0x594094
 struct Object_00594094 {
     unsigned char pad0[0x24];
     int value; // +0x24
 };
-extern "C" void FUN_00594094(Object_00594094* object) { FUN_0058bd74(object->value); }
+extern "C" void FUN_00594094(Object_00594094* object, void* p) { FUN_0058bd74(object->value, p); }
 
 // 0x59409C
 struct Object_0059409c {
     unsigned char pad0[0x24];
     int value; // +0x24
 };
-extern "C" void FUN_0059409c(Object_0059409c* object) { FUN_0058bd74(object->value); }
+extern "C" void FUN_0059409c(Object_0059409c* object, void* p) { FUN_0058bd74(object->value, p); }
 
 // 0x5975A8
 struct Object_005975a8 {
@@ -1220,12 +1208,12 @@ extern "C" void FUN_005975d0(int);
 extern "C" void FUN_005975c8(Object_005975c8* object) { FUN_005975d0(object->value); }
 
 // 0x5975D8
-extern "C" void FUN_005975dc();
-extern "C" void FUN_005975d8() { FUN_005975dc(); }
+extern "C" int FUN_005975dc(void* o);
+extern "C" int FUN_005975d8(void* o) { return FUN_005975dc(o); }
 
 // 0x597628
-extern "C" void FUN_0059762c();
-extern "C" void FUN_00597628() { FUN_0059762c(); }
+extern "C" bool FUN_0059762c(void* p);
+extern "C" bool FUN_00597628(void* p) { return FUN_0059762c(p); }
 
 // 0x5995B0
 extern "C" void FUN_0058708c(void*);

@@ -86,7 +86,7 @@ struct Slot541dac { u8 p0[0x100]; int f100; };
 
 struct Sel541dac { u8 p0[0x1b4]; int f1b4; u8 p1b8[0x1f0 - 0x1b8]; Slot541dac* s1f0; Slot541dac* s1f4; int f1f8; u8 p1fc[0x238 - 0x1fc]; int f238; int f23c; int f240; void* slot[8]; u8 p264[0x27c - 0x264]; int val[8]; u8 p29c[0x2bc - 0x29c]; u8 flags; };
 
-extern "C" int FUN_00539984(Sel541dac* o);
+extern "C" int FUN_00539984(Sel541dac* o, int idx, int a);
 
 extern "C" void FUN_00513cb4(void* p);
 
@@ -94,8 +94,8 @@ extern "C" void FUN_005138b4(void* p, float v);
 
 extern "C" void FUN_005128ec(void* p);
 
-extern "C" int FUN_00541dac(Sel541dac* o, int idx) {
-    int r = FUN_00539984(o);
+extern "C" int FUN_00541dac(Sel541dac* o, int idx, int a) {
+    int r = FUN_00539984(o, idx, a);
     if (o->f1b4 == 0 && o->f1f8 == 0) return r;
     if (o->slot[idx] == 0) {
         if (idx == 3) {

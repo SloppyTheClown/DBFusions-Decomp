@@ -14,9 +14,9 @@ struct Owner_00490140 {
 };
 
 // 0x48D840: not matched yet.
-extern "C" void FUN_0049014c(Part_0048d840* part);
+extern "C" bool FUN_0049014c(Part_0048d840* part, int i);
 
-extern "C" void FUN_00490140(Owner_00490140* object)
+extern "C" bool FUN_00490140(Owner_00490140* object, int i)
 {
-    FUN_0049014c(object->part);
+    return FUN_0049014c(object->part, i);
 }

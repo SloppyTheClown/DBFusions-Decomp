@@ -3,6 +3,6 @@
 // armcc: 4.1
 // 0x31149c: forwards to 0x15ECD4 with a tail call (`b`). Signatures are
 // unknown; void() is enough since no registers are touched.
-extern "C" void FUN_0031a81c();
+extern "C" void FUN_0031a81c(void* self);
 
-extern "C" void FUN_0031149c() { FUN_0031a81c(); }
+extern "C" void FUN_0031149c(void* self) { FUN_0031a81c(self); }

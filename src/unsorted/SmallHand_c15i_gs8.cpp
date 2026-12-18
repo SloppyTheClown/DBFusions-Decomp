@@ -187,15 +187,15 @@ extern "C" void FUN_0043f9ec(Obj43e* self, u8 v)
     if (node) FUN_0055d5d4(node, v, 1);
 }
 
-// --- 0x49176c: ctor
+// --- 0x491768: ctor
 struct Obj4917 { void* vt; int w[8]; void* x24; };
 extern "C" Obj4917* FUN_0051c0b8(Obj4917* self);
 extern "C" void* FUN_0041ece8();
 extern "C" char DAT_006dccbc[];
-extern "C" Obj4917* FUN_0049176c(Obj4917* self, int v)
+extern "C" Obj4917* FUN_00491768(Obj4917* self)
 {
-    self->vt = (void*)v;
-    for (int i = 0; i < 8; i++) self->w[i] = v;
+    self->vt = 0;
+    for (int i = 0; i < 8; i++) self->w[i] = 0;
     Obj4917* o = FUN_0051c0b8(self);
     o->vt = DAT_006dccbc;
     o->x24 = FUN_0041ece8();

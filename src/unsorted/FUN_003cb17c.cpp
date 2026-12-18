@@ -1,4 +1,4 @@
-extern "C" void FUN_003f3494();
+extern "C" void FUN_003f3494(void* object);
 extern "C" void FUN_00389198(unsigned char* object);
 
 struct Obj_003cb17c {
@@ -8,6 +8,6 @@ struct Obj_003cb17c {
 };
 
 extern "C" void FUN_003cb17c(Obj_003cb17c* object) {
-    FUN_003f3494();
+    FUN_003f3494(object);
     FUN_00389198(&object->field_459c);
 }

@@ -4,7 +4,8 @@
 // function's owner is known, then it moves to that owner's file.
 
 // 0x109D98
-extern "C" void FUN_00109d98() {}
+// callers use the result: a constructor or destructor that does nothing and returns its object
+extern "C" void* FUN_00109d98(void* object) { return object; }
 
 // 0x1136DC
 extern "C" void FUN_001136dc() {}
@@ -109,10 +110,12 @@ extern "C" void FUN_002f7488() {}
 extern "C" void FUN_002fe688() {}
 
 // 0x302664
-extern "C" void FUN_00302664() {}
+// callers use the result: a constructor or destructor that does nothing and returns its object
+extern "C" void* FUN_00302664(void* object) { return object; }
 
 // 0x3033B8
-extern "C" void FUN_003033b8() {}
+// callers use the result: a constructor or destructor that does nothing and returns its object
+extern "C" void* FUN_003033b8(void* object) { return object; }
 
 // 0x30432C
 extern "C" void FUN_0030432c() {}

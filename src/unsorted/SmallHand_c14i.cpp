@@ -95,12 +95,12 @@ struct G7880 { char pad[0x2b]; u8 m2b; };
 
 extern "C" G7880* DAT_006fced8;
 
-extern "C" void FUN_00136cc0(void*);
+extern "C" void FUN_00136cc0(void*, int arg1);
 
 extern "C" void FUN_00456ccc(void*, int, int);
 
 template<class T> inline void PSet_00457880_1(T* g, int v) { g->m2b = v; }
 extern "C" void FUN_00457880(void* o, int a) {
-    FUN_00136cc0(DAT_006fcdf4);
+    FUN_00136cc0(DAT_006fcdf4, a);
     FUN_00456ccc(DAT_006fced8, a, 0); PSet_00457880_1(DAT_006fced8, 1);
 }

@@ -11,11 +11,11 @@ struct Obj_54fd8c {
     int field_228;
 };
 
-extern "C" void FUN_00118ba8();
+extern "C" void FUN_00118ba8(int handle);
 
 extern "C" void FUN_0054fd8c(Obj_54fd8c* obj) {
-    if (obj->field_218 != 0) FUN_00118ba8();
-    if (obj->field_220 != 0) FUN_00118ba8();
+    if (obj->field_218 != 0) FUN_00118ba8(obj->field_218);
+    if (obj->field_220 != 0) FUN_00118ba8(obj->field_220);
     if (obj->field_228 == 0) return;
-    FUN_00118ba8();
+    FUN_00118ba8(obj->field_228);
 }

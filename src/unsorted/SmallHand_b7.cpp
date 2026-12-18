@@ -3,6 +3,7 @@
 // it needs. Names and layouts are placeholders; offsets, constants and
 // hashes come from the retail code.
 
+#include "game/character_limit.h"
 extern "C" void FUN_003eca94(int, int);
 
 extern "C" void FUN_00380270(char*, int);
@@ -18,19 +19,19 @@ struct Obj380D28 { char pad[0x14]; int m14; };
 extern "C" int FUN_0058eee0(int, int);
 
 extern "C" void FUN_00380d28(Obj380D28* o, int* ids) {
-    for (unsigned i = 0; i < 0x440; i++) {
+    for (unsigned i = 0; i < CHARACTER_LIMIT; i++) {
         if (ids[i] != -1 && FUN_0058eee0(o->m14, ids[i]) == 0) ids[i] = -1;
     }
 }
 
 extern "C" void FUN_00381a38(void* o, int* ids) {
-    for (int i = 0; i < 0x440; i++) {
+    for (int i = 0; i < CHARACTER_LIMIT; i++) {
         if (ids[i] == 1) ids[i] = -1;
     }
 }
 
 extern "C" void FUN_00381f4c(void* o, int* ids) {
-    for (int i = 0; i < 0x440; i++) ids[i] = i;
+    for (int i = 0; i < CHARACTER_LIMIT; i++) ids[i] = i;
 }
 
 extern "C" void FUN_00381398(void*, int, int, int, int);

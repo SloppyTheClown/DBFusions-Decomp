@@ -3,6 +3,7 @@
 // it needs. Names and layouts are placeholders; offsets, constants and
 // hashes come from the retail code.
 
+#include "game/character_limit.h"
 #include "unsorted/LibraryCallees.h"
 typedef unsigned char u8; typedef unsigned short u16; typedef unsigned int u32; typedef signed char s8; typedef short s16;
 typedef unsigned long long u64; typedef long long s64;
@@ -29,7 +30,7 @@ extern "C" void FUN_00424038(void* g, NdBdc* n);
 // --- 0x3811EC: same, field b5
 extern "C" void FUN_003811ec(Mgr_a58* m, int* arr, int count) {
     void* g = FUN_00422ef0();
-    for (u32 i = 0; i < 0x440; i++) {
+    for (u32 i = 0; i < CHARACTER_LIMIT; i++) {
         if (arr[i] != -1) {
             ResBdc r;
             FUN_003a0bdc(&r, FUN_0058fe18(g, arr[i]), m->w0);

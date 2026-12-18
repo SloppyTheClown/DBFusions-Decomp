@@ -22,7 +22,7 @@ struct O3d4 { char p0[0x4dc4]; float f; };
 
 extern "C" void* FUN_00156104(void* s, int id);
 
-extern "C" float FUN_005965d4(float f);
+extern "C" float FUN_005965d4(void* obj);
 
 extern "C" void FUN_0016e598(void* p, int b, float f);
 
@@ -31,6 +31,6 @@ extern "C" void FUN_0043d400(O3d4* o, int b, float k) {
     void* p = FUN_00156104(DAT_006fef08, DAT_006fd72c->f4);
     if (!p) return;
     float v = o->f;
-    if (v < 0.0f) { v = FUN_005965d4(v); o->f = v; }
+    if (v < 0.0f) { v = FUN_005965d4(p); o->f = v; }
     FUN_0016e598(p, b, v * k);
 }

@@ -2,10 +2,10 @@
 // placeholder names of this copy's callees and data.
 extern "C" void* DAT_006fc140;
 
-extern "C" void* FUN_0058d284(void* p);
+extern "C" void* FUN_0058d284(void* p, int key);
 extern "C" void FUN_0042aba8(void* a, void* b, int c);
 
-extern "C" void FUN_0042a99c(void* arg) {
-    void* result = FUN_0058d284(DAT_006fc140);
+extern "C" void FUN_0042a99c(void* arg, int key) {
+    void* result = FUN_0058d284(DAT_006fc140, key);
     FUN_0042aba8(arg, result, 4);
 }

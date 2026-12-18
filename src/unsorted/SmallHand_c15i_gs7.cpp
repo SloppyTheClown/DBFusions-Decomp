@@ -78,14 +78,14 @@ extern "C" void FUN_0038cc30(Obj38cc30* self)
 
 // --- 0x38009c: mode-dependent pre-step (mode byte at +0xebe), then tail call
 struct Obj38009c { char p0[0xebe]; u8 mode; };
-extern "C" void FUN_003cc074(Obj38009c* self);
-extern "C" void FUN_003cc204(Obj38009c* self);
+extern "C" void FUN_003cc074(Obj38009c* self, int arg1, int arg2);
+extern "C" void FUN_003cc204(Obj38009c* self, int arg1, int arg2);
 extern "C" int FUN_003800ec(Obj38009c* self, int a, int b, int c);
 extern "C" int FUN_0038009c(Obj38009c* self, int a, int b, int c)
 {
     switch (self->mode) {
-    case 1: FUN_003cc204(self); break;
-    case 2: FUN_003cc074(self); break;
+    case 1: FUN_003cc204(self, a, b); break;
+    case 2: FUN_003cc074(self, a, b); break;
     }
     return FUN_003800ec(self, a, b, c);
 }

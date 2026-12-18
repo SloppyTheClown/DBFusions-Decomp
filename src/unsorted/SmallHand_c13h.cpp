@@ -278,12 +278,12 @@ extern "C" void FUN_0056d05c() {
 // --- 0x54F4A4: check three optional sub-objects
 struct Obj_54f4a4 { u8 pad[0x218]; int w218; u8 p21c[4]; int w220; u8 p224[4]; int w228; };
 
-extern "C" int FUN_00539b90(Obj_54f4a4* o);
+extern "C" int FUN_00539b90(Obj_54f4a4* o, int a, int b);
 
 extern "C" int FUN_001258e0(int a, int b, int c);
 
 extern "C" int FUN_0054f4a4(Obj_54f4a4* o, int a, int b) {
-    if (FUN_00539b90(o) == 0) {
+    if (FUN_00539b90(o, a, b) == 0) {
         return 0;
     }
     if (o->w218 != 0) {

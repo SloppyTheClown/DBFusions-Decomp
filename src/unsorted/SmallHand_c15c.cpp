@@ -2,6 +2,7 @@
 // Assembled from a hand batch: each function keeps only the types
 // it needs. Names and layouts are placeholders; offsets, constants and
 // hashes come from the retail code.
+#include "game/character_limit.h"
 
 #include "unsorted/LibraryCallees.h"
 typedef unsigned char u8; typedef unsigned short u16; typedef unsigned int u32; typedef signed char s8; typedef short s16;
@@ -25,7 +26,7 @@ extern "C" int FUN_003ec97c(u32 a, int b0) {
     int b = b0;
     if (a == 0 || a == 2) {
         if (!FUN_0058eee0(FUN_00422ef0(), b)) return 0;
-        if (b == 0x44c) b = 0;
+        if (b == SYSTEM_CHARACTER(0xC)) b = 0;
     }
     u8* g = DAT_006fd854 + 0x578;
     int s = 0;
@@ -194,7 +195,12 @@ struct V3f4 { int x, y, z; };
 
 struct O3f4 { u8 p0[0x80d8]; int idx; u8 pad[1]; u8 locked; };
 
-extern "C" __softfp void FUN_00493878(O3f4* o, int a1, int a2, int s2, int s3, int s7);
+// by value but not all float, so it travels on the stack while `scale` travels in s0
+union Val3f4 { float v; int bits; };
+struct Tail3f4 { float f5; float f6; int s7; };
+struct Tail2f4 { Val3f4 f5; Val3f4 f6; };
+
+extern "C" void FUN_00493878(O3f4* o, int a1, int a2, float scale, int s2, int s3, int s7);
 
 extern "C" void FUN_00177ff8(void* d, void* s, int n);
 
@@ -219,13 +225,15 @@ static inline void SetF5(O3f4* o, float f) { if (!o->locked) *(float*)((u8*)o + 
 
 static inline void SetF6(O3f4* o, float f) { if (!o->locked) *(float*)((u8*)o + 0x4000 + o->idx * 0x228 + 0x3f4) = f; }
 
-extern "C" __softfp void FUN_004936f4(O3f4* o, int a1, int a2, V3f4* v1, V3f4* v2, int mode, int s2, int s3, void* src, float f5, float f6, int s7) {
-    FUN_00493878(o, a1, a2, s2, s3, s7);
+extern "C" void FUN_004936f4(O3f4* o, int a1, int a2, float scale, V3f4* v1, V3f4* v2, int mode, int s2, int s3, void* src, Val3f4 f5, Val3f4 f6, int s7) {
+    float value5 = f5.v;
+    float value6 = f6.v;
+    FUN_00493878(o, a1, a2, scale, s2, s3, s7);
     int m = mode;
     SetMode(o, m);
     SetV1(o, v1);
     SetV2(o, v2);
     SetBufs(o, src);
-    SetF5(o, f5);
-    SetF6(o, f6);
+    SetF5(o, value5);
+    SetF6(o, value6);
 }

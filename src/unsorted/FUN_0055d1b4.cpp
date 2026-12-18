@@ -8,11 +8,11 @@ struct Obj_55d1b4 {
     unsigned char flag;
 };
 
-extern "C" void FUN_0056a008();
+extern "C" void FUN_0056a008(Obj_55d1b4* obj);
 extern "C" void FUN_001570d0(int a, int b);
 
 extern "C" void FUN_0055d1b4(Obj_55d1b4* obj) {
-    FUN_0056a008();
+    FUN_0056a008(obj);
     if (obj->flag == 0) return;
     FUN_001570d0(obj->field_148, obj->field_14c);
 }

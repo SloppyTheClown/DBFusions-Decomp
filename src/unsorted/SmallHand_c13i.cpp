@@ -3,6 +3,7 @@
 // it needs. Names and layouts are placeholders; offsets, constants and
 // hashes come from the retail code.
 
+#include "game/character_limit.h"
 #include "unsorted/LibraryCallees.h"
 typedef unsigned char u8; typedef unsigned short u16; typedef unsigned int u32; typedef signed char s8; typedef short s16;
 typedef unsigned long long u64; typedef long long s64;
@@ -28,7 +29,7 @@ extern "C" void FUN_00424038(void* g, NdBdc* n);
 
 extern "C" void FUN_00380a58(Mgr_a58* m, int* arr, int count) {
     void* g = FUN_00422ef0();
-    for (u32 i = 0; i < 0x440; i++) {
+    for (u32 i = 0; i < CHARACTER_LIMIT; i++) {
         if (arr[i] != -1) {
             ResBdc r;
             FUN_003a0bdc(&r, FUN_0058fe18(g, arr[i]), m->w0);
@@ -154,16 +155,15 @@ extern G4da* DAT_006fbeec;
 
 extern If4da* DAT_006fd810;
 
-extern "C" void FUN_00488f24(G4da* g, int i);
+extern "C" void* FUN_00488f24(G4da* g, int i);
 
-extern "C" void FUN_004788b8();
+extern "C" void FUN_004788b8(void* object);
 
 extern "C" void FUN_004da284(Obj4da* o) {
     u8* base = (u8*)DAT_006fbeec + 0x2600;
     if (base[0x51]) {
         for (int i = 0; i < 2; i++) {
-            FUN_00488f24(DAT_006fbeec, i);
-            FUN_004788b8();
+            FUN_004788b8(FUN_00488f24(DAT_006fbeec, i));
         }
     }
     (o->*DAT_006fc020[o->state])();
@@ -269,7 +269,7 @@ extern "C" int FUN_00591554(void* g, u32 k);
 extern "C" int FUN_005916a0(void* g, u32 k);
 
 extern "C" void FUN_00380d68(Mg0d68* m, int* arr) {
-    for (u32 i = 0; i < 0x440; i++) {
+    for (u32 i = 0; i < CHARACTER_LIMIT; i++) {
         if (arr[i] != -1) {
             void* g = m->f14;
             u32 k = FUN_0058fe18(g, arr[i]);

@@ -1,5 +1,5 @@
 // 0x3E7528: resets the object, then tail-calls FUN_0037fd18 on object + 0x6d8.
-extern "C" void FUN_003f3494();
+extern "C" void FUN_003f3494(void* object);
 extern "C" void FUN_003e62e8(unsigned char* object);
 extern "C" void FUN_0037fd18(unsigned char* object);
 
@@ -11,7 +11,7 @@ struct Obj_3e7528 {
 };
 
 extern "C" void FUN_003e7528(Obj_3e7528* object) {
-    FUN_003f3494();
+    FUN_003f3494(object);
     FUN_003e62e8(&object->field_88);
     FUN_0037fd18(&object->field_6d8);
 }

@@ -1,5 +1,5 @@
 // Game functions matched by hand (batch c15j, gs list 39, 2026-12-13, armcc 5.04).
-// list 39 round: armcc 5.04 matches (verified with Repo/tools/match.py)
+// list 39 round: armcc 5.04 matches (verified with tools/match.py)
 typedef unsigned int u32; typedef unsigned char u8;
 struct Heap;
 namespace std { class bad_alloc; }

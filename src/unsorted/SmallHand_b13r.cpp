@@ -34,12 +34,12 @@ extern "C" void FUN_00413364(O3364* o) {
 // --- 0x42A9F4: forward the global's helper result to 0x42AC2C with 4
 extern "C" void* DAT_006fc140;
 
-extern "C" void* FUN_0058d284(void* p);
+extern "C" void* FUN_0058d284(void* p, int key);
 
 extern "C" void FUN_0042ac2c(void* o, void* p, int k);
 
-extern "C" void FUN_0042a9f4(void* o) {
-    FUN_0042ac2c(o, FUN_0058d284(DAT_006fc140), 4);
+extern "C" void FUN_0042a9f4(void* o, int key) {
+    FUN_0042ac2c(o, FUN_0058d284(DAT_006fc140, key), 4);
 }
 
 // --- 0x42DCD0: init a record from a source object (two words, ids, hash) and optionally copy two words from a second object

@@ -304,22 +304,6 @@ extern "C" int FUN_0049b5c8(int who, int value) {
     return Pick(who, value);
 }
 
-// --- 0x4AFBE4 ---
-
-struct Entbe4 { u8 kind; u8 m1; u8 a; u8 b; char p[0x48 - 4]; };
-
-struct Obe4 { char p[0x20]; Entbe4 ents[10]; };
-
-extern "C" bool FUN_004afbe4(Obe4* o) {
-    for (int i = 0; i < 10; i++) {
-        switch (o->ents[i].kind) {
-        case 0: break;
-        case 1: case 2: if (o->ents[i].a || o->ents[i].b) return false; break;
-        }
-    }
-    return true;
-}
-
 // --- 0x49BCB0 ---
 
 struct Vec3 { float x, y, z; };

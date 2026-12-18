@@ -66,13 +66,13 @@ struct A4c5e84 { char p0[0x314]; char x314[4]; };
 struct B4c5e84 { char p0[0xc0]; unsigned char xc0; };
 struct G4c5e84 { char p0[0x2700]; B4c5e84 x2700; char p27c1[0x4400 - 0x2700 - sizeof(B4c5e84)]; A4c5e84 x4400; };
 extern "C" G4c5e84* DAT_006fd7e8;
-extern "C" int FUN_00170488();
+extern "C" int FUN_00170488(int key);
 extern "C" int FUN_0017fe60(void* p);
 static inline A4c5e84* GetA4c5e84() { return &DAT_006fd7e8->x4400; }
 static inline B4c5e84* GetB4c5e84() { return &DAT_006fd7e8->x2700; }
-extern "C" int FUN_004c5e84()
+extern "C" int FUN_004c5e84(int key)
 {
-    int a = FUN_00170488();
+    int a = FUN_00170488(key);
     int b;
     if (DAT_006fd7e8 != 0 && FUN_0017fe60(GetA4c5e84()->x314) == 0 && GetB4c5e84()->xc0 == 0)
         b = 1;

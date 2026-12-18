@@ -2,6 +2,7 @@
 // (+0x350, +0x3A4, 0x54 apart); ids below 0x440 index the array at +0x78,
 // the rest the array at +0x80, which starts at id 0x440
 // (0xFFFE9B00 = -0x440 * 0x54).
+#include "game/character_limit.h"
 struct Record_5904f0 {
     char unknown_00[0x54];
 };
@@ -21,8 +22,8 @@ extern "C" Record_5904f0* FUN_005904f0(Obj_5904f0* obj, unsigned int id) {
     if (id == 1) {
         return &obj->record1;
     }
-    if (id < 0x440) {
+    if (id < CHARACTER_LIMIT) {
         return &obj->low_records[id];
     }
-    return &obj->high_records[id - 0x440];
+    return &obj->high_records[id - CHARACTER_LIMIT];
 }

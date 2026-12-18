@@ -5,10 +5,10 @@ struct Obj {
     int field_1c;       // +0x1C
 };
 
-extern "C" void FUN_0010ddb8(Obj* obj);
+extern "C" void FUN_0010ddb8(Obj* obj, int arg1);
 
 extern "C" void FUN_005024c4(Obj* obj, int value) {
     obj->field_18 = value;
-    FUN_0010ddb8(obj);
+    FUN_0010ddb8(obj, value);
     obj->field_1c = 0;
 }

@@ -2,6 +2,7 @@
 // Assembled from a hand batch: each function keeps only the types
 // it needs. Names and layouts are placeholders; offsets, constants and
 // hashes come from the retail code.
+#include "game/character_limit.h"
 
 typedef unsigned char u8; typedef unsigned short u16; typedef unsigned int u32; typedef signed char s8; typedef short s16;
 #include "unsorted/SceneNodeCalls.h"
@@ -185,8 +186,8 @@ struct O1cc { char p0[0x7c]; u32 n7c; int p80; u32 n84; char p88[0x308 - 0x88]; 
 
 static inline void* Get1cc(O1cc* o, u32 id) {
     if (id < o->n7c) return o->tab[id];
-    if (id == 0x44c) return *o->p318;
-    if (id == 0x44e) return *o->p328;
+    if (id == SYSTEM_CHARACTER(0xC)) return *o->p318;
+    if (id == SYSTEM_CHARACTER(0xE)) return *o->p328;
     return 0;
 }
 
@@ -375,7 +376,7 @@ struct H514 { int v; u8 owned; };
 
 struct O514 { int p0; int f4; int p8; void* fc; int p10[4]; void* f20; };
 
-extern "C" void* FUN_0058d1e8(void* p);
+extern "C" void* FUN_0058d1e8(void* p, int key);
 
 extern "C" int* FUN_0059012c(void* p, int x);
 
@@ -388,7 +389,7 @@ extern "C" void* FUN_00422ef0();
 extern "C" void FUN_00424038(void* m, int v);
 
 extern "C" void FUN_00388514(O514* o, int x) {
-    void* a = FUN_0058d1e8(o->f20);
+    void* a = FUN_0058d1e8(o->f20, x);
     int* b = FUN_0059012c(o->fc, x);
     if (a && b) {
         H514 h;

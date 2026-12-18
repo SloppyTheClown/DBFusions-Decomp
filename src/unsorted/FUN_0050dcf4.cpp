@@ -10,5 +10,5 @@ struct Object_0050dcf4 {
     unsigned char pad0[0x4];
     int value; // +0x4
 };
-extern "C" void FUN_0050dcfc(int);
-extern "C" void FUN_0050dcf4(Object_0050dcf4* object) { FUN_0050dcfc(object->value); }
+extern "C" void FUN_0050dcfc(int, int param_2, int param_3);
+extern "C" void FUN_0050dcf4(Object_0050dcf4* object, int param_2, int param_3) { FUN_0050dcfc(object->value, param_2, param_3); }

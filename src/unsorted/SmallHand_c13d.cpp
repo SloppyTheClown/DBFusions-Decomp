@@ -46,9 +46,9 @@ extern "C" void FUN_00497c90(O7c90* o) {
 // --- 0x52CAA0: forward the field at +0x18 to the shared handler (first function of the entry only)
 struct O2caa0 { u8 p0[0x18]; void* f18; };
 
-extern "C" void FUN_00537ffc(void* p);
+extern "C" void FUN_00537ffc(void* p, int a, int b, int c);
 
-extern "C" void FUN_0052caa0(O2caa0* o) { FUN_00537ffc(o->f18); }
+extern "C" void FUN_0052caa0(O2caa0* o, int a, int b, int c) { FUN_00537ffc(o->f18, a, b, c); }
 
 // --- 0x54511C: pick a state id (0..10) from a virtual test, "is current" and a flag bit
 struct O511c;

@@ -9,8 +9,8 @@ struct Gdc24c { char p[0x8220]; char m8220[4]; };
 
 extern "C" Gdc24c* DAT_006fdc24;
 
-extern "C" int FUN_00397118(void*);
+extern "C" int FUN_00397118(void*, int arg1, int arg2, int arg3);
 
-extern "C" int FUN_00599818() {
-    return FUN_00397118(DAT_006fdc24->m8220);
+extern "C" int FUN_00599818(void* unused, int arg1, int arg2, int arg3) {
+    return FUN_00397118(DAT_006fdc24->m8220, arg1, arg2, arg3);
 }

@@ -172,7 +172,7 @@ extern "C" void* DAT_006fef00;       // texture manager
 extern "C" void FUN_00509930(void* mgr, int id);
 extern "C" void FUN_001180b4(void* mgr, int h);
 extern "C" void FUN_0010cb48(void* mgr, int h);
-extern "C" void FUN_00123f8c();
+extern "C" void FUN_00123f8c(int object);
 extern "C" void* FUN_0039cadc(void* p);
 extern "C" char* _ZN12Member3A5FF4D2Ev(char* p);
 extern "C" void* _ZN10Base5169C0D1Ev(void* p);
@@ -201,7 +201,7 @@ extern "C" void* FUN_003902fc(Obj390* o)
         }
     }
     if (o->f11c) {
-        if (o->f120) FUN_00123f8c();
+        if (o->f120) FUN_00123f8c(o->f120);
         FUN_001180b4(DAT_006fef00, o->f11c);
         FUN_0010cb48(DAT_006fef00, o->f11c);
         o->f11c = zero;
@@ -237,7 +237,7 @@ extern "C" void* DAT_006dca3c[];     // vtable of the 0x44938C class
 extern "C" char DAT_0077271c[];      // handle registry
 extern "C" void* DAT_006fef00;       // texture manager
 extern "C" int FUN_0055ece4(void* registry, int handle);
-extern "C" void FUN_0056840c();
+extern "C" void FUN_0056840c(int object);
 extern "C" void FUN_005012f4(int handle);
 extern "C" void FUN_004f7a4c(int id, int arg);
 extern "C" void FUN_0010cb48(void* mgr, int h);
@@ -251,8 +251,8 @@ extern "C" void* FUN_0044938c(Obj449* o)
     o->vt = DAT_006dca3c;
     for (i = 0; i < 0x30; i++) {
         if (o->entries[i]->handle) {
-            if (FUN_0055ece4(DAT_0077271c, o->entries[i]->handle)) {
-                FUN_0056840c();
+            if (int found = FUN_0055ece4(DAT_0077271c, o->entries[i]->handle)) {
+                FUN_0056840c(found);
                 FUN_005012f4(o->entries[i]->handle);
             }
             o->entries[i]->handle = zero;
@@ -260,8 +260,8 @@ extern "C" void* FUN_0044938c(Obj449* o)
         }
     }
     if (o->f324) {
-        if (FUN_0055ece4(DAT_0077271c, o->f324)) {
-            FUN_0056840c();
+        if (int found = FUN_0055ece4(DAT_0077271c, o->f324)) {
+            FUN_0056840c(found);
             int h = o->f324;
             __nop();
             FUN_005012f4(h);

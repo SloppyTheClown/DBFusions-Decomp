@@ -5,9 +5,9 @@ struct Object_3ce97c {
     int value;          // +0x1C
 };
 
-extern "C" void FUN_0042f290();
+extern "C" void FUN_0042f290(int object, int arg1);
 
-extern "C" void FUN_003ce97c(Object_3ce97c* obj) {
+extern "C" void FUN_003ce97c(Object_3ce97c* obj, int arg1) {
     if (obj->value == 0) return;
-    FUN_0042f290();
+    FUN_0042f290(obj->value, arg1);
 }

@@ -227,7 +227,7 @@ extern "C" Obj3c6* FUN_003c6aa8(Obj3c6* self)
 // --- 0x3b80dc: toggle entry idx on/off (max 3 on at once, else FUN_003b8194), update view and count
 struct Ent3b8 { char p0[0x3c]; s8 on; char p3d[3]; void* f40; char p44[0x98 - 0x44]; };
 struct Obj3b8 { char p0[0x3fc]; void* f3fc; char p400[0x10]; int count; char p414[0x48c8 - 0x414]; Ent3b8 ents[4]; };
-extern "C" void* FUN_0013c9dc(void* p);
+extern "C" void* FUN_0013c9dc(void* p, int arg);
 extern "C" void FUN_003eaba4(void* p, Ent3b8* e, int on, int a, int b);
 extern "C" void FUN_00505bb8(void* p, int on);
 extern "C" void FUN_003b7f30(Obj3b8* self, int idx, int on);
@@ -242,7 +242,7 @@ extern "C" void FUN_003b80dc(Obj3b8* self, int idx)
         on = 1;
     }
     self->ents[idx].on = on;
-    void* p = FUN_0013c9dc(self->f3fc);
+    void* p = FUN_0013c9dc(self->f3fc, idx);
     if (p) FUN_003eaba4(p, &self->ents[idx], self->ents[idx].on, 0, 0);
     FUN_00505bb8(self->ents[idx].f40, self->ents[idx].on);
     FUN_003b7f30(self, idx, self->ents[idx].on);

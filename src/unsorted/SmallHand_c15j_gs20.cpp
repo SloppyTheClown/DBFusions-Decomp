@@ -1,5 +1,6 @@
 // Game functions matched by hand (batch c15j, gs list 20, 2026-12-13, armcc 5.04).
 // gs_20 matches (armcc 5.04): 0x3a1034 0x3c8c0c 0x3cc4ec 0x45df78 0x4b1670
+#include "game/character_limit.h"
 #include "nn/err.h"
 typedef unsigned int u32;
 typedef unsigned char u8;
@@ -29,7 +30,7 @@ extern "C" int FUN_005879a8(void* p);
 extern "C" void FUN_003c8c0c(int* ids)
 {
     void* mgr = FUN_00422ef0();
-    for (u32 i = 0; i < 0x440; i++) {
+    for (u32 i = 0; i < CHARACTER_LIMIT; i++) {
         if (ids[i] != -1) {
             void* p = FUN_0058fe18(mgr, ids[i]);
             void* q = FUN_00590a70(mgr, p, -1);

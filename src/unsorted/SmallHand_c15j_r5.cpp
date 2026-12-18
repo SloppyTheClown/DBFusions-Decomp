@@ -104,14 +104,14 @@ extern "C" void FUN_003da8e4(O8e4* o) {
 }
 
 // --- 0x39C864: first entry the checker rejects: 1 if its w4 is set, else look up its w0
-extern "C" void* FUN_001534a0();
+extern "C" void* FUN_001534a0(void* unused, void* source);  // reads only its second argument
 extern "C" int FUN_00303144(void* g, void* e);
 extern "C" int DAT_006fef00;
 extern "C" int FUN_001188b0(int a, int b);
 struct Ent2_c864 { int w0; int w4; u8 f8[4]; u8 f0c[0x44]; };   // 0x50 bytes (retail i*5<<4)
 struct Obj2_c864 { u8 p0[8]; u32 n8; Ent2_c864* arr; };
-extern "C" int FUN_0039c864(Obj2_c864* o) {
-    void* g = FUN_001534a0();
+extern "C" int FUN_0039c864(Obj2_c864* o, void* source) {
+    void* g = FUN_001534a0(o, source);
     for (u32 i = 0; i < o->n8; i++) {
         if (!FUN_00303144(g, o->arr[i].f0c)) {
             if (o->arr[i].w4) return true;
@@ -169,13 +169,13 @@ extern "C" int FUN_004c4288(O288* o, int a, int b, int c, float f) {
 struct Ocecc4;
 struct VtCecc4 { void* p0[2]; void (*f8)(Ocecc4*); void (*fc)(Ocecc4*); };
 struct Ocecc4 { VtCecc4* vt; int p4; char sub8[0x344 - 8]; char sub344[0x380 - 0x344]; int f380; int f384; };
-extern "C" int FUN_0059012c(int a);
+extern "C" int FUN_0059012c(int a, int v);
 extern "C" void FUN_003e8d74(void* p);
 extern "C" void FUN_003bbe24(void* p, int v, int r);
 extern "C" void FUN_003bb95c(void* p);
 extern "C" void FUN_003e9228(void* p, int v);
 static inline void Apply_cecc4(Ocecc4* o, int v) {
-    int r = FUN_0059012c(o->f380);
+    int r = FUN_0059012c(o->f380, v);
     if (r) { FUN_003e8d74(o->sub344); FUN_003bbe24(o->sub8, v, r); }
     else { FUN_003bb95c(o->sub8); FUN_003e9228(o->sub344, v); }
 }

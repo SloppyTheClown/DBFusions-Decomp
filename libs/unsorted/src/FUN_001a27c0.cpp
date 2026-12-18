@@ -3,6 +3,6 @@
 // armcc: 4.1
 // 0x1a27c0: forwards to 0x15ECD4 with a tail call (`b`). Signatures are
 // unknown; void() is enough since no registers are touched.
-extern "C" void FUN_00160204();
+extern "C" void FUN_00160204(void* lock);
 
-extern "C" void FUN_001a27c0() { FUN_00160204(); }
+extern "C" void FUN_001a27c0(void* lock) { FUN_00160204(lock); }

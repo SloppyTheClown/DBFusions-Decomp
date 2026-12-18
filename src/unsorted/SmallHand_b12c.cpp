@@ -401,17 +401,21 @@ extern "C" void FUN_00541684(O541684* o, const Q16* q) {
     FUN_00156350(o);
 }
 
-// --- 0x5447E0 --- store +0, unhook from the owner's +0x34, tear down, free
+// --- 0x5447D8 --- deleting destructor: vtable, unhook from the owner's +0x34, tear down, free
 struct O5447e0;
 
 struct P5447e0 { char p[0x34]; O5447e0* cur; };
+
+extern "C" P5447e0 DAT_006fe8e4;  // the owner
+extern "C" char DAT_006df2a8[];   // vtable
 
 struct O5447e0 { void* m0; };
 
 extern "C" void* FUN_0053c820(O5447e0* o, P5447e0* p);
 
-extern "C" void FUN_005447e0(O5447e0* o, P5447e0* p, void* v) {
-    o->m0 = v;
+extern "C" void FUN_005447d8(O5447e0* o) {
+    P5447e0* p = &DAT_006fe8e4;
+    o->m0 = DAT_006df2a8;
     if (p->cur == o) p->cur = 0;
     operator delete(FUN_0053c820(o, p));
 }
@@ -455,11 +459,11 @@ extern "C" void FUN_00554d14(O554d14* o, int a, int b) {
 // --- 0x554F78 --- when active (+0x11) and v != -1: 0x5AAEE0(+0x44), store +0x5C
 struct O554f78 { char p[0x11]; u8 b11; char q[0x44 - 0x12]; void* m44; char r[0x5c - 0x48]; int m5c; };
 
-extern "C" void FUN_005aaee0(void* p);
+extern "C" void FUN_005aaee0(void* p, int arg1);
 
 extern "C" void FUN_00554f78(O554f78* o, int v) {
     if (o->b11 && v != -1) {
-        FUN_005aaee0(o->m44);
+        FUN_005aaee0(o->m44, v);
         o->m5c = v;
     }
 }

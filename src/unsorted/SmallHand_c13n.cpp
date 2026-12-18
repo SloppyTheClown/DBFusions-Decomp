@@ -124,19 +124,20 @@ extern "C" int FUN_0058a1f0(int a);
 
 extern "C" void FUN_003a0c70(Loc1658* l);
 
-// Declared int with no return statement: the original was non-void (armcc only warns); with void the
-// argument moves of the 2nd/3rd calls swap registers (permuter 2026-12-10, s165 -> 0).
-extern "C" int FUN_00451658(Obj1658* o) {
+// The loop has to be a do-while inside `if (n)`: with a for loop the argument moves of the 2nd/3rd calls
+// swap registers.
+extern "C" void FUN_00451658(Obj1658* o) {
     Loc1658 loc;
     int x = FUN_0058ec8c(o->p4, 0);
     x = FUN_0058fff4(o->p4, x);
     x = FUN_0058fe18(o->p4, x);
     FUN_003a0bdc(&loc, x, o->p0);
     u32 n = FUN_00588cc4(loc.a, 1);
-    for (u32 i = 0; i < n; i++) {
+    u32 i = 0;
+    if (n) do {
         int v = FUN_0059171c(loc.a, i);
         if (i < 5) o->p8->e88[i] = v;
-    }
+    } while (++i < n);
     int r = FUN_0058a1f0(loc.a);
     o->p8->f80 = r;
     o->f10 = r;

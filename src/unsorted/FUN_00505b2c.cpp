@@ -6,11 +6,11 @@ struct Obj_505b2c {
     int value_0c;       // +0x0C
 };
 
-extern "C" void FUN_003006c8();
+extern "C" void FUN_003006c8(int object);
 
 extern "C" Obj_505b2c* FUN_00505b2c(Obj_505b2c* obj) {
     if (obj->value_0c != 0) {
-        FUN_003006c8();
+        FUN_003006c8(obj->value_0c);
     }
     return obj;
 }

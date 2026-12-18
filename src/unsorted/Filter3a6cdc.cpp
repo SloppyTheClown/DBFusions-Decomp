@@ -3,6 +3,7 @@
 // Retail's dead `ldr r0,[r0,#0x304]` after FUN_00422ef0 is a one-instruction
 // getter from another file that armlink inlined and dropped (config
 // linker_inlined.csv); its result is unused. Matched by Opus, 2026-12-12.
+#include "game/character_limit.h"
 #include "unsorted/LibraryCallees.h"
 typedef unsigned int u32;
 typedef unsigned char u8;
@@ -18,7 +19,7 @@ extern "C" void FUN_003a6cdc(int* arr, Obj3a6cdc* p) {
     Ctx3a6cdcGet304(c);
     int k = p->f748;
     if (p->b64 != -1 || p->b68 != -1) {
-        for (u32 i = 0; i < 0x440; i++) {
+        for (u32 i = 0; i < CHARACTER_LIMIT; i++) {
             if (arr[i] == -1) continue;
             if (p->b64 != 0 && p->b64 != 0x30000) {
                 if (FUN_0058fe18(c, arr[i]) != p->b64 && FUN_0058fe18(c, arr[i]) != p->b68) goto clear;
@@ -31,7 +32,7 @@ extern "C" void FUN_003a6cdc(int* arr, Obj3a6cdc* p) {
             arr[i] = -1;
         }
     } else {
-        for (u32 i = 0; i < 0x440; i++) {
+        for (u32 i = 0; i < CHARACTER_LIMIT; i++) {
             if (arr[i] != -1 && FUN_003cfd34(p->f8, k, arr[i]) == 0) arr[i] = -1;
         }
     }

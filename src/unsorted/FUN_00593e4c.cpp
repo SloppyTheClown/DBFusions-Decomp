@@ -13,9 +13,9 @@ struct Owner_00593e4c {
 };
 
 // 0x58F0DC: not matched yet.
-extern "C" void FUN_0058fd60(Part_0058f0dc* part);
+extern "C" void FUN_0058fd60(Part_0058f0dc* part, int arg1);
 
-extern "C" void FUN_00593e4c(Owner_00593e4c* object)
+extern "C" void FUN_00593e4c(Owner_00593e4c* object, int arg1)
 {
-    FUN_0058fd60(object->part);
+    FUN_0058fd60(object->part, arg1);
 }

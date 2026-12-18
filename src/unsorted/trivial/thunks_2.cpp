@@ -13,8 +13,8 @@ struct Object_003ea800 {
     unsigned char pad0[0x8];
     int value; // +0x8
 };
-extern "C" void FUN_003ea688(int);
-extern "C" void FUN_003ea800(Object_003ea800* object) { FUN_003ea688(object->value); }
+extern "C" void FUN_003ea688(int, const void* record, int a, int b);
+extern "C" void FUN_003ea800(Object_003ea800* object, const void* record, int a, int b) { FUN_003ea688(object->value, record, a, b); }
 
 // 0x4E11E0
 extern "C" void FUN_004c3d84(void*);
