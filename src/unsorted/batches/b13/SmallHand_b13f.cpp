@@ -322,6 +322,14 @@ extern "C" void FUN_0056b3b4(DT0c4* d, int minutes) {
     FUN_0056b7dc(d, &t);
 }
 
+// 0x56B3EC: date/time plus N seconds (same shape as 0x56B874; needs FUN_005970c4 in this file).
+extern "C" void FUN_0056b3ec(DT0c4* d, int seconds) {
+    Tm0c4 t;
+    FUN_005970c4(d, &t);
+    t.sec += seconds;
+    FUN_0056b7dc(d, &t);
+}
+
 // --- 0x59726C ---
 
 // 0x59726C: sum values of type-0x5555 nodes up to the 0x3333 terminator, under an optional lock

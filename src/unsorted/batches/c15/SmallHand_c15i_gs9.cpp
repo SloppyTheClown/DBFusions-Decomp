@@ -209,15 +209,6 @@ static inline void* SubDtor540128(Sub540128* s)
     if (DAT_006fe8e4.x34 == s) DAT_006fe8e4.x34 = 0;
     return FUN_0053c820(s);
 }
-extern "C" void FUN_00540128(O540128* o)
-{
-    o->vt = DAT_006df01c;
-    if (o->x1c0) FUN_005398e8(o->x1c0);
-    if (o->x3fc) { FUN_003006c8(o->x3fc); o->x3fc = 0; }
-    if (o->x400) { FUN_003006c8(o->x400); o->x400 = 0; }
-    _ZdlPv(FUN_0053c820((char*)SubDtor540128(&o->x1c8) - 0x1c8));
-}
-
 // --- 0x572c4c: set mode 5/4 and send the value from 0x597f78 with bit 7 set/cleared
 struct I572c4c { int p0; int x4; };
 struct O572c4c { char p0[0xc]; I572c4c* xc; };

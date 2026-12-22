@@ -413,13 +413,6 @@ struct O5447e0 { void* m0; };
 
 extern "C" void* FUN_0053c820(O5447e0* o, P5447e0* p);
 
-extern "C" void FUN_005447d8(O5447e0* o) {
-    P5447e0* p = &DAT_006fe8e4;
-    o->m0 = DAT_006df2a8;
-    if (p->cur == o) p->cur = 0;
-    operator delete(FUN_0053c820(o, p));
-}
-
 // --- 0x551AFC --- attach p, create its handle via 0x54CD88, set the handle's callback
 struct Cb551 { void (*fn)(); void* ctx; };
 

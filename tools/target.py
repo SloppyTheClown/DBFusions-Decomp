@@ -48,6 +48,8 @@ class Target:
             raise SystemExit(f'{original.name} has sha1 {found}, expected {self.settings["sha1"]}: '
                              f'this is not the {VERSION} code.bin')
         self.end = self.base + len(self.image)  # bss starts here
+        # After the last nonzero byte come .bss variables and page padding, all zero in the image.
+        self.zero_tail = self.base + len(self.image.rstrip(b'\0'))
         self.symbols = {}  # name -> (address, kind)
         with open(CONFIG / 'symbols.csv', newline='') as rows:
             for row in csv.DictReader(rows):

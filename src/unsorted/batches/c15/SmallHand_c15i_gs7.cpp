@@ -52,7 +52,8 @@ extern "C" void FUN_0038a308(Obj38a308* self, int mode)
 
 // --- 0x38ae44: open the sound/<name>.acb + .awb pair for a source
 struct Src38ae44 { int p0; char name[1]; };
-struct Obj38ae44 { char p0[4]; Src38ae44* src; char p8[4]; int cue; };
+struct Params38af14 { int a, b, c; void Set(int x, int y) { a = x; b = y; c = 0; } };
+struct Obj38ae44 { char p0[4]; Src38ae44* src; char p8[4]; int cue; int voice; int p14; unsigned char active; char p19[0xb]; Params38af14 params; };
 extern "C" int FUN_004f7edc(const char* acb, const char* awb, int c);
 extern "C" void FUN_0038ae44(Obj38ae44* self, Src38ae44* src, int c)
 {
@@ -63,6 +64,24 @@ extern "C" void FUN_0038ae44(Obj38ae44* self, Src38ae44* src, int c)
     FUN_00100050(acb, 0x40, "sound/%s.acb", src->name);
     FUN_00100050(awb, 0x40, "sound/%s.awb", self->src->name);
     self->cue = FUN_004f7edc(acb, awb, c);
+}
+
+// --- 0x38af14: stop and free what the source holds, open the new pair and store its two parameters
+extern "C" void FUN_004f7a4c(int voice, int arg);
+extern "C" void FUN_004f863c(int cue);
+inline void Close38af14(Obj38ae44* self)
+{
+    const int& none = 0;  // the retail code keeps this 0 in a register over both calls
+    if (self->voice) { FUN_004f7a4c(self->voice, none); self->voice = none; }
+    if (self->cue) { FUN_004f863c(self->cue); self->cue = none; }
+}
+extern "C" void FUN_0038af14(Obj38ae44* self, Src38ae44* src, int a, int b)
+{
+    if (!src) return;
+    Close38af14(self);
+    FUN_0038ae44(self, src, 0);
+    self->active = 1;
+    self->params.Set(a, b);
 }
 
 // --- 0x38cc30: load every dragon_quiz param file named in self->names

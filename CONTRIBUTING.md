@@ -27,7 +27,17 @@ Identical bytes are necessary but not enough. A matched function also has:
 
 A function that matches only with one of these is not matched yet; leave it
 out or note it in the PR. Never change the compiler, its flags
-(`config/v2.2.0/target.json`) or the target to get a match.
+(`config/v2.2.0/target.json`) or the target to get a match. That includes
+optimisation pragmas: the older functions marked `// matches only with a
+pragma` are stand-ins to be replaced, not examples to follow. When you find a
+normal spelling for one, remove its mark (and the pragma, once nothing else in
+the file needs it).
+
+Compiler intrinsics that produce no instruction of their own, or only a `nop`
+(`__schedule_barrier()`, `__memory_changed()`, `__nop()`), are a similar case.
+The original source may have used them, but the bytes can't show it: some of
+the uses here may only stand in for a normal spelling that is not known yet.
+Try to match without them first, and replace one when you find that spelling.
 
 ## Style
 * **Numbers:** hex in upper case (`0x9ABC`). Placeholder names keep the

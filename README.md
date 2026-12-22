@@ -13,6 +13,21 @@ are listed in `config/v2.2.0/matched.csv`. Most are still in `src/unsorted/`
 under placeholder names (`FUN_<address>`) until their owning class is known.
 `ninja` prints the current count.
 
+<!-- counts: written by tools/report.py --update -->
+| Game code | Functions | Bytes |
+|---|---|---|
+| Matched | 6,593 (70.84%) | 612,816 (27.94%) |
+| Matches only with a pragma | 71 (0.76%) | 8,744 (0.40%) |
+| Total in the game | 9,307 | 2,193,368 |
+<!-- end counts -->
+
+"Matches only with a pragma" are functions that produce the retail bytes only
+with an optimisation pragma (`#pragma O2`, `Ospace` or `Otime`) in their file.
+The original source almost certainly had none there, so these are stand-ins
+until a normal spelling is found. Each has a `// matches only with a pragma`
+line above it, and no new ones are added. The badges below and ByteMatch count
+both kinds together.
+
 [![Code](https://bytematch.dev/SloppyTheClown/DBFusions-Decomp.svg?mode=shield&label=Code&measure=matched_code_percent)](https://bytematch.dev/SloppyTheClown/DBFusions-Decomp)
 [![Functions](https://bytematch.dev/SloppyTheClown/DBFusions-Decomp.svg?mode=shield&label=Functions&measure=matched_functions)](https://bytematch.dev/SloppyTheClown/DBFusions-Decomp)
 
@@ -71,7 +86,8 @@ work and decides what is published. Commits made with Claude carry a
 What keeps AI output honest is the build, not the assistant's word:
 * a function counts as matched only when the original compiler, with the
   original flags, turns its source into exactly the retail bytes, and the
-  whole rebuilt `code.bin` keeps the retail sha1;
+  whole rebuilt `code.bin` keeps the retail sha1 (the functions that need an
+  optimisation pragma are counted separately, see [Status](#status));
 * matched source must also pass the code rules (no inline asm, no fake code
   that only steers the compiler, no changed build settings); see
   [CONTRIBUTING.md](CONTRIBUTING.md);

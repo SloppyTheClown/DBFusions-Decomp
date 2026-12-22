@@ -15,68 +15,12 @@
 // container) to make the instantiations distinct. Changing a tag changes
 // only the symbol name, not the code.
 //
-// Not matched yet (see the workspace notes): erase(iterator) (0x65C bytes,
-// r6/r7 swapped in the rebalance), erase(first, last) with erase(iterator)
-// inlined (0x75C/0x76C), the 0x140 map erase(first, last) (loop shape) and
-// the 64-bit-key inserts (r3/ip swapped). Those that the functions below
-// call are declared as explicit specializations without a body, so they
+// Not matched yet: erase(iterator) (0x65C bytes, r6/r7 swapped in the
+// rebalance), erase(first, last) with erase(iterator) inlined (0x75C/0x76C)
+// and the 0x140 map erase(first, last) (loop shape). Those that the functions
+// below call are declared as explicit specializations without a body, so they
 // stay calls to the retail addresses (rows in symbols.csv).
-#include <map>
-#include <set>
-
-namespace nn {
-namespace nex {
-struct MemoryManager {
-    static void* Allocate(unsigned size);
-    static void Free(void* p);
-};
-}  // namespace nex
-}  // namespace nn
-
-// Allocator for NEX containers. Site is a placeholder tag (see above).
-template <class T, unsigned Site>
-struct NexAllocator {
-    typedef unsigned size_type;
-    typedef int difference_type;
-    typedef T* pointer;
-    typedef const T* const_pointer;
-    typedef T& reference;
-    typedef const T& const_reference;
-    typedef T value_type;
-    template <class U>
-    struct rebind {
-        typedef NexAllocator<U, Site> other;
-    };
-    NexAllocator() {}
-    template <class U>
-    NexAllocator(const NexAllocator<U, Site>&) {}
-    pointer allocate(size_type n, const void* = 0)
-    {
-        return (pointer)nn::nex::MemoryManager::Allocate(n * sizeof(T));
-    }
-    void deallocate(pointer p, size_type) { nn::nex::MemoryManager::Free(p); }
-    void construct(pointer p, const T& v) { new ((void*)p) T(v); }
-    void destroy(pointer p) { p->~T(); }
-    size_type max_size() const { return 0x7fffffff / sizeof(T); }
-    pointer address(reference r) const { return &r; }
-};
-
-// map<unsigned, V> tree with allocator tag Site.
-template <class V, unsigned Site>
-struct NexMapTree {
-    typedef std::pair<const unsigned, V> Value;
-    typedef __rw::__rb_tree<unsigned, Value, __rw::__select1st<Value, unsigned>,
-                            std::less<unsigned>, NexAllocator<Value, Site> >
-        Tree;
-};
-
-// set<unsigned> tree with allocator tag Site.
-template <unsigned Site>
-struct NexSetTree {
-    typedef __rw::__rb_tree<unsigned, unsigned, __rw::__ident<unsigned, unsigned>,
-                            std::less<unsigned>, NexAllocator<unsigned, Site> >
-        Tree;
-};
+#include "unsorted/NexTree.h"
 
 // Mapped values with an out-of-line copy constructor (called by _C_insert).
 // Sizes come from the node size the insert allocates (value at node +0x14).
@@ -91,12 +35,39 @@ struct NexValue2f2b1c {  // 0x18 bytes, copy constructor at 0x2F2B1C
     int words[6];
 };
 
+// 16-bit wrapping sequence number with a vtable, the key of the 0x5D0134 tree.
+struct NexSequenceId {
+    NexSequenceId(const NexSequenceId& other) : value(other.value) {}
+    virtual ~NexSequenceId();
+    bool operator<(const NexSequenceId& other) const
+    {
+        return (short)(other.value - value) > 0;
+    }
+    unsigned short value;
+};
+
+// 64-bit key of the 0x5D0CF4 tree. It has to be a class: with a plain
+// unsigned long long the compiler swaps r3 and ip.
+struct NexKey64 {
+    unsigned long long value;
+    bool operator<(const NexKey64& other) const { return value < other.value; }
+};
+
 // _C_insert (link a new node under a parent, then rebalance).
 typedef NexMapTree<unsigned, 0x5d847c>::Tree MapTree5d847c;
 typedef NexMapTree<unsigned, 0x5d8f90>::Tree MapTree5d8f90;
 typedef NexMapTree<unsigned, 0x5d99a4>::Tree MapTree5d99a4;
 typedef NexMapTree<NexValue2f40ec, 0x5d66fc>::Tree MapTree5d66fc;
 typedef NexMapTree<NexValue2f2b1c, 0x5d5ccc>::Tree MapTree5d5ccc;
+typedef std::pair<const NexSequenceId, unsigned> SequenceValue;
+typedef __rw::__rb_tree<NexSequenceId, SequenceValue,
+                        __rw::__select1st<SequenceValue, NexSequenceId>,
+                        std::less<NexSequenceId>, NexAllocator<SequenceValue, 0x5d0134> >
+    SequenceTree5d0134;
+typedef std::pair<const NexKey64, unsigned> Key64Value;
+typedef __rw::__rb_tree<NexKey64, Key64Value, __rw::__select1st<Key64Value, NexKey64>,
+                        std::less<NexKey64>, NexAllocator<Key64Value, 0x5d0cf4> >
+    Key64Tree5d0cf4;
 typedef NexSetTree<0x5d3aac>::Tree SetTree5d3aac;
 typedef NexSetTree<0x5d4dac>::Tree SetTree5d4dac;
 
@@ -110,6 +81,11 @@ template MapTree5d66fc::iterator MapTree5d66fc::_C_insert(
     MapTree5d66fc::_C_link_t, MapTree5d66fc::_C_link_t, const MapTree5d66fc::value_type&);
 template MapTree5d5ccc::iterator MapTree5d5ccc::_C_insert(
     MapTree5d5ccc::_C_link_t, MapTree5d5ccc::_C_link_t, const MapTree5d5ccc::value_type&);
+template SequenceTree5d0134::iterator SequenceTree5d0134::_C_insert(
+    SequenceTree5d0134::_C_link_t, SequenceTree5d0134::_C_link_t,
+    const SequenceTree5d0134::value_type&);
+template Key64Tree5d0cf4::iterator Key64Tree5d0cf4::_C_insert(
+    Key64Tree5d0cf4::_C_link_t, Key64Tree5d0cf4::_C_link_t, const Key64Tree5d0cf4::value_type&);
 template SetTree5d3aac::iterator SetTree5d3aac::_C_insert(
     SetTree5d3aac::_C_link_t, SetTree5d3aac::_C_link_t, const unsigned&);
 template SetTree5d4dac::iterator SetTree5d4dac::_C_insert(
@@ -119,9 +95,9 @@ template SetTree5d4dac::iterator SetTree5d4dac::_C_insert(
 // whose erase(first, last) is at 0x5CDB60, 0x5CE338 and 0x5CF570.
 typedef NexMapTree<unsigned, 0x5cdca0>::Tree MapTree5cdca0;
 typedef NexMapTree<unsigned, 0x5ce478>::Tree MapTree5ce478;
-typedef NexMapTree<unsigned, 0x5cf6a8>::Tree MapTree5cf6a8;
 template void MapTree5cdca0::_C_erase(MapTree5cdca0::_C_link_t);
 template void MapTree5ce478::_C_erase(MapTree5ce478::_C_link_t);
+typedef NexMapTree<unsigned, 0x5cf6a8>::Tree MapTree5cf6a8;
 template void MapTree5cf6a8::_C_erase(MapTree5cf6a8::_C_link_t);
 
 // set erase(first, last) and the _C_erase it inlines one level of (that

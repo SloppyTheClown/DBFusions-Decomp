@@ -8,6 +8,7 @@
 extern "C" void FUN_0038618c(void* target, Thing2A10* thing);
 
 // 0x3F2F10: the child whose id_10c equals id, or null.
+// matches only with a pragma: #pragma O2
 extern "C" Child3F4B94* FUN_003f2f10(Derived3F4B94* self, int id) {
     for (unsigned int i = 0; i < 12; i++) {
         if (self->children_3c[i] != 0 && self->children_3c[i]->id_10c == id) {
@@ -18,6 +19,7 @@ extern "C" Child3F4B94* FUN_003f2f10(Derived3F4B94* self, int id) {
 }
 
 // 0x3F49F0: set bit3 on every child; clearing it also clears bit5.
+// matches only with a pragma: #pragma O2
 extern "C" void FUN_003f49f0(Derived3F4B94* self, bool on) {
     for (unsigned int i = 0; i < 12; i++) {
         Child3F4B94* child = self->children_3c[i];
@@ -39,6 +41,7 @@ static inline void ReleaseThing(Owner3F4B94* owner, void* target) {
 }
 
 // 0x3F48A0: detach the owner's Thing2A10 from target and free it.
+// matches only with a pragma: #pragma O2
 extern "C" void FUN_003f48a0(Derived3F4B94* self, void* target) {
     ReleaseThing(self->owner_18, target);
 }

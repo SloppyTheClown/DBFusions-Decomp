@@ -69,6 +69,9 @@ their verbs to this project.
   flags for this file only.
 * `UNPLACED_<name>`: a function of a third-party file that retail does not have (dropped by the
   linker) or has in another form. It is neither placed nor counted; placed code may not refer to it.
+  Also used (`extern "C"`) in `static_init/` for a function that only keeps an unused variable in the data layout.
+* `src/unsorted/static_init/`: one file per static initialiser. armcc writes `__sti___<length>_<file name>_cpp...` from
+  the file-scope objects, so renaming such a file means changing its row in `symbols.csv`.
 
 ## Layout
 `src/`, `include/` = matched game source and headers; `libs/<name>/src`,

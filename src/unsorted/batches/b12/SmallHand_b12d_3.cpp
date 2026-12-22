@@ -10,6 +10,7 @@ typedef unsigned int u32;
 
 struct O593c44 { char p[0x3cc]; int ids[10]; u32 count; };
 
+// matches only with a pragma: #pragma O2
 extern "C" bool FUN_00593c44(O593c44* o, int v) {
     for (u32 i = 0; i < o->count; i++) {
         if (o->ids[i] == v) return true;

@@ -4,6 +4,7 @@
 
 // 0x5990D0: true when the first (up to) 4 characters are identifier characters:
 // digits, letters or '_'; a NUL ends the check early.
+// matches only with a pragma: #pragma O2
 extern "C" bool FUN_005990d0(const signed char* s) {
     for (int i = 0; i < 4; i++, s++) {
         signed char c = *s;

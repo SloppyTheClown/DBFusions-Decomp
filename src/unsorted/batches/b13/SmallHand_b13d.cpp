@@ -426,3 +426,15 @@ extern "C" void FUN_004f3718() {
     FUN_004f375c(0x1d, 0);
     FUN_004f375c(0x1e, 0);
 }
+
+// --- 0x4F4AAC: set bit 0 of save counter 12 when none of bits 1..7 is missing; true when the bit is (now) set
+struct CounterView { u32 c0[12], c12; };
+extern "C" bool FUN_004f4aac() {
+    CounterView* s = (CounterView*)Counters();
+    if (s->c12 & 1) return true;
+    if (!(0xfe & ~s->c12)) {
+        FUN_004f375c(0xc, s->c12 | 1);
+        return true;
+    }
+    return false;
+}

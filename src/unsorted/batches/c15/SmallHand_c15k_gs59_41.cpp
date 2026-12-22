@@ -64,17 +64,6 @@ extern "C" void FUN_003af4bc(Obj3af4bc* self) {
 // *out; 0 when maxLength <= 0 or a non-digit is met. (*text is re-read in
 // each use: a local copy of the character loses the -48 register.)
 typedef unsigned short u16;
-extern "C" int FUN_0057d204(int* out, const u16* text, int maxLength) {
-    if (maxLength <= 0) return 0;
-    *out = 0;
-    while (--maxLength >= 0 && *text != 0) {
-        if (!((u32)(*text - '0') < 10)) return 0;
-        *out = *out * 10 + (*text - '0');
-        text++;
-    }
-    return 1;
-}
-
 // --- 0x3b6398: FUN_003f3494, then when the state byte (+0x88) is 1 start the
 // pending command (+0x24) by its kind: 0 FUN_003f2fc4, 1 FUN_003f2948, 2 FUN_003f2b68
 struct Command3b6398 {

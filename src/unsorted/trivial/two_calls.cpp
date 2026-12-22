@@ -201,8 +201,6 @@ extern "C" void FUN_0051f93c(void* object) { FUN_0030089c(FUN_00516c7c(object));
 
 // 0x51FECC
 extern "C" void* FUN_0051fedc(void* object);
-extern "C" void FUN_0051fecc(void* object) { FUN_0030089c(FUN_0051fedc(object)); }
-
 // 0x52CC68
 extern "C" void FUN_0052cc68(void* object) { FUN_0030089c(FUN_00516c7c(object)); }
 
@@ -236,8 +234,5 @@ extern "C" void FUN_00599660(char* member) { FUN_00163fc4(FUN_00300a28(member - 
 
 // 0x5CC674
 extern "C" void* FUN_005cc684(void* object);
-extern "C" void FUN_005cc674(void* object) { FUN_0030089c(FUN_005cc684(object)); }
-
 // 0x5CC774
 extern "C" void* FUN_005cc784(void* object);
-extern "C" void FUN_005cc774(void* object) { FUN_0030089c(FUN_005cc784(object)); }

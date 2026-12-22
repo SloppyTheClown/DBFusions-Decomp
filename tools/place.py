@@ -39,6 +39,7 @@ ARM_VENEER_SIZE = 8
 # A function of a third-party file that the game does not have (the linker dropped it) or has
 # in another form. The name says so, and the function is neither placed nor counted.
 UNPLACED = 'UNPLACED_'
+GENERATED = '<Func'  # armcc's name for the array destructor helpers it writes
 
 
 def _arm_uses_pc(instruction: int) -> bool:
@@ -196,6 +197,9 @@ class _Placer:
         primary = {}
         for section in code:
             primary[section.index] = self._place_code(section)
+        for section in code:
+            if section.index not in self.code_at:
+                primary[section.index] = self._place_generated(section, code)
         for section in data:
             self.anchors[section.index] = {}
             for symbol in self.obj.symbols_in(section):
@@ -250,6 +254,28 @@ class _Placer:
             self.code_at[section.index] = (address & ~1) - (symbol.value & ~1)
             return symbol
         return None  # run() decides: dropped by the linker, or a problem
+
+    def _place_generated(self, section, code):
+        """Place a helper armcc made up itself (`<Func1>`: destroys a file-scope array).
+
+        Such a function has no name to look up, but the file's static initialiser passes its
+        address to __aeabi_atexit: the retail word at that reference is where it lives. Its
+        code is compared with retail like any other function's."""
+        functions = [s for s in self.obj.symbols_in(section) if s.type == elf.STT_FUNC]
+        if len(functions) != 1 or not functions[0].name.startswith(GENERATED):
+            return None
+        for user in code:
+            if user.index not in self.code_at:
+                continue
+            for relocation in user.relocations:
+                if (self.obj.symbols[relocation.symbol].section != section.index
+                        or relocation.type not in (R_ARM_ABS32, R_ARM_TARGET1)):
+                    continue
+                address = self.target.word(self.code_at[user.index] + relocation.offset)
+                if (address & 1) == (functions[0].value & 1) and self.target.base <= address < self.target.end:
+                    self.code_at[section.index] = (address & ~1) - (functions[0].value & ~1)
+                    return functions[0]
+        return None
 
     def _eliminated_virtuals(self, code):
         """Unplaced code sections the retail linker dropped by virtual function elimination.
@@ -376,8 +402,14 @@ class _Placer:
                                  f'refers to, so they cannot be checked')
             return
         if section.type == elf.SHT_NOBITS:
-            for offset, address in anchors.items():
-                if address < self.target.end:
+            # The image is padded with zeros to a whole page, so the start of retail's .bss lies
+            # inside it. There (and only there) the image must hold zeros for the whole piece.
+            starts = sorted(anchors)
+            for offset, end in zip(starts, starts[1:] + [section.size]):
+                address = anchors[offset]
+                if address < self.target.end and (
+                        address < self.target.zero_tail or
+                        any(self.target.read(address, min(end - offset, self.target.end - address)))):
                     self.problems.append(f'{section.name}+0x{offset:X}: zero-initialised data, but the retail '
                                          f'reference points into the image (0x{address:X})')
             return
