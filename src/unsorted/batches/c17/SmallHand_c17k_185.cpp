@@ -38,7 +38,8 @@ struct O5887a4 {
 };
 
 // --- 0x5887A4: stat bonus k of a character: base, equipment and skill percentages, multiplied or added depending on the stat; keep in the same file as 588d20/58967c
-extern "C" float FUN_005887a4(O5887a4* o, int k, int n) {
+// noinline: 0x588F68 below calls it; retail keeps the call
+extern "C" __attribute__((noinline)) float FUN_005887a4(O5887a4* o, int k, int n) {
     float a = o->x24[k] * 0.01f;
     Eq5887a4* e = o->x1c;
     float b = (e && (u32)(k - 12) > 4) ? (float)e->x7c[k] * 0.01f : 0.0f;
@@ -377,3 +378,56 @@ extern "C" void FUN_004f977c(Sc* o_) {
     o->Add(a);
     o->Add(b);
     o->Add(c); do { for (i = 0; i < IdR(3); i++) FUN_00538468(o->m, o->st[i]); } while (0); }
+struct Et588f68 {
+    int t, v;
+};
+struct Rw588f68 {
+    int x0, x4, x8, xc, x10;
+    Et588f68 e[5];
+    Et588f68* At(int j) {
+        return e + j;
+    }
+};
+struct L588f68 {
+    char p[0xc2];
+    u16 k[7];
+    u8 us[7];
+    u8 n;
+};
+struct B588f68 {
+    char p[0xa0];
+    int xa0;
+    char q[0x3c];
+    int xe0;
+};
+extern "C" Rw588f68* FUN_0059175c(u16*);
+static inline u32 Cn588f68(const Rw588f68* r) {
+    const Et588f68* e = r->e;
+    if (!e[0].t) return 0;
+    if (!e[1].t) return 1;
+    if (!e[2].t) return 2;
+    if (!e[3].t) return 3;
+    if (!e[4].t) return 4;
+    return 5;
+}
+
+// --- 0x588F68: stat 4 value of a character: base plus percent plus flat bonus, then the type-4 effects of every worn item with the wanted id
+extern "C" u32 FUN_00588f68(O5887a4* o, B588f68* b) {
+    float z[2];
+    z[0] = 0.0f;
+    float x = (float)b->xe0;
+    z[0] += x * FUN_005887a4(o, 4, 0);
+    float y = z[0];
+    float s = x + y;
+    s = FUN_005888d4(o, 4) + s;
+    u32 i = 0;
+    while (i < ((L588f68*)o)->n) {
+        if (FUN_0059175c(&((L588f68*)o)->k[i])->x8 == b->xa0) for (u32 j = 0; j < Cn588f68(FUN_0059175c(&((L588f68*)o)->k[i])); j++) {
+            Et588f68* e = FUN_0059175c(&((L588f68*)o)->k[i])->e;
+            e += j;
+            if (e->t == 4) s = (float)e->v + s;
+        }
+        i++;
+    }
+    return (u32)s;
+}

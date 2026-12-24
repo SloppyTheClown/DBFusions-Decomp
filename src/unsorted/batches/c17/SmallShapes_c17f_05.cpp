@@ -488,43 +488,6 @@ extern "C" int FUN_0040ed24(Object0_40ed24* object, int arg1, int arg2) {
     return (int)object + 0x4;
 }
 
-// --- 0x410ADC ---
-struct Object0_410adc {
-    int field0; // +0x0
-    unsigned char field4; // +0x4
-    unsigned char field5; // +0x5
-    unsigned char field6; // +0x6
-    unsigned char field7; // +0x7
-};
-struct Object1_410adc {
-    unsigned char pad0[0x2C4];
-    int field2C4; // +0x2C4
-    unsigned char field2C8; // +0x2C8
-};
-struct Object2_410adc {
-    unsigned char pad0[0x250];
-    unsigned char field250; // +0x250
-};
-struct Object3_410adc {
-    unsigned char pad0[0x250];
-    int field250; // +0x250
-};
-extern "C" int FUN_00410adc(Object0_410adc* object) {
-    object->field0 = 0;
-    object->field4 = 0;
-    object->field5 = 0;
-    object->field6 = 0;
-    object->field7 = 0;
-    int value_0 = FUN_00516fdc((FUN_00516fdc((int)object + 0x8)) + 0x4A4);
-    ((Object1_410adc*)value_0)->field2C4 = 0;
-    ((Object1_410adc*)value_0)->field2C8 = 0;
-    int value_1 = __aeabi_vec_ctor_nocookie_nodtor(value_0 + 0x3F4, (int)FUN_00117b7c, 0x128, 2);
-    ((Object2_410adc*)value_1)->field250 = 1;
-    int value_2 = __aeabi_vec_ctor_nocookie_nodtor(value_1 + 0x37C, (int)FUN_00117b7c, 0x128, 2);
-    ((Object3_410adc*)value_2)->field250 = 0;
-    return value_2 - 0xC1C;
-}
-
 // --- 0x411210 ---
 struct Object0_411210 {
     unsigned char pad0[0x4];

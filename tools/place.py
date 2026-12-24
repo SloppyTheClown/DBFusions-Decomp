@@ -352,6 +352,8 @@ class _Placer:
         buffer = bytearray(section.data)
         problems = []
         for relocation in section.relocations:
+            if relocation.type == R_ARM_NONE:
+                continue  # changes no byte: armcc names library parts (_printf_str, ..) this way so that the linker keeps them
             symbol = self.obj.symbols[relocation.symbol]
             at = relocation.offset
             try:

@@ -446,11 +446,6 @@ extern "C" void FUN_00472d44() {
 extern "C" void FUN_0047382c() {
 }
 
-// --- 0x479848 ---
-extern "C" void FUN_00479848(int arg0) {
-    _ZdlPv(FUN_00479858(arg0));
-}
-
 // --- 0x48769C ---
 struct Object0_48769c {
     unsigned char pad0[0x7EE0];

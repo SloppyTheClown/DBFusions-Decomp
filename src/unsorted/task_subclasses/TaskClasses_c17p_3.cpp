@@ -83,3 +83,48 @@ extern "C" void FUN_00508824() {
         DAT_006fd7f0.owner = 0;
     }
 }
+
+extern void* DAT_006fef00;
+extern "C" void FUN_003006c8(void*);
+extern "C" void FUN_0010cb48(void*, void*);
+extern "C" void FUN_00135bf8(int);
+extern "C" void FUN_0035250c(void*);
+struct Deletable3DB9C0 {
+    virtual ~Deletable3DB9C0();
+};
+struct Members3DB9C0 {
+    Member38B460 a;
+    Obj36BF7C o;
+};
+struct Sub3DB9C0 {
+    ~Sub3DB9C0();
+    int x0;
+    Members3DB9C0 w;
+    int x7f0;
+    EmptyDtor3033B8* x7f4;
+    Deletable3DB9C0* x7f8;
+    void* x7fc;
+    void* x800;
+};
+
+// --- 0x3DB9C0: destructor (batch c17u); in this file because it inlines ~Obj36BF7C, which is emitted here
+Sub3DB9C0::~Sub3DB9C0() {
+    FUN_00135bf8(1);
+    if (x7f8) {
+        delete x7f8;
+        x7f8 = 0;
+    }
+    if (x7f4) {
+        FUN_0035250c(x7f4);
+        delete x7f4;
+        x7f4 = 0;
+    }
+    if (x800) {
+        FUN_003006c8(x800);
+        x800 = 0;
+    }
+    if (x7fc) {
+        FUN_0010cb48(DAT_006fef00, x7fc);
+        x7fc = 0;
+    }
+}

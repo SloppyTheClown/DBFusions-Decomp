@@ -465,11 +465,6 @@ extern "C" void FUN_005157b8() {
 extern "C" void FUN_0051582c() {
 }
 
-// --- 0x516748 ---
-extern "C" void FUN_00516748(int arg0) {
-    _ZdlPv(FUN_00516758(arg0));
-}
-
 // --- 0x517038 ---
 extern "C" void FUN_00517038(int arg0) {
     FUN_00517040(arg0 + 0x20);

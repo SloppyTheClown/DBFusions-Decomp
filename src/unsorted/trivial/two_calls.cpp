@@ -125,10 +125,6 @@ extern "C" void FUN_0038a0d4(void* object) { FUN_0030089c(FUN_003f4c5c(object));
 // 0x3A2758
 extern "C" void FUN_003a2758(void* object) { FUN_0030089c(FUN_003f4c5c(object)); }
 
-// 0x3B760C
-extern "C" void* FUN_003b761c(void* object);
-extern "C" void FUN_003b760c(void* object) { FUN_0030089c(FUN_003b761c(object)); }
-
 // 0x3BC4E8
 extern "C" void FUN_003bc4e8(void* object) { FUN_0030089c(FUN_003f4c5c(object)); }
 

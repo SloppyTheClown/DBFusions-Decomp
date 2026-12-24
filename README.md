@@ -16,9 +16,9 @@ under placeholder names (`FUN_<address>`) until their owning class is known.
 <!-- counts: written by tools/report.py --update -->
 | Game code | Functions | Bytes |
 |---|---|---|
-| Matched | 6,593 (70.84%) | 612,816 (27.94%) |
+| Matched | 7,266 (78.06%) | 856,984 (38.81%) |
 | Matches only with a pragma | 71 (0.76%) | 8,744 (0.40%) |
-| Total in the game | 9,307 | 2,193,368 |
+| Total in the game | 9,308 | 2,207,876 |
 <!-- end counts -->
 
 "Matches only with a pragma" are functions that produce the retail bytes only

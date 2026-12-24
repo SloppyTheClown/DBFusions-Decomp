@@ -91,7 +91,3 @@ struct Nm {
     const char* b;
 };
 
-// --- 0x450D34: copies a name, replacing it if it is in the table of renamed entries
-extern "C" void FUN_00450d34(int x, const char* key, char* dst, int n) { if (!dst) return; FUN_00100050(dst, n, "%s", key);
-    Nm* const t = (Nm*)DAT_006fd08c;
-    u32 c = 18; for (u32 i = 0; i < c / 2; i++) if (!FUN_00177e08(t[i].a, key, 4)) { FUN_00100048(dst, n, "%s", t[i].b); return; } }

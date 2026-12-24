@@ -173,11 +173,6 @@ extern "C" void FUN_004e7b38(int arg0) {
     FUN_004e4688(arg0 + 0x164, arg0);
 }
 
-// --- 0x4E7CDC ---
-extern "C" void FUN_004e7cdc(int arg0) {
-    _ZdlPv(FUN_004e7cec(arg0));
-}
-
 // --- 0x4E8164 ---
 extern "C" int FUN_004e8164() {
     return 0;
@@ -188,28 +183,12 @@ extern "C" int FUN_004e88b8() {
     return 0;
 }
 
-// --- 0x4E8B94 ---
-extern "C" void FUN_004e8b94(int arg0) {
-    _ZdlPv(FUN_004e8ba4(arg0));
-}
-
 // --- 0x4EBDD0 ---
 struct Object0_4ebdd0 {
     int field0; // +0x0
 };
 extern "C" void FUN_004ebdd0(Object0_4ebdd0* object) {
     object->field0 = (int)DAT_006de238;
-}
-
-// --- 0x4EBEC0 ---
-struct Object0_4ebec0 {
-    unsigned char pad0[0x58];
-    int field58; // +0x58
-    int field5C; // +0x5C
-};
-extern "C" void FUN_004ebec0(Object0_4ebec0* object) {
-    object->field58 = 0;
-    object->field5C = 0;
 }
 
 // --- 0x4EBED0 ---
